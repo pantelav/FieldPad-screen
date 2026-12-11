@@ -3449,8 +3449,8 @@ OUT PAYS THE COMPANY'S MONEY ONTO YOUR CARD. WHAT IS ON THE CARD IS SAFE IF THE 
 Outcome	Итог
 Outline	Контур
 OUTLINE	Контур
-OUTLINE LIQUID   RED EDGE TOXIC   F C E PHASE CHANGE	контур — жидкий   красная рамка — токсичный   F C E — фаза
-OUTLINE: LIQUID   RED EDGE: TOXIC	контур — жидкий   красная рамка — токсичный
+OUTLINE LIQUID   RED EDGE TOXIC   F C E PHASE CHANGE	контур = жидкий   красная рамка = токсичный   F C E = фаза
+OUTLINE: LIQUID   RED EDGE: TOXIC	контур = жидкий   красная рамка = токсичный
 Output	Выход
 OUTPUT	Выход
 Output each	Выход каждого
@@ -9418,9 +9418,9 @@ THE DISH TAKES 5 KW MORE FROM YOUR GRID. EXPORT # KWH THAT ARRIVE; ON THE WAY UP
 A MAJOR ORDER: FOR SDS PARTNERS.	Крупный заказ: для партнёров SDS.
 COMPANIES NEED A CREDIT RATING OF # OR BETTER.	Компаниям нужен кредитный рейтинг # и выше.
 CONTACT: #, #.	Контакт: #, #.
-SUPPLY # #	Доставить: # — #
-BUILD # #	Построить: # — #
-CONSTRUCTION ENDS IN 	Строительство · истекает через 
+SUPPLY # #	Доставить: # - #
+BUILD # #	Построить: # - #
+CONSTRUCTION ENDS IN 	Строительство: завершится через 
 ENDS 	кончаеться через 
 KIT (PAYLOAD DELIVERY CONTAINER)	Комплект (Контейнер доставки грузов)
 KIT (CHUTE UMBILICAL)	Комплект (Наземное питание: предметы)
