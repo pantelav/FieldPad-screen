@@ -4,47 +4,49 @@
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
   <Version>1.1.0</Version>
-  <Description>Русский
+  <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой ru.txt в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
-Перевод v1.1.0 · для FieldPad v1.7.6 (3820568523).
+[b]Перевод v1.1.0[/b] · для FieldPad v1.7.6 (3820568523).
 
-Честная оговорка: перевод нейросетевой, не ручной. Переведено не 100% — часть строк может остаться на английском, встречаются неточности, а местами встречается кривая вёрстка экранов.
+[b]Честная оговорка:[/b] перевод нейросетевой, не ручной. Переведено не 100% — часть строк может остаться на английском, встречаются неточности, а местами встречается кривая вёрстка экранов.
 
-Как включить
+[h2]Как включить[/h2]
 Подписаться в Workshop, отметить в StationeersLaunchPad, перезапустить игру и выбрать «Русский» в настройках языка планшета. Отписаться — и вернётся английский.
 
-Требования
+[h2]Требования[/h2]
 BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820568523) — этот мод зависит от него.
 
-Автору оригинала
+[h2]Автору оригинала[/h2]
 Если это мешает планам Iwan — просто написать мне.
 
-———
+[hr][/hr]
 
-English
+[h1]English[/h1]
 A Russian translation of The "Mighty" SDS FieldPad Tablet (workshop 3820568523), shipped as its own mod. It doesn't touch the original: it just loads its own ru.txt dictionary into the tablet's language system, translates dynamic strings with a rules file, and draws small tablet captions in a Cyrillic 5x7 bitmap when they fit — otherwise it draws the original English.
 
-Translation v1.1.0 · for FieldPad v1.7.6 (3820568523).
+[b]Translation v1.1.0[/b] · for FieldPad v1.7.6 (3820568523).
 
-Honest note: this is a neural-network translation, not a hand-made one. It is not 100% complete — some strings may stay in English, some wording may be inaccurate, and on some screens the layout is rough (lines that don't fit the screen width, or are wrapped awkwardly). Russian lines are usually longer than the English ones, and the tablet screens have fixed widths. If you spot a bad screen, a screenshot in the comments helps.
+[b]Honest note:[/b] this is a neural-network translation, not a hand-made one. It is not 100% complete — some strings may stay in English, some wording may be inaccurate, and on some screens the layout is rough (lines that don't fit the screen width, or are wrapped awkwardly). Russian lines are usually longer than the English ones, and the tablet screens have fixed widths. If you spot a bad screen, a screenshot in the comments helps.
 
 Small captions use the Cyrillic 5x7 font instead of falling back to English; if a caption doesn't fit its width, the original English is drawn. IC10 code and instruction names stay in English.
 
-How to use
+[h2]How to use[/h2]
 Subscribe on the Workshop, tick it in StationeersLaunchPad, restart once, and choose Русский in the tablet's language settings. Unsubscribe to go back to English.
 
-Requirements
+[h2]Requirements[/h2]
 BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523), which this mod depends on.
 
-A note to the original author
+[h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
-  <ChangeLog>v1.1.0
+  <ChangeLog>[b]v1.1.0[/b]
 - Первый релиз в Workshop: перевод планшета SDS FieldPad на русский (словарь + плагин FieldPadRuTweaks)
 - Требуется оригинальный мод The "Mighty" SDS FieldPad Tablet (3820568523) — прописан зависимостью DependsOn
 - Нейросетевой перевод, переведено не полностью; встречаются неточности и кривая вёрстка некоторых экранов
 
-v1.1.0
+[hr][/hr]
+
+[b]v1.1.0[/b]
 - First Workshop release: Russian translation of the SDS FieldPad Tablet (dictionary + FieldPadRuTweaks plugin)
 - Requires the original The "Mighty" SDS FieldPad Tablet (3820568523) - declared as a DependsOn dependency
 - Neural-network translation, not 100% complete; some wording may be inaccurate and a few screens may have rough layout</ChangeLog>
