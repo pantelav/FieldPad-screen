@@ -50,7 +50,7 @@ If this interferes with Iwan's plans in any way, just drop me a line.</Descripti
 - First Workshop release: Russian translation of the SDS FieldPad Tablet (dictionary + FieldPadRuTweaks plugin)
 - Requires the original The "Mighty" SDS FieldPad Tablet (3820568523) - declared as a DependsOn dependency
 - Neural-network translation, not 100% complete; some wording may be inaccurate and a few screens may have rough layout</ChangeLog>
-  <WorkshopHandle>0</WorkshopHandle>
+  <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />
   <OrderAfter ModID="iwan.sdsfieldpad" />
   <Tags>
