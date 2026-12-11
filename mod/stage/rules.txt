@@ -1,0 +1,241 @@
+# HUD banners: PadLang.T never sees these (HudAuto.Banners/Lines/Where)
+^THIRSTY ([\d,.]+%)$	Жажда ($1)
+^THIRSTY ([\d,.]+()%?)\s*:\s*(.+)$	Жажда ($1): $3
+^HUNGRY ([\d,.]+%)$	Голод ($1)
+^HUNGRY ([\d,.]+%)\s*:\s*(.+)$	Голод ($1): $3
+^AIR LOW ([\d,.]+%)$	Мало воздуха ($1)
+^WATER ON YOU: (.+)$	Вода с собой: $1
+^OXYGEN ON YOU: (.+)$	Кислород с собой: $1
+^FOOD ON YOU: (.+)$	Еда с собой: $1
+^FILL BOTTLE: (.+)$	Наполнить бутылку: $1
+^FILL WATER: (.+)$	Наполнить водой: $1
+^REFILL: (.+)$	Пополнить: $1
+^LOOKING FOR (.+)$	Ищем: $1
+^STILL LOW: (.+) MARKED$	Всё ещё мало: $1 отмечено
+^STILL LOW$	Всё ещё мало
+^NO TANK$	Нет баллона
+^NO POWER NETWORK   NO PIPE NETWORK$	Нет сети питания   Нет сети труб
+^NO (POWER|PIPE) NETWORK$	Нет сети $1
+^THIRSTY ([\d,.]+%): WATER ON YOU: (.+)$	Жажда ($1): вода с собой: $2
+^THIRSTY ([\d,.]+%): OXYGEN ON YOU: (.+)$	Жажда ($1): кислород с собой: $2
+^THIRSTY ([\d,.]+%): FOOD ON YOU: (.+)$	Жажда ($1): еда с собой: $2
+^HUNGRY ([\d,.]+%): FOOD ON YOU: (.+)$	Голод ($1): еда с собой: $2
+^AIR LOW ([\d,.]+%): OXYGEN ON YOU: (.+)$	Мало воздуха ($1): кислород с собой: $2
+^FILL BOTTLE: (.+?) (\d+) M$	Наполнить бутылку: $1, $2 м
+^FILL WATER: (.+?) (\d+) M$	Наполнить водой: $1, $2 м
+^REFILL: (.+?) (\d+) M$	Пополнить: $1, $2 м
+^LOOKING FOR WATER$	Ищем: воду
+^LOOKING FOR OXYGEN$	Ищем: воздух
+^LOOKING FOR FOOD$	Ищем: еду
+^NO WATER WITHIN (\d+) M$	Нет воды в радиусе $1 м
+^NO OXYGEN WITHIN (\d+) M$	Нет воздуха в радиусе $1 м
+^NO FOOD WITHIN (\d+) M$	Нет еды в радиусе $1 м
+# --- Описание контракта (Describe): ДО общих правил заголовков/времени ---
+^OUR STOCK OF (.+?) RUNS LOW AFTER A BUSY SOL\.$	Наши запасы $1 заканчиваются после напряжённого сола.
+^A NEW PRODUCTION LINE AT (.+?) NEEDS (.+)\.$	Новая производственная линия в $1 нуждается в $2.
+^WE TAKE ON A LARGER SUPPLY CONTRACT AND NEED (.+?) FAST\.$	Мы взяли крупный контракт и срочно нуждаемся в $1.
+^WE BUY (\d[\d,]*) (.+?), EVERY ONE CHARGED TO 90% OR MORE\. EMPTIER ONES ARE NOT TAKEN\.$	Мы покупаем $1 $2, каждый заряжен на 90% или больше. Более пустые не принимаем.
+^WE BUY (\d[\d,]*) (.+?), IN ONE OR SEVERAL PARTS\.$	Мы покупаем $1 $2, целиком или частями.
+^GOODS YOU MINED OR MADE YOURSELF EARN UP TO ([\d,.]+(?:\sCR)?) MORE \(NOT GOODS FROM THE SDS HUB\)\.$	За товар, добытый или сделанный вами, платят до $1 сверху (товар из хаба SDS не считается).
+^WE ARE OPENING A NEW SITE AND NEED (.+?) STANDING\.$	Мы открываем новую базу и нужны $1, уже установленные.
+^OUR CHARTER ASKS FOR MORE (.+?) IN THE REGION\.$	Наш устав требует больше $1 в этом регионе.
+^THE COLONY COUNCIL FUNDS NEW (.+?)\.$	Совет колонии финансирует новые $1.
+^BUILD (\d[\d,]*) (.+?) ANYWHERE ON THE WORLD\. EVERY ONE FULLY BUILT AFTER YOU TAKE THIS ON COUNTS\.$	Постройте $1 $2 где угодно в мире. Считаются все, полностью построенные после взятия контракта.
+^WE WORK ONLY WITH COMPANIES OF REPUTATION (.+?) OR MORE\.$	Мы работаем только с компаниями с репутацией $1 и выше.
+^COMPANIES NEED A CREDIT RATING OF (\S+) OR BETTER\.$	Компаниям нужен кредитный рейтинг $1 и выше.
+^HAND THEM TO OUR COURIER OR THE SDS FREIGHTER; CELLS BOUGHT ON THE EXCHANGE COME EMPTY\.$	Сдайте их нашему курьеру или грузовому кораблю SDS; ячейки с биржи приходят пустыми.
+^HAND THEM TO OUR COURIER: THE GOODS YOU CARRY ARE COLLECTED\.$	Сдайте их нашему курьеру: принимаем весь груз, который вы несёте.
+^OUR CREWS WORK FAR FROM ANY GRID\.$	Наши бригады работают далеко от любой сети.
+^OUR STATION'S BATTERIES ARE WORN OUT\.$	Аккумуляторы нашей станции изношены.
+^WE STOCK UP ON POWER BEFORE THE STORM SEASON\.$	Мы запасаем энергию перед сезоном бурь.
+^OUR GRID IS SHORT OF POWER AT NIGHT\.$	Нашей сети ночью не хватает энергии.
+^WE BUY POWER FOR OUR SMELTERS\.$	Мы покупаем энергию для наших плавилен.
+^A STORM TOOK OUR PANELS DOWN\.$	Буря вывела наши панели из строя.
+^DELIVERY THROUGH THE SDS HUB OR THE SDS FREIGHTER\.$	Доставка через хаб SDS или грузовой корабль SDS.
+^BEAM IT UP TO THE SDS SATELLITE WITH A SATELLITE DISH: SDS SENDS THE UPLINK TRANSCEIVER; PROVISION AND ALIGN THE DISH\.$	Передайте на спутник SDS через спутниковую тарелку: SDS пришлёт передатчик; установите и наведите тарелку.
+^THE DISH TAKES 5 KW MORE FROM YOUR GRID\. EXPORT ([\d,.]+) KWH THAT ARRIVE; ON THE WAY UP ALMOST HALF IS LOST\.$	Тарелка берёт ещё 5 кВт из вашей сети. Экспортируйте $1 кВт/ч, которые прибудут; на подъёме теряется почти половина.
+^FOR REGISTERED COMPANIES \(SDS ENTERPRISE\)\.$	Для зарегистрированных компаний (SDS Enterprise).
+^OPEN TO FREELANCE OPERATORS AND COMPANIES\.$	Открыто свободным операторам и компаниям.
+^WE LEASE WHAT YOU BUILD FOR OUR CREWS\.$	Мы арендуем у вас то, что вы построите для наших бригад.
+^OUR OWN SUPPLIER FAILED TO DELIVER\.$	Наш поставщик не справился с доставкой.
+^THE EXPANSION OF OUR SITE IS DUE\.$	Наступило время расширения нашей базы.
+^CONTACT: (.+?), (.+?)\.$	Контакт: $1, $2.
+^A MAJOR ORDER: FOR SDS PARTNERS\.$	Крупный заказ: для партнёров SDS.
+
+# FieldPad RU Tweaks: правила для строк, которые игра склеивает из частей.
+# Формат: регулярное выражение <TAB> замена.  $1, $2 — группы.
+# Применяются только к строкам, для которых нет точного ключа в ru.txt.
+# --- База контрактов: заголовки заказов и сроки (строки склеиваются в коде) ---
+# Этот блок идёт первым: общие правила времени ниже иначе съедают "3D 22H" раньше нас.
+^BUILD (\d[\d,]*) (.+)$	Построить: $2 x$1
+^SUPPLY ([\d,.]+) CHARGED (.+)$	Доставить: заряженные $2 x$1
+^SUPPLY ([\d,.]+) (.+)$	Доставить: $2 x$1
+^EXPORT (\d[\d,]*) KWH TO SDS$	Экспорт: $1 кВт/ч в SDS
+^CONSTRUCTION  ENDS IN (\d+)D (\d+)H$	Строительство  истекает через $1 д $2 ч
+^CONSTRUCTION  ENDS IN (\d+)H (\d+)M$	Строительство  истекает через $1 ч $2 м
+^CONSTRUCTION  ENDS IN (\d+)M$	Строительство  истекает через $1 мин
+^DELIVERY  ENDS IN (\d+)D (\d+)H$	Доставка  истекает через $1 д $2 ч
+^DELIVERY  ENDS IN (\d+)H (\d+)M$	Доставка  истекает через $1 ч $2 м
+^DELIVERY  ENDS IN (\d+)M$	Доставка  истекает через $1 мин
+^ENERGY  ENDS IN (\d+)D (\d+)H$	Энергия  истекает через $1 д $2 ч
+^ENERGY  ENDS IN (\d+)H (\d+)M$	Энергия  истекает через $1 ч $2 м
+^ENERGY  ENDS IN (\d+)M$	Энергия  истекает через $1 мин
+^CONSTRUCTION  ENDS NOW$	Строительство  истекает сейчас
+^DELIVERY  ENDS NOW$	Доставка  истекает сейчас
+^ENERGY  ENDS NOW$	Энергия  истекает сейчас
+^SOL ENDS IN (\d+)D (\d+)H$	Сол  истекает через $1 д $2 ч
+^SOL ENDS IN (\d+)H (\d+)M$	Сол  истекает через $1 ч $2 м
+^SOL ENDS IN (\d+)M$	Сол  истекает через $1 мин
+^IN (\d+)D (\d+)H$	ЧЕРЕЗ $1 д $2 ч
+^IN (\d+)H (\d+)M$	ЧЕРЕЗ $1 ч $2 м
+^IN (\d+)M$	ЧЕРЕЗ $1 мин
+^ORDER (\d+)$	ЗАКАЗ $1
+^FOR (.+)$	ДЛЯ $1
+^(.+) / (.+) DELIVERED$	$1 / $2 ДОСТАВЛЕНО
+^(.+) / (.+) BUILT$	$1 / $2 ПОСТРОЕНО
+^(.+) KWH TO SDS$	$1 КВТ/Ч В SDS
+^(.+) KWH$	$1 КВТ/Ч
+# --- подсказки таскбара: собираются из названия приложения + английских хвостовиков ---
+# NB: планшетный шрифт не знает эм-даша (рисует ?), поэтому здесь только ASCII "-".
+^(.+): (.+)\.\nClick to pick one of them\.$	$1: $2.\nКлик - выбрать одно из них.
+^(.+): (.+)\.\nSDS Service Desk: something new$	$1: $2.\nСлужба поддержки SDS: есть новости
+^(.+): (.+)\.\nClick to open (.+), click again for the list\.$	$1: $2.\nКлик - открыть $3, ещё клик - список.
+^Click to pick one of them\.$	Клик - выбрать одно из них.
+^SDS Service Desk: something new$	Служба поддержки SDS: есть новости
+^Click to open (.+), click again for the list\.$	Клик - открыть $1, ещё клик - список.
+
+^Oxygen\. You need at least 16 kPa of it to breathe\. It also feeds every fire\.	Кислород. Нужно не меньше 16 кПа, чтобы дышать. И он разжигает любой огонь.
+^Nitrogen\. A harmless filler gas, the bulk of good air\. Not breathable on its own\.	Азот. Безвредный наполнитель, основа хорошего воздуха. Сам по себе не дышится.
+^Carbon dioxide\. Plants need it\. It does no harm in the game, it only takes room from the oxygen\.	Углекислый газ. Нужен растениям. Вреда в игре не несёт, только занимает место вместо кислорода.
+^Pollutant\. Toxic even in small traces\. Filter it out of any air you want to breathe\.	Загрязнитель. Ядовит даже в малых дозах. Убирайте его из любого воздуха, которым дышите.
+^Hydrogen, a fuel\. Burns or explodes when it meets oxygen and a spark\. Not breathable\.	Водород, топливо. Горит или взрывается при контакте с кислородом и искрой. Не для дыхания.
+^Volatiles, a fuel\. Burns or explodes when it meets oxygen and a spark\. Toxic for a human, what a Zrilian breathes\.	Летучие, топливо. Горит или взрывается с кислородом и искрой. Человеку ядовито, а зрилианец им дышит.
+^Nitrous oxide\. Makes you drowsy in larger amounts and feeds fires like oxygen does\.	Закись азота. В больших количествах клонит в сон, и она питает огонь как кислород.
+^Steam, water as a gas\. Turns into water when it cools down; liquid water in a gas pipe can burst it\.	Пар, вода в виде газа. Остывая, становится водой; жидкая вода в газовой трубе может её разорвать.
+^Water\. A liquid: in a gas pipe it adds stress and can burst the pipe\.	Вода. Жидкость: в газовой трубе добавляет нагрузку и может её разорвать.
+^Ozone\. Feeds fires like oxygen does\.	Озон. Питает огонь как кислород.
+^Hydrochloric acid gas\. Toxic and corrosive\.	Хлороводород. Ядовит и едок.
+^Hydrazine\. A toxic fuel\.	Гидразин. Ядовитое топливо.
+^Helium\. Harmless, but not breathable\.	Гелий. Безвреден, но не для дыхания.
+  Here: ([\d.,]+) kPa, ([\d.,]+) % of it\.	  Здесь: $1 кПа, $2 % от него.
+ \(liquid\)	 (жидкость)
+  Freezes at 	  Замерзает при 
+, condenses below (.*?) at this pressure\.	, конденсируется ниже $1 при этом давлении.
+, boils above (.*?) at this pressure\.	, кипит выше $1 при этом давлении.
+  NEAR FREEZING\.	  БЛИЗКО К ЗАМЕРЗАНИЮ.
+  CONDENSING\.	  КОНДЕНСИРУЕТСЯ.
+  EVAPORATING\.	  ИСПАРЯЕТСЯ.
+
+# --- экран Состояние: панель ЗАКАНЧИВАЕТСЯ (строки собраны в верхнем регистре)
+^WATER \(YOU\)	ВОДА (ВЫ)
+^FOOD \(YOU\)	ЕДА (ВЫ)
+^SUIT WASTE TANK$	БАК ОТХОДОВ
+^SUIT AIR$	ВОЗДУХ СКАФАНДРА
+^SUIT BATTERY$	БАТАРЕЯ СКАФАНДРА
+^TABLET BATTERY$	БАТАРЕЯ ПЛАНШЕТА
+^JETPACK PROPELLANT$	ТОПЛИВО РАНЦА
+^SUIT FILTER (.+)$	ФИЛЬТР $1
+ (\d+) MIN$	 $1 МИН
+^(\d+) MIN$	$1 МИН
+(\d+)H (\d+)	$1 ч $2
+(\d+)H$	$1 ч
+(\d+) H (\d+)$	$1 ч $2
+
+# --- подпись фильтра скафандра: газ обрезан до 4 знаков в самом коде
+
+# --- План обслуживания: строка ДАЛЕЕ
+^NEXT: SUIT WASTE TANK EMPTY IN (.+)$	ДАЛЕЕ: БАК ОТХОДОВ ЗАПОЛНИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT AIR EMPTY IN (.+)$	ДАЛЕЕ: ВОЗДУХ СКАФАНДРА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT BATTERY EMPTY IN (.+)$	ДАЛЕЕ: БАТАРЕЯ СКАФАНДРА СЯДЕТ ЧЕРЕЗ $1
+^NEXT: TABLET BATTERY EMPTY IN (.+)$	ДАЛЕЕ: БАТАРЕЯ ПЛАНШЕТА СЯДЕТ ЧЕРЕЗ $1
+^NEXT: JETPACK PROPELLANT EMPTY IN (.+)$	ДАЛЕЕ: ТОПЛИВО РАНЦА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: WATER EMPTY IN (.+)$	ДАЛЕЕ: ВОДА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: FOOD EMPTY IN (.+)$	ДАЛЕЕ: ЕДА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT FILTER (.+) EMPTY IN (.+)$	ДАЛЕЕ: ФИЛЬТР $1 КОНЧИТСЯ ЧЕРЕЗ $2
+^NEXT: (.+) FULL IN (.+)$	ДАЛЕЕ: $1 ЗАПОЛНИТСЯ ЧЕРЕЗ $2
+^NEXT: (.+) EMPTY IN (.+)$	ДАЛЕЕ: $1 КОНЧИТСЯ ЧЕРЕЗ $2
+
+# --- План обслуживания: вкладки видов (ширина кнопки считается по английскому)
+^ALL (\d+)$	ВСЕ $1
+^SUIT (\d+)$	СКАФ $1
+^BODY (\d+)$	ТЕЛО $1
+^TABLET (\d+)$	ПЛАНШ $1
+^POWER (\d+)$	ПИТАН $1
+^GAS (\d+)$	ГАЗ $1
+^FILTER (\d+)$	ФИЛЬТР $1
+^FUEL (\d+)$	ТОПЛ $1
+
+# --- экран Состояние: панель ЗАКАНЧИВАЕТСЯ (строки собраны в верхнем регистре)
+^WATER \(YOU\)	ВОДА (ВЫ)
+^FOOD \(YOU\)	ЕДА (ВЫ)
+^SUIT WASTE TANK$	БАК ОТХОДОВ
+^SUIT AIR$	ВОЗДУХ СКАФАНДРА
+^SUIT BATTERY$	БАТАРЕЯ СКАФАНДРА
+^TABLET BATTERY$	БАТАРЕЯ ПЛАНШЕТА
+^JETPACK PROPELLANT$	ТОПЛИВО РАНЦА
+^SUIT FILTER (.+)$	ФИЛЬТР $1
+ (\d+) MIN$	 $1 МИН
+ (\d+) H (\d+)$	 $1 ч $2
+ (\d+) H$	 $1 ч
+
+# --- План обслуживания: строка ДАЛЕЕ
+^NEXT: SUIT WASTE TANK EMPTY IN (.+)$	ДАЛЕЕ: БАК ОТХОДОВ ЗАПОЛНИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT AIR EMPTY IN (.+)$	ДАЛЕЕ: ВОЗДУХ СКАФАНДРА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT BATTERY EMPTY IN (.+)$	ДАЛЕЕ: БАТАРЕЯ СКАФАНДРА СЯДЕТ ЧЕРЕЗ $1
+^NEXT: TABLET BATTERY EMPTY IN (.+)$	ДАЛЕЕ: БАТАРЕЯ ПЛАНШЕТА СЯДЕТ ЧЕРЕЗ $1
+^NEXT: JETPACK PROPELLANT EMPTY IN (.+)$	ДАЛЕЕ: ТОПЛИВО РАНЦА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: WATER EMPTY IN (.+)$	ДАЛЕЕ: ВОДА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: FOOD EMPTY IN (.+)$	ДАЛЕЕ: ЕДА КОНЧИТСЯ ЧЕРЕЗ $1
+^NEXT: SUIT FILTER (.+) EMPTY IN (.+)$	ДАЛЕЕ: ФИЛЬТР $1 КОНЧИТСЯ ЧЕРЕЗ $2
+^NEXT: (.+) FULL IN (.+)$	ДАЛЕЕ: $1 ЗАПОЛНИТСЯ ЧЕРЕЗ $2
+^NEXT: (.+) EMPTY IN (.+)$	ДАЛЕЕ: $1 КОНЧИТСЯ ЧЕРЕЗ $2
+
+# --- План обслуживания: вкладки видов (ширина кнопки считается по английскому)
+^ALL (\d+)$	ВСЕ $1
+^SUIT (\d+)$	СКАФ $1
+^BODY (\d+)$	ТЕЛО $1
+^TABLET (\d+)$	ПЛАНШ $1
+^POWER (\d+)$	ПИТАН $1
+^GAS (\d+)$	ГАЗ $1
+^FILTER (\d+)$	ФИЛЬТР $1
+^FUEL (\d+)$	ТОПЛ $1
+
+# --- подпись фильтра скафандра: газ обрезан до 4 знаков в самом коде
+^FILTER Carb~$	Фильтр CO2
+^FILTER Oxyg~$	ФИЛЬТР O2
+^FILTER Nitr~$	ФИЛЬТР N2
+^FILTER Vola~$	ФИЛЬТР CH4
+^FILTER Wate~$	ФИЛЬТР H2O
+^FILTER Stea~$	ФИЛЬТР Пар
+^FILTER Poll~$	ФИЛЬТР Загр
+^FILTER Ozon~$	ФИЛЬТР O3
+^FILTER Heli~$	ФИЛЬТР He
+^FILTER Hydr~$	ФИЛЬТР Гидр
+^FILTER Alco~$	ФИЛЬТР Спирт
+^FILTER Salt~$	ФИЛЬТР Соль
+^FILTER Sila~$	ФИЛЬТР Силан
+
+# --- подпись фильтра скафандра: PadGfx.Clip(gas, 4) оставляет 3 буквы и ~
+(FILTER|ФИЛЬТР) Car~	Фильтр CO2
+(FILTER|ФИЛЬТР) Oxy~	ФИЛЬТР O2
+(FILTER|ФИЛЬТР) Nit~	ФИЛЬТР N2
+(FILTER|ФИЛЬТР) Vol~	ФИЛЬТР CH4
+(FILTER|ФИЛЬТР) Wat~	ФИЛЬТР H2O
+(FILTER|ФИЛЬТР) Ste~	ФИЛЬТР Пар
+(FILTER|ФИЛЬТР) Pol~	ФИЛЬТР Загр
+(FILTER|ФИЛЬТР) Ozo~	ФИЛЬТР O3
+(FILTER|ФИЛЬТР) Hel~	ФИЛЬТР He
+(FILTER|ФИЛЬТР) Hyd~	ФИЛЬТР Гидр
+(FILTER|ФИЛЬТР) Alc~	ФИЛЬТР Спирт
+(FILTER|ФИЛЬТР) Sal~	ФИЛЬТР Соль
+(FILTER|ФИЛЬТР) Sil~	ФИЛЬТР Силан
+
+# --- панель Осталось времени на странице скафандра
+^WASTE TANK RUNS OUT FIRST$	БАК ОТХОДОВ ЗАПОЛНИТСЯ ПЕРВЫМ
+^AIR RUNS OUT FIRST$	ВОЗДУХ КОНЧИТСЯ ПЕРВЫМ
+^BATTERY RUNS OUT FIRST$	БАТАРЕЯ СЯДЕТ ПЕРВОЙ
+^FILTER RUNS OUT FIRST$	ФИЛЬТР КОНЧИТСЯ ПЕРВЫМ
+^(.+) RUNS OUT FIRST$	$1 КОНЧИТСЯ ПЕРВЫМ
+
+# --- батареи станции в плане обслуживания
+^Station batteries \((.+), net (.+)\)$	Батареи станции ($1, сеть $2)

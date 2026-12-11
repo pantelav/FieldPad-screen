@@ -1,0 +1,20 @@
+# Блок галереи для Description в About.xml.
+# Steam Workshop не умеет отдельную галерею: доп. картинки = BBCode [img] в описании.
+# Вставь публичные прямые ссылки вместо {{URL1}}..{{URL4}}, затем этот блок добавить
+# в конец <Description> (после английского раздела).
+
+[h2]Скриншоты / Screenshots[/h2]
+[img]{{URL1}}[/img]
+[i]Анализатор атмосферы / Atmosphere Analyzer[/i]
+[img]{{URL2}}[/img]
+[i]Главное меню FieldOS / FieldOS start menu[/i]
+[img]{{URL3}}[/img]
+[i]Связь со скафандром / Suit link[/i]
+[img]{{URL4}}[/img]
+[i]База контрактов / Contract database[/i]
+
+# Порядок файлов:
+#  {{URL1}} = 01-sensor-atmos.png  (1920x1080, 604 KB)
+#  {{URL2}} = 02-start-menu.png    (1920x1080, 608 KB)
+#  {{URL3}} = 03-suit-hud.png      (1920x1080, 602 KB)
+#  {{URL4}} = 04-contracts.png     (1920x1080, 623 KB)

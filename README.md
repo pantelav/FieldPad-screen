@@ -1,7 +1,21 @@
-# FieldPad RU — media
+# FieldPad RU
 
-Images used on the Steam Workshop page of *The "Mighty" SDS FieldPad Tablet - Russian localization*.
-The Workshop has no gallery, so the description embeds these files with `[img]` BBCode.
+Files for *The "Mighty" SDS FieldPad Tablet - Russian localization*
+(Steam Workshop, Stationeers).
+
+| path | what |
+| --- | --- |
+| `mod/` | the localization mod itself — source, ready-to-ship `stage/`, dictionary, screenshots |
+| `fieldpad/ru/` | screenshots used on the Workshop page and in the item gallery |
+
+## mod/
+
+See [`mod/README.md`](mod/README.md) for the build, requirements and honest notes about the translation.
+
+- `mod/src/` — `Plugin.cs`, `.csproj`, `rules.txt`
+- `mod/stage/` — shippable mod folder: `FieldPadRuTweaks.dll`, `Lang/ru.txt`, `About/`
+- `mod/gallery/` — screenshots + BBCode used on the Workshop page
+- `mod/PUBLISH.md` — Workshop publishing notes
 
 ## fieldpad/ru
 | file | shown as |
