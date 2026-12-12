@@ -5651,7 +5651,7 @@ INV	Инв
 WPT	Мтк
 SENSOR	Датчик
 FILTER	Фильтр
-JET	Ранец
+JET	Джетпак
 RUN THE ROOM SCANNER	Запустите сканер комнат
 SCANNING 40 M	Сканирование 40 м
 WARNING	Предупреждение
