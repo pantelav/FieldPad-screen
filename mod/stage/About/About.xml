@@ -7,10 +7,12 @@
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
+Автор оригинального мода Iwan добавил поддержку русского языка. Пока оригинал не переведен на 100% — буду дополнять его по возможности. Возможно автор возьмет что-нибудь от сюда.
+
 [b]Русский перевод[/b] · для FieldPad v1.7.7 (3820568523).
 
 [b]Два русских языка — не путайтесь:[/b]
-· [b]Ru[/b] — язык от разработчика: Iwan добавил русский в FieldPad 1.7.7, но перевод там тоже не полный.
+· [b]Ru[/b] — язык от разработчика: Iwan добавил русский в FieldPad 1.7.7.
 · [b]Ru-mod[/b] — язык этого мода: полный словарь + правила + фиксы вёрстки и подсказок.
 В настройках языка планшета выбирайте «Русский (mod)» — это Ru-mod.
 
@@ -36,10 +38,12 @@ BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820
 [h1]English[/h1]
 A Russian translation of The "Mighty" SDS FieldPad Tablet (workshop 3820568523), shipped as its own mod. It doesn't touch the original: it just loads its own dictionary into the tablet's language system, translates dynamic strings with a rules file, and draws small tablet captions in a Cyrillic 5x7 bitmap when they fit — otherwise it draws the original English.
 
+The original mod's author Iwan added Russian language support. The original is not yet translated 100% — I will keep filling it in where I can. The author may well take something from here.
+
 [b]Russian translation[/b] · for FieldPad v1.7.7 (3820568523).
 
 [b]Two Russian languages — don't mix them up:[/b]
-· [b]Ru[/b] is the developer's language: Iwan added Russian in FieldPad 1.7.7, but that translation is not complete either.
+· [b]Ru[/b] is the developer's language: Iwan added Russian in FieldPad 1.7.7.
 · [b]Ru-mod[/b] is this mod's language: the full dictionary + rules + layout and tooltip fixes.
 In the tablet's language settings pick "Русский (mod)" — that's Ru-mod.
 
