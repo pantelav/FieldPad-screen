@@ -5442,7 +5442,7 @@ WHO MAY SEE MY VIEW	Кто может видеть мой вид
 WHOLE SETS OF LIMITS AT ONCE	Целые наборы лимитов сразу
 WHOLE TABLET (BACKUP)	Весь планшет (бэкап)
 Whole words	Целые слова
-Why	Почему
+Why	Журнал
 WHY SURVEY WHEN YOU CAN GUESS?	Зачем съёмка, если можно угадать?
 WIDGETS	Виджеты
 WINDOWS ONLY: THE PLAYERS THAT SHOW IN WINDOWS' MEDIA CONTROLS	Только WINDOWS: плееры, которые видны в медиа-клавишах WINDOWS
