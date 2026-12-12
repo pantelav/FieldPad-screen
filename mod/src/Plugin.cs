@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.6")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.7")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -328,7 +328,7 @@ namespace FieldPadRuTweaks
             _harmony = new Harmony("pante.fieldpad.rutweaks");
             PatchSafe(shownSmall, M(nameof(ShownSmallPrefix)), null, "PadGfx.ShownSmall");
             PatchSafe(ascii, M(nameof(AsciiPrefix)), null, "PadGfx.Ascii");
-            PatchSafe(smallText, M(nameof(SmallTextPrefix)), null, "PadGfx.SmallText");
+            PatchSafe(smallText, M(nameof(SmallTextPrefix)), M(nameof(SmallTextOffPostfix)), "PadGfx.SmallText");
             PatchSafe(smallWidth, M(nameof(SmallWidthPrefix)), null, "PadGfx.SmallWidth");
             PatchSafe(textM, M(nameof(TextPrefix)), null, "PadGfx.Text");
             if (textWidthM != null)
@@ -664,6 +664,55 @@ namespace FieldPadRuTweaks
         // gave us; otherwise fall back to the original 3x5 renderer.
         private static bool SmallTextPrefix(object __instance, int x, int y, string s, int rgb, int maxWidth, ref int __result)
         {
+            // Action chips (ActChip in the notifications panel) draw their
+            // label with PadLang.Off raised. The regular path below calls
+            // _t(), which returns the string unchanged under Off, so fall
+            // back to letting the ORIGINAL draw run and translate the label
+            // ourselves in the postfix. But a postfix-only redraw paints
+            // Russian OVER the English glyphs (chips have transparent
+            // backing) — seen as "MUTEБез звука" garble. So instead:
+            // suppress the original draw entirely (blank it) and draw the
+            // translation here, once, at the same position. The chip's own
+            // background rect is drawn by the caller before/after, untouched.
+            if (!_small5x7 || __instance == null || string.IsNullOrEmpty(s) || HasCyr(s))
+                return true;
+            if (_off != null && (int)_off.GetValue(null) > 0)
+            {
+                string trOff = ChipLabel(s);
+                if (trOff != s && HasCyr(trOff))
+                {
+                    // Draw with unlimited width: the chip rect is sized from
+                    // ActChipW("SNOOZE 10 MIN" -> T -> hybrid), which can
+                    // under-size vs the full fallback text, and DrawRu's
+                    // maxWidth check would clip mid-word ("Отложить на 10…").
+                    // Overflow to the right on the panel background is
+                    // preferable to a cut word (user-accepted trade-off).
+                    int endOff = DrawRu(__instance, x, y - 1, trOff, rgb, int.MaxValue);
+                    if (endOff >= 0)
+                    {
+                        __result = endOff;
+                        return false;
+                    }
+                }
+                return true; // no translation available: let the original draw
+            }
+            // NotesPanel "SET" chip: a 14px clickable zone that opens the
+            // notification source's setting (tooltip: "open their setting").
+            // The source word means exactly that ("set" = settings). Draw
+            // «Настроить» 18 px lower (into the body rows) and 25 px left: at
+            // its natural baseline the 53 px word would run left under the
+            // long Russian head and garble against it, and the 14 px zone
+            // is only the hover/click rect — the glyphs may overflow it.
+            // Only the exact 3-letter literal is replaced.
+            if (s == "SET" && __instance != null && _small5x7)
+            {
+                int endSet = DrawRu(__instance, x - 25, y + 18, "Настроить", rgb, maxWidth);
+                if (endSet >= 0)
+                {
+                    __result = endSet;
+                    return false;
+                }
+            }
             if (!_small5x7 || __instance == null || string.IsNullOrEmpty(s) || _t == null || _gi == null || _fontAll == null)
                 return true;
             string tr = _t(s);
@@ -709,6 +758,126 @@ namespace FieldPadRuTweaks
             __result = end;
             return false;
         }
+
+        // ActChip (notification action chips) draws its label with PadLang.T
+        // under PadLang.Off++ "to disable translation for this draw" — but
+        // this patch IS the translation, so under Off the label stayed
+        // English ("SNOOZE 10 MIN" / "MUTE"). Calling _t() here still goes
+        // through TPostfix (rules run when the dictionary leaves it unchanged).
+        // Only for strings that have no Cyrillic yet, so an already-localised
+        // label is never re-translated, and only when the look-up changes it.
+        // Harmony allows only ONE prefix per target unless priorities are
+        // set, so SmallTextOffPrefix is registered as the POSTFIX (it runs
+        // after the original draw; if the original already drew Cyrillic via
+        // SmallTextPrefix, HasCyr(s) in the caller is still false on the
+        // source string, so guard on the drawn result via the second
+        // SmallTextPrefix pass: it already translated, and TrLabel on the
+        // source would translate again — hence check Rev first).
+        // Known ActChip labels (NoteActRow): fallback when PadLang.T returns
+        // the source unchanged on the Off++ path (its result cache can hold
+        // the identity from a lookup made before our dictionary was active).
+        // Values mirror Lang/ru-mod.txt.
+        private static readonly Dictionary<string, string> ChipFallback = new Dictionary<string, string>
+        {
+            { "SNOOZE 10 MIN", "Отложить на 10 мин" },
+            { "MUTE", "Без звука" },
+            { "MUTED", "Без звука" },
+        };
+        private static readonly HashSet<string> ChipLog = new HashSet<string>();
+
+        private static string TrLabel(string s)
+        {
+            if (string.IsNullOrEmpty(s) || HasCyr(s) || _t == null)
+                return s;
+            // Under PadLang.Off++ (ActChip) _t() returns s unchanged, so
+            // lower Off for this one look-up and restore the SAVED value
+            // afterwards (never a hardcoded 1: the host may have raised it
+            // more than once, and restoring the wrong number silently
+            // re-enables translation for the rest of the host's draw).
+            int saved = -1;
+            if (_off != null)
+            {
+                saved = (int)_off.GetValue(null);
+                if (saved > 0)
+                    _off.SetValue(null, 0);
+            }
+            string tr;
+            try
+            {
+                tr = _t(s);
+            }
+            finally
+            {
+                if (saved > 0)
+                    _off.SetValue(null, saved);
+            }
+            return (!string.IsNullOrEmpty(tr) && HasCyr(tr)) ? tr : s;
+        }
+
+        // TrLabel result, with the hardcoded chip fallback applied when the
+        // dictionary lookup leaves the English label untouched. Logs once
+        // per label so the LogOutput shows whether the fallback fired.
+        private static string ChipLabel(string s)
+        {
+            // Known chips: the hardcoded value wins outright. PadLang.T can
+            // return a PARTIALLY translated label ("SNOOZE 10 МИН" — the MIN
+            // token translated, SNOOZE left English), which HasCyr would
+            // accept as success and show the hybrid. The fallback strings
+            // mirror ru-mod.txt, so preferring them loses nothing.
+            string fb;
+            if (ChipFallback.TryGetValue(s, out fb))
+            {
+                if (ChipLog.Add(s))
+                {
+                    try { LogW("FieldPad RU Tweaks: chip fallback '" + s + "' -> '" + fb + "'"); }
+                    catch { }
+                }
+                return fb;
+            }
+            string tr = TrLabel(s);
+            return tr;
+        }
+
+        // Postfix on PadGfx.SmallText: fires only on the Off++ path (ActChip
+        // draws its label with PadLang.Off raised, so SmallTextPrefix — which
+        // calls _t() — draws nothing). When Off is not raised the prefix
+        // already handled (or correctly skipped) the string, so do nothing.
+        // (the SET-chip shift lives inside SmallTextPrefix itself — see its
+        // first lines — so no second prefix is needed here.)
+        private static void SmallTextOffPostfix(object __instance, int x, int y, string s, int rgb, int maxWidth)
+        {
+            // No-op now: the Off++ chip labels are suppressed and drawn by
+            // SmallTextPrefix itself (see its first block). A postfix redraw
+            // would paint Russian over the still-drawn English glyphs.
+        }
+
+        // The StockHead TEAM pill is drawn left-aligned at a fixed x in a
+        // 90 px pill (PadOs.StockHead): "TEAM ON" / "TEAM +2" / "TEAM OFF".
+        // The dictionary values are sentence-case ("Обмен вкл"), but the host
+        // upper-cases them because the source is all-caps (PadLang.Case).
+        // CasePrefix already returns tr as-is for ru/ru-mod, so the caps must
+        // come from somewhere else: TextPrefix/TextWidthPrefix re-look-up the
+        // label. De-cap the three TEAM variants here, at the draw, and keep
+        // the width patch on the de-capped length so the pill does not clip.
+        private static string DecapTeam(string s)
+        {
+            if (s == "ОБМЕН ВКЛ" || s.StartsWith("ОБМЕН +"))
+                return "Обмен" + s.Substring(5);
+            if (s == "ОБМЕН ВЫКЛ")
+                return "Обмен выкл";
+            return s;
+        }
+
+
+        // NotesPanel draws the grey "SET" chip label at (num7+3, +1) — row+4
+        // baseline, i.e. the SAME y as the right-aligned clock at row+4. When
+        // the head is long (Russian "Чс: инструкция: …" up to ~250 px), the
+        // head text runs under the clock and the two garble ("Задано"+"04:5x"
+        // read as one smudge). Shift only the short "SET" label down into the
+        // body area (row+12, where the body lines start) — it stays clickable
+        // (the Tip/Clicked rect is separate and keeps its own coordinates),
+        // and the clock keeps a clean right edge. Matches the exact literal
+        // the host passes for both the drawn string and its width.
 
         // Fits a Russian string into maxWidth px at advance px per char: whole
         // words first ("Количество" in a 40 px slot -> "Колич~"), like the mod's
@@ -775,6 +944,12 @@ namespace FieldPadRuTweaks
                 __result = 0;
                 return false;
             }
+            string dc = DecapTeam(s);
+            if (dc != s)
+            {
+                __result = dc.Length * 7 - 1; // bold advance, matches TextPrefix __4
+                return false;
+            }
             return true;
         }
 
@@ -793,6 +968,10 @@ namespace FieldPadRuTweaks
                     __2 = "";
                     return;
                 }
+                // TEAM pill: de-cap before the width fit below (and so the
+                // draw itself is sentence-case). TextWidthPrefix matches the
+                // same forms so centred/right-aligned draws stay consistent.
+                __2 = DecapTeam(__2);
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
                 string tr = _t(__2);

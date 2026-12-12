@@ -4478,7 +4478,7 @@ SMART tuning	Настройка SMART
 SMART: WATCHING	SMART: слежу
 SNAP	Щёлк
 Snapshot	Снимок
-SNOOZE 10 MIN	Напомнить через 10 мин
+SNOOZE 10 MIN	Отложить на 10 мин
 So little methane that a Zrilian suffocates within seconds.	Метана так мало, что зрилианец задохнётся за секунды.
 So little oxygen that you suffocate within seconds.	Кислорода так мало, что вы задохнётесь за секунды.
 Socket #	Разъём #

@@ -232,3 +232,6 @@
 ^Mostly (.+?): it pushes the (.+?) out\. You suffocate here within seconds\. Helmet on; the lungs need ([\d,.]+) kPa (.+?) for a full breath\.$	В основном $1: он вытесняет $2. Здесь вы задохнётесь за секунды. Наденьте шлем; лёгким нужно $3 кПа $4 для полного вдоха.
 ^Mostly (.+?): it pushes the (.+?) out\. You suffocate here within seconds\. Helmet on; you need ([\d,.]+) kPa (.+?) to breathe\.$	В основном $1: он вытесняет $2. Здесь вы задохнётесь за секунды. Наденьте шлем; чтобы дышать, нужно $3 кПа $4.
 ^Below ([\d,.]+) kPa the lungs take less than a full breath and you slowly suffocate\. Keep the helmet on, add (.+?) or scrub out the (.+?)\.$	Ниже $1 кПа лёгкие берут меньше полного вдоха, и вы медленно задыхаетесь. Не снимайте шлем, добавьте $2 или выведите $3.
+^TEAM ON$	ОБМЕН ВКЛ
+^TEAM \+(\d+)$	Обмен +$1
+^TEAM: the audits of every tablet in the game are shared \(the newest count of each container wins\)\. (\d+) other tablets share now\.$	ОБМЕН: инвентаризации всех планшетов в игре общие (побеждает самый свежий подсчёт каждого контейнера). Сейчас делятся: $1.
