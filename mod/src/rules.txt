@@ -378,3 +378,35 @@ scroll up	листайте вверх
 ^([0-9.]+) MOL FROM TANK TO PIPE NETWORK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 mol от Цистерны к Сети труб$2
 ^([0-9.]+) MOL FROM OUTSIDE TO PIPE NETWORK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 mol от Снаружи к Сети труб$2
 ^([0-9.]+) MOL FROM PIPE NETWORK TO OUTSIDE(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 mol от Сети труб к Снаружи$2
+# --- Диагностика (словарь+правила, без патчей): целые строки ---
+^Network ([0-9]+) has no supply$	Сеть $1 без питания
+^NETWORK ([0-9]+) HAS NO SUPPLY$	Сеть $1 без питания
+^On data network ([0-9]+)$	В сети данных $1
+^([0-9]+) devices on it, 0 generators, 0 batteries\.$	$1 устройств на ней, 0 генераторов, 0 батарей.
+^([0-9]+) devices on it\.$	$1 устройств на ней.
+^Damage ([0-9.]+%)$	Повреждение $1
+^Damage ([0-9.]+%): the game counts it as broken\.$	Повреждение $1: игра считает устройство сломанным.
+^Damage ([0-9.]+%), build state ([0-9]+) of ([0-9]+)$	Повреждение $1, этап постройки $2 из $3
+^Build state ([0-9]+) of ([0-9]+)$	Этап постройки $1 из $2
+^Network ([0-9]+): ([^ ]+) used of ([^ ]+)\.$	Сеть $1: используется $2 из $3.
+^Network ([0-9]+): ([^ ]+) of ([^ ]+)(, batteries ([0-9.]+%))?$	Сеть $1: $2 из $3$4
+^([0-9]+) supplies, ([0-9]+) batteries on network ([0-9]+)$	$1 источников, $2 батарей в сети $3
+^Needs ([^,]+), the supplies give ([^.]+)\.$	Нужно $1, источники дают $2.
+^Batteries ([0-9.]+%) full\.$	Батареи заряжены на $1.
+^Stored ([^ ]+) of ([^ ]+)$	Накоплено $1 из $2
+^This device uses ([^.]+)\.$	Это устройство потребляет $1.
+^([0-9]+) fuses on this network\.$	$1 предохранителей в этой сети.
+^Making (.+)$	Производится: $1
+^Missing materials for (.+)$	Не хватает материалов для: $1
+^Missing: (.+)$	Не хватает: $1
+^Ready, not started: (.+)$	Готово, не запущено: $1
+^Press its start button or set Activate = 1\.$	Нажмите кнопку запуска или задайте Activate = 1.
+^Put what is missing into its import slot\.$	Положите недостающее в слот импорта.
+^No chip writes On: it was switched off by hand or by a logic writer\.$	Ни один чип не пишет Вкл: его выключили вручную или логикой.
+^OVERRIDE BYPASS holds On = 0$	Обход переопределения держит Вкл = 0
+^An override beats every chip and switch until it is released\.$	Переопределение сильнее любого чипа и выключателя, пока его не снять.
+^Nothing missing or used up\.$	Ничего не отсутствует и не израсходовано.
+^Lock = 1: buttons and the screen do nothing; logic still works\.$	Lock = 1: кнопки и экран не работают; логика действует.
+^Connect a data cable \(or a power and data cable\) to its data port\.$	Подключите кабель данных (или кабель питания и данных) к порту данных.
+^FIX: Add a generator, solar panel or battery to this network\.$	Исправление: нужен генератор, солнечная панель или батарея в эту сеть.
+^Add a generator, solar panel or battery to this network\.$	Нужен генератор, солнечная панель или батарея в эту сеть.

@@ -2594,7 +2594,6 @@ Lock ...	Замок ...
 Lock on	Захват
 LOCK ON	Захват
 Lock on the target card	Захват по карточке цели
-Locked	Закрыто
 LOCKED	Заблокировано
 LOCKING	Блокировка
 Log	Лог
@@ -10046,3 +10045,48 @@ TELEMETRY	Телеметрия
 Atmos	Атмосфера
 Scanner	Сканер
 Maintenance	Обслуживание
+LOOK AT THIS	Обратите внимание
+FINE	ОК
+Built and whole	Построено, целое
+Switched on	Включено
+Switched off	Выключено
+Broken	Сломано
+Badly damaged	Сильно повреждено
+Not finished	Не достроено
+No power cable	Нет кабеля питания
+Needs no power	Питание не требуется
+No error	Ошибки нет
+The device reports an error	Устройство сообщает ошибку
+No job	Нет работы
+Batteries empty	Батареи разряжены
+Network overloaded	Сеть перегружена
+The supplies give 0 W	Источники дают 0 Вт
+No power, though the network has some	Нет питания, хотя в сети оно есть
+Finish building it: the next step and its tool are in the device's tooltip.	Достройте его: следующий этап и инструмент указаны в подсказке устройства.
+Repair it (welder or the tool in its tooltip) or take it down and build it again.	Отремонтируйте (сварочный аппарат или инструмент из подсказки) либо снимите и постройте заново.
+Repair it before it breaks.	Отремонтируйте до поломки.
+Connect a cable to its power port. Some devices have power and data on separate ports.	Подключите кабель к порту питания. У некоторых устройств питание и данные — на разных портах.
+Add a generator, solar panel or battery to this network.	В эту сеть нужен генератор, солнечная панель или батарея.
+Charge the batteries or bring a generator back online.	Зарядите батареи или верните генератор в работу.
+Let the generators charge them, or cut loads so they can.	Дайте генераторам их зарядить или отключите нагрузки.
+Switch loads off in the Network Analyzer, or add supply.	Отключите нагрузки в Анализаторе сети или добавьте источник питания.
+Look for a broken fuse, a transformer or an APC between the network and the device.	Ищите перегоревший предохранитель, трансформатор или ББП между сетью и устройством.
+Turn it on. If a chip or an override sets it off, that wins again: fix that first.	Включите его. Если чип или обход снова его выключит, сначала устраните это.
+Release the override (Device Scanner > More).	Снимите переопределение (Сканер устройств > Ещё).
+Unlock it to use its buttons by hand.	Разблокируйте, чтобы пользоваться кнопками вручную.
+Pick something to make on its screen, or set RecipeHash by logic.	Выберите изделие на его экране или задайте RecipeHash логикой.
+No cable network on its power connector.	На силовом разъёме нет кабельной сети.
+No chip reads or sets it	Ни один чип его не читает и не задаёт
+No chip, sensor or logic device can read or set it.	Ни чип, ни датчик, ни логическое устройство не может его читать или задавать.
+Lock = 1: buttons and the screen do nothing; logic still works.	Lock = 1: кнопки и экран не работают; логика действует.
+A device works only when fully built.	Устройство работает только полностью построенным.
+All materials are in.	Все материалы на месте.
+It makes nothing right now.	Сейчас ничего не производится.
+Error = 0	Error = 0
+Error = 1. The checks below look for the reason.	Error = 1. Проверки ниже ищут причину.
+On = 0	Вкл = 0
+On = 1	Вкл = 1
+Locked	Закрыто
+BUILD	постройка
+SWITCH	Переключатель
+FIX	Исправить
