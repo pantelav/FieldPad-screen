@@ -2096,45 +2096,13 @@ namespace FieldPadRuTweaks
             }
         }
 
-        private static void DiagDetailPrefix(object __2, object __6)
+        private static void DiagDetailPrefix(object __6)
         {
             if (__6 == null)
                 return;
             try
             {
-                // DiagDetail signature: (DeviceInfo d, DiagResult r, x, y, w, h,
-                // DiagStep cause). Harmony __0 is the instance, __1 is d,
-                // __2 is r (DiagResult), __6 is cause (DiagStep).
-                // __6 = cause: the step the banner shows. But the DETAIL pane
-                // displays r.Steps[sel] - the SELECTED step, which is often not
-                // the cause (screenshot: cause = power 2/6, selected = lock
-                // 4/6, and the lock evidence stayed English because only the
-                // cause step was translated). Translate the cause AND every
-                // step of the result.
                 TranslateDiagStep(__6);
-                TranslateDiagResult(__2);
-            }
-            catch
-            {
-            }
-        }
-
-        // Translate every step of a DiagResult (public field Steps) so the
-        // selected step - not only the cause - is Russian in the detail pane.
-        private static void TranslateDiagResult(object result)
-        {
-            if (result == null)
-                return;
-            try
-            {
-                FieldInfo fSteps = result.GetType().GetField("Steps", BindingFlags.Public | BindingFlags.Instance);
-                if (fSteps == null)
-                    return;
-                System.Collections.IList steps = fSteps.GetValue(result) as System.Collections.IList;
-                if (steps == null)
-                    return;
-                for (int i = 0; i < steps.Count; i++)
-                    TranslateDiagStep(steps[i]);
             }
             catch
             {
