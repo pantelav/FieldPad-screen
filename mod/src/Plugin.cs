@@ -1729,79 +1729,6 @@ namespace FieldPadRuTweaks
             "EnInvitePanel", "EnPartners", "EnRanking", "EnRegister", "PaperDoc",
             "StoreLines", "DbDetail", "EnDetailBody", "EnCv"
         };
-        // Greedy word wrap to `width` chars, joining lines with '\n'.
-        // Used by WrapPrefix for DiagDetail's already-Russian strings: the
-        // original Wrap iterator ignores '\n' content semantics (it splits
-        // on ' '), truncates past maxLines, and its Clip would cut long
-        // lines - so we hand it pre-wrapped text whose every physical line
-        // already fits paneChars; it then passes them through unchanged.
-        // Never emits more than 3 lines (evidence allowance); Fix strings
-        // at pane width fit in 2 for everything currently in the dictionary,
-        // and if one ever needs 3, the third line is dropped by the
-        // original's maxLines=2 anyway - same as unpatched behaviour.
-        private static string PreWrapDiag(string s, int width)
-        {
-            if (string.IsNullOrEmpty(s) || width < 8)
-                return s;
-            // Keep any existing explicit breaks as hard paragraph boundaries.
-            string flat = s.Replace("\r\n", "\n").Replace("\r", "\n");
-            string[] paras = flat.Split('\n');
-            var lines = new System.Collections.Generic.List<string>();
-            foreach (string para in paras)
-            {
-                string[] words = para.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                if (words.Length == 0)
-                    continue;
-                string cur = "";
-                foreach (string w in words)
-                {
-                    if (cur.Length == 0)
-                    {
-                        if (w.Length <= width)
-                            cur = w;
-                        else
-                        {
-                            // Single word longer than the pane: hard-split it.
-                            string rest = w;
-                            while (rest.Length > width)
-                            {
-                                lines.Add(rest.Substring(0, width));
-                                rest = rest.Substring(width);
-                            }
-                            cur = rest;
-                        }
-                    }
-                    else if (cur.Length + 1 + w.Length <= width)
-                    {
-                        cur = cur + " " + w;
-                    }
-                    else
-                    {
-                        lines.Add(cur);
-                        if (w.Length <= width)
-                            cur = w;
-                        else
-                        {
-                            string rest = w;
-                            while (rest.Length > width)
-                            {
-                                lines.Add(rest.Substring(0, width));
-                                rest = rest.Substring(width);
-                            }
-                            cur = rest;
-                        }
-                    }
-                }
-                if (cur.Length > 0)
-                    lines.Add(cur);
-            }
-            if (lines.Count == 0)
-                return s;
-            if (lines.Count > 3)
-                lines.RemoveRange(3, lines.Count - 3);
-            return string.Join("\n", lines.ToArray());
-        }
-
         private static void WrapPrefix(ref string __0, ref int __1)
         {
             if (string.IsNullOrEmpty(__0))
@@ -1812,23 +1739,13 @@ namespace FieldPadRuTweaks
                 if (HasCyr(tr0))
                 {
                     // Already-Russian text (translated by DiagDetailPrefix
-                    // before this Wrap): for DiagDetail, force our own wrap
-                    // here in the prefix. The original Wrap iterator splits
-                    // on ' ' only and silently drops everything past
-                    // maxLines, so a Russian sentence longer than the
-                    // English budget lost its tail and TextPrefix clipped
-                    // the last visible line with "~". Pre-wrap to at most
-                    // the pane width (budget+14 chars, the sunken panel is
-                    // x+8..x+w-8) and embed real '\n' separators: the
-                    // original then re-wraps each physical line verbatim
-                    // (its split on ' ' keeps short lines intact), and the
-                    // line count fits the pane (Fix allows 2; we never emit
-                    // more than 2 for Fix-sized strings, evidence gets 3).
+                    // before this Wrap): the DiagDetail branch below still
+                    // needs to run, otherwise the Russian wraps at the
+                    // English budget and overflows the pane's line count.
                     if (CallerIsDiagDetail())
                     {
-                        int paneChars = Math.Max(8, __1 + 14);
-                        __0 = PreWrapDiag(tr0, paneChars);
-                        __1 = paneChars;
+                        int paneChars = __1 + 14;
+                        __1 = Math.Max(8, paneChars);
                     }
                     return;
                 }
