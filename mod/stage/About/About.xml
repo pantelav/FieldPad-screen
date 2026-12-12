@@ -3,16 +3,24 @@
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.2</Version>
+  <Version>1.1.3</Version>
   <Description>[h1]Русский[/h1]
-Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой ru.txt в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
+Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
-[b]Русский перевод[/b] · для FieldPad v1.7.6 (3820568523).
+[b]Русский перевод[/b] · для FieldPad v1.7.7 (3820568523).
+
+[b]Два русских языка — не путайтесь:[/b]
+· [b]Ru[/b] — язык от разработчика: Iwan добавил русский в FieldPad 1.7.7, но перевод там тоже не полный.
+· [b]Ru-mod[/b] — язык этого мода: полный словарь + правила + фиксы вёрстки и подсказок.
+В настройках языка планшета выбирайте «Русский (mod)» — это Ru-mod.
 
 [b]Честная оговорка:[/b] перевод нейросетевой, не ручной. Переведено не 100% — часть строк может остаться на английском, встречаются неточности, а местами встречается кривая вёрстка экранов.
 
+[h2]Как улучшить перевод[/h2]
+Словарь, правила и исходники лежат в репозитории: [url=https://github.com/pantelav/FieldPad-screen]github.com/pantelav/FieldPad-screen[/url] — там можно предложить правки перевода.
+
 [h2]Как включить[/h2]
-Подписаться в Workshop, отметить в StationeersLaunchPad, перезапустить игру и выбрать «Русский» в настройках языка планшета. Отписаться — и вернётся английский.
+Подписаться в Workshop, отметить в StationeersLaunchPad, перезапустить игру и выбрать «Русский (mod)» в настройках языка планшета. Отписаться — и вернётся английский (или авторский Ru).
 
 [h2]Требования[/h2]
 BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820568523) — этот мод зависит от него.
@@ -26,16 +34,24 @@ BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820
 [hr][/hr]
 
 [h1]English[/h1]
-A Russian translation of The "Mighty" SDS FieldPad Tablet (workshop 3820568523), shipped as its own mod. It doesn't touch the original: it just loads its own ru.txt dictionary into the tablet's language system, translates dynamic strings with a rules file, and draws small tablet captions in a Cyrillic 5x7 bitmap when they fit — otherwise it draws the original English.
+A Russian translation of The "Mighty" SDS FieldPad Tablet (workshop 3820568523), shipped as its own mod. It doesn't touch the original: it just loads its own dictionary into the tablet's language system, translates dynamic strings with a rules file, and draws small tablet captions in a Cyrillic 5x7 bitmap when they fit — otherwise it draws the original English.
 
-[b]Russian translation[/b] · for FieldPad v1.7.6 (3820568523).
+[b]Russian translation[/b] · for FieldPad v1.7.7 (3820568523).
+
+[b]Two Russian languages — don't mix them up:[/b]
+· [b]Ru[/b] is the developer's language: Iwan added Russian in FieldPad 1.7.7, but that translation is not complete either.
+· [b]Ru-mod[/b] is this mod's language: the full dictionary + rules + layout and tooltip fixes.
+In the tablet's language settings pick "Русский (mod)" — that's Ru-mod.
 
 [b]Honest note:[/b] this is a neural-network translation, not a hand-made one. It is not 100% complete — some strings may stay in English, some wording may be inaccurate, and on some screens the layout is rough (lines that don't fit the screen width, or are wrapped awkwardly). Russian lines are usually longer than the English ones, and the tablet screens have fixed widths. If you spot a bad screen, a screenshot in the comments helps.
 
 Small captions use the Cyrillic 5x7 font instead of falling back to English; if a caption doesn't fit its width, the original English is drawn. IC10 code and instruction names stay in English.
 
+[h2]How to improve the translation[/h2]
+Dictionary, rules and sources live in the repository: [url=https://github.com/pantelav/FieldPad-screen]github.com/pantelav/FieldPad-screen[/url] — translation fixes are welcome there.
+
 [h2]How to use[/h2]
-Subscribe on the Workshop, tick it in StationeersLaunchPad, restart once, and choose Русский in the tablet's language settings. Unsubscribe to go back to English.
+Subscribe on the Workshop, tick it in StationeersLaunchPad, restart once, and choose Русский (mod) in the tablet's language settings. Unsubscribe to go back to English (or the author's Ru).
 
 [h2]Requirements[/h2]
 BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523), which this mod depends on.
@@ -45,7 +61,25 @@ Dictionary, rules and plugin sources: [url=https://github.com/pantelav/FieldPad-
 
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
-  <ChangeLog>[b]v1.1.2[/b]
+  <ChangeLog>[b]v1.1.3[/b]
+- Язык мода выделен отдельно: словарь теперь грузится кодом ru-mod и отображается как «Русский (mod)». Автор Iwan в FieldPad 1.7.7 добавил свой русский (Ru) — он не полный, наш Ru-mod его не трогает и не затирает
+- Меню «Старт»: исправлен капс во всех подписях (проверка регистра знала только старый код ru и не признавала ru-mod)
+- Анализатор атмосферы: блок «Что делать» больше не рисуется в полширины (бюджет переноса резался дважды), заголовки опасностей не обрезаются, баннер опасности — в обычном регистре и читаемо: «Смертельно: не снимайте шлем»
+- Подсказка при наведении на опасность в анализаторе теперь переводится целиком (раньше оставалась английской)
+- Словарь, правила и исходники — в репозитории github.com/pantelav/FieldPad-screen, там можно предложить правки перевода
+
+[hr][/hr]
+
+[b]v1.1.3[/b]
+- The mod's language is now separate: the dictionary loads under the code ru-mod and shows as Русский (mod). Author Iwan added his own Russian (Ru) in FieldPad 1.7.7 — it is not complete either; our Ru-mod no longer overwrites it
+- Start menu: fixed ALL CAPS captions (the case check only knew the old ru code and did not recognise ru-mod)
+- Atmosphere analyzer: the "What to do" block no longer wraps at half width (wrap budget was cut twice), hazard titles are no longer clipped, and the danger banner is normal case and readable: Смертельно: не снимайте шлем
+- The hover tooltip on a hazard in the analyzer is now translated in full (it used to stay English)
+- Dictionary, rules and sources are in github.com/pantelav/FieldPad-screen — translation fixes are welcome there
+
+[hr][/hr]
+
+[b]v1.1.2[/b]
 - Названия предметов сверены с официальной русской локализацией игры: 15 строк, оставшихся английскими, 48 строк со смесью кириллицы и латиницы и 35 сломанных переводов заменены на официальные названия
 - Наборы (Kit) теперь называются «Набор (...)», как в игре, а не «Комплект (...)»
 - 27 служебных ключей-склеек (APPLIANCEMICROWAVE, MOTHERBOARDLOGIC и подобные) вместо идентификатора получили нормальные названия

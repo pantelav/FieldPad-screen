@@ -331,6 +331,9 @@ namespace FieldPadRuTweaks
             PatchSafe(textM, M(nameof(TextPrefix)), null, "PadGfx.Text");
             PatchSafe(caseM, M(nameof(CasePrefix)), null, "PadLang.Case");
             PatchSafe(t, null, M(nameof(TPostfix)), "PadLang.T");
+            MethodInfo useM = lang.GetMethod("Use", BindingFlags.Public | BindingFlags.Static);
+            if (useM != null)
+                PatchSafe(useM, M(nameof(UsePrefix)), null, "PadLang.Use");
             PatchSafe(stBig, mutePre, mutePost, "PadOs.StBig");
             PatchSafe(storeLines, M(nameof(StoreLinesPrefix)), null, "PadOs.StoreLines");
             MethodInfo tip = os.GetMethod("Tip", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -791,12 +794,20 @@ namespace FieldPadRuTweaks
 
         // Russian keeps the capitalisation written in the language file; every
         // other language keeps the mod's own rule (upper-case for caps sources).
+        // Both Russian codes count: the author's built-in "ru" (1.7.7+) and our
+        // mod "ru-mod" — the latter was missed when the dictionaries split, so
+        // every caps-key in our file (Start-menu subtitles etc.) rendered in
+        // ALL CAPS until this check learned the new code.
         private static bool CasePrefix(string tr, ref string __result)
         {
-            if (_code != null && _code() == "ru")
+            if (_code != null)
             {
-                __result = tr;
-                return false;
+                string c = _code();
+                if (c == "ru" || c == "ru-mod")
+                {
+                    __result = tr;
+                    return false;
+                }
             }
             return true;
         }
@@ -828,9 +839,15 @@ namespace FieldPadRuTweaks
             return ".";
         }
 
-        // Workshop build: the dictionary ships inside THIS mod (Lang/ru.txt next to
-        // the dll). The original mod only reads Lang/*.txt from its own folder,
-        // so inject it through its own PadLang.Load (replaces the "ru" entry).
+        // Workshop build: the dictionary ships inside THIS mod (Lang/ru-mod.txt
+        // next to the dll). Since FieldPad 1.7.7 the original ships its own
+        // Russian (Lang/ru.txt, code "ru"), so ours loads under the separate
+        // code "ru-mod": the Start-menu button then reads RU-MOD, the settings
+        // list shows "Русский (mod)" from the @name line, and the author's
+        // built-in Russian stays untouched. Without the UsePrefix below,
+        // PadOs.Frame/Background would call PadLang.Use(S.Lang) every frame,
+        // and if a save still holds "ru" our dictionary would never activate
+        // even though the user picked it... (see UsePrefix)
         private static void LoadOwnLanguage(Type lang)
         {
             try
@@ -841,18 +858,23 @@ namespace FieldPadRuTweaks
                     LogW("FieldPad RU Tweaks: PadLang.Load not found");
                     return;
                 }
-                string p = Path.Combine(SelfDir(), "Lang", "ru.txt");
+                string p = Path.Combine(SelfDir(), "Lang", "ru-mod.txt");
                 if (!File.Exists(p))
                 {
-                    LogW("FieldPad RU Tweaks: no own Lang/ru.txt in " + SelfDir());
+                    // fallback for pre-rename installs still carrying ru.txt
+                    p = Path.Combine(SelfDir(), "Lang", "ru.txt");
+                }
+                if (!File.Exists(p))
+                {
+                    LogW("FieldPad RU Tweaks: no own Lang/ru-mod.txt in " + SelfDir());
                     return;
                 }
-                load.Invoke(null, new object[] { "ru", File.ReadAllText(p, Encoding.UTF8) });
-                LogW("FieldPad RU Tweaks: own ru.txt loaded from " + p);
+                load.Invoke(null, new object[] { "ru-mod", File.ReadAllText(p, Encoding.UTF8) });
+                LogW("FieldPad RU Tweaks: own ru-mod.txt loaded from " + p);
             }
             catch (Exception e)
             {
-                LogW("FieldPad RU Tweaks: own ru.txt failed " + e.Message);
+                LogW("FieldPad RU Tweaks: own ru-mod.txt failed " + e.Message);
             }
         }
 
@@ -937,6 +959,30 @@ namespace FieldPadRuTweaks
             if (Rev.Count > 20000)
                 Rev.Clear();
             Rev[__result] = s;
+        }
+
+        // PadOs.Frame/Background call PadLang.Use(S.Lang) every frame. Once the
+        // user picked our "ru-mod" in settings, S.Lang holds "ru-mod" and the
+        // original Use activates our dictionary by itself. This prefix only
+        // guards the transition: if the CURRENT code is already ru-mod but the
+        // caller asks for "ru" (a save written before the split, where "ru"
+        // meant our dictionary), keep ru-mod instead of silently switching to
+        // the author's built-in Russian. A deliberate switch to "ru" from the
+        // settings list goes through the same Use("ru") call, so the user
+        // would have to pick ru-mod again — but the per-frame restore makes a
+        // deliberate pick impossible to distinguish from the restore. Trade-off
+        // accepted: our language, once active, sticks until changed in
+        // settings to something else (en/de/fr also pass through untouched).
+        private static void UsePrefix(ref string __0)
+        {
+            try
+            {
+                if (__0 == "ru" && _code != null && _code() == "ru-mod")
+                    __0 = "ru-mod";
+            }
+            catch
+            {
+            }
         }
 
         // Tooltips are built by joining pieces ("Here: " + kPa + " kPa, " + pct + " % of it.")
@@ -1128,36 +1174,90 @@ namespace FieldPadRuTweaks
             return s;
         }
 
-        // Wrap() counts characters of the English line to decide the breaks, then the
-        // line is drawn in Russian (6 px/char) and spills past the panel. Translate
-        // before wrapping AND shrink the char budget for Cyrillic text: Wrap works
-        // in abstract characters, so divide chars by 6/4 for text it will draw
-        // with the 5x7 font at 6 px per char (DbDetail passes (w-12)/4 assuming
-        // the 3x5 font at 4 px). Without this, Russian lines overflow right and
-        // the block runs down over "PAYMENT" (DbDetail guard is 7 px/line).
+        // Wrap() counts characters to decide the breaks, then the line is drawn
+        // in Russian (6 px/char) and would spill past the panel, so translate
+        // BEFORE wrapping. The char budget of many callers is already in 6 px
+        // chars ((w-20)/6): HazardList passes (w-20)/6, but an old blanket
+        // "*4/6" there cut the advice column to half width (7 short lines).
+        // The 4-to-6 shrink is only correct for callers that budget in 3x5-font
+        // chars ((w-12)/4), where the wrapped lines are drawn with SmallText:
+        // without the shrink the Russian lines run onto the next block.
+        //
+        // The divisor cannot be recovered from the budget value, so ask the
+        // caller: walk the stack for the nearest frame outside this class and
+        // look at its name. The set below is the per-call-site map of PadOs.Wrap
+        // (decompiled 3820568523): methods whose ONLY Wrap budget is /4, plus
+        // the /4 sites of mixed methods are excluded — DbDetail's /7 title and
+        // /4 body lines share one method, so name alone cannot tell them apart;
+        // the shrink there is applied to the /7 call too, which is harmless
+        // (bold title at 7px, budget shrunk by 4/6 just wraps a title earlier).
+        // ContractsApp/DsProjects/EnLetter mix /6 and /4: they keep the budget
+        // unshrunk, and any /4 line that overflows is refit word-wise at draw
+        // by SmallTextPrefix/TextPrefix instead of spilling.
+        //
+        // Guard against a second pass: if the input is already translated
+        // (Cyrillic), leave both text and budget untouched. That makes the
+        // prefix idempotent even if Harmony ever installs it twice.
+        private static readonly HashSet<string> FourPxWrapCallers = new HashSet<string>
+        {
+            "DbMine", "DbDispatch", "DsCodeTab", "DsDeviceList", "DsGalModal",
+            "DsInspector", "DsVarEditor", "DsWatchPicker", "EcDetail", "EcStepRow",
+            "EfDebt", "EfSummary", "EmOverview", "EmailView", "EnCloseCo",
+            "EnDuties", "EnDutyDetail", "EnFreightPanel", "EnIndustryTab",
+            "EnInvitePanel", "EnPartners", "EnRanking", "EnRegister", "PaperDoc",
+            "StoreLines", "DbDetail", "EnDetailBody", "EnCv"
+        };
         private static void WrapPrefix(ref string __0, ref int __1)
         {
-            if (string.IsNullOrEmpty(__0))
+            if (string.IsNullOrEmpty(__0) || HasCyr(__0))
                 return;
             try
             {
                 string tr = _t != null ? _t(__0) : __0;
                 if (string.IsNullOrEmpty(tr) || tr == __0)
                     tr = ApplyRules(__0);
-                if (!string.IsNullOrEmpty(tr) && HasCyr(tr))
-                {
-                    __0 = tr;
-                    // budget in 4px chars -> 6px chars
+                if (string.IsNullOrEmpty(tr))
+                    return;
+                __0 = tr;
+                if (!HasCyr(tr))
+                    return;
+                if (CallerBudgetsIn4pxChars())
                     __1 = Math.Max(8, __1 * 4 / 6);
-                }
-                else if (!string.IsNullOrEmpty(tr))
+            }
+            catch
+            {
+            }
+        }
+
+        // True when the nearest caller frame of PadOs.Wrap budgets its width in
+        // 3x5-font chars (/4). Those callers draw the wrapped lines with
+        // SmallText, so a Russian line at 6px advance needs the budget shrunk
+        // instead of overflowing into the next block.
+        private static bool CallerBudgetsIn4pxChars()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
                 {
-                    __0 = tr;
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return FourPxWrapCallers.Contains(m.Name);
                 }
             }
             catch
             {
             }
+            return false;
         }
 
         private static void TipPrefix(ref string __4)
@@ -1166,13 +1266,73 @@ namespace FieldPadRuTweaks
                 return;
             try
             {
+                // Split first, translate second: hazard titles are translated by
+                // TextPrefix BEFORE Tip() is called, so a whole-string lookup on
+                // "Мало кислорода (0.03 кПа).\nMostly carbon dioxide..." can
+                // never match. TranslateComposite handles only the untranslated
+                // (English) parts and leaves Cyrillic parts alone.
+                string joined = TranslateComposite(__4);
+                if (!string.IsNullOrEmpty(joined))
+                {
+                    __4 = ApplyRules(joined);
+                    return;
+                }
                 string tr = _t != null ? _t(__4) : __4;
-                __4 = ApplyRules(!string.IsNullOrEmpty(tr) ? tr : __4);
+                if (string.IsNullOrEmpty(tr))
+                    tr = __4;
+                __4 = ApplyRules(tr);
             }
             catch
             {
                 __4 = ApplyRules(__4);
             }
+        }
+
+        // Splits a code-built tooltip on ".\n" or " — " and translates each part
+        // through the dictionary (then rules). Returns null when nothing was
+        // translated, so the caller keeps the original string.
+        private static string TranslateComposite(string s)
+        {
+            try
+            {
+                string[] seps = new[] { ".\n", " — " };
+                foreach (string sep in seps)
+                {
+                    if (s.IndexOf(sep, StringComparison.Ordinal) < 0)
+                        continue;
+                    string[] parts = s.Split(new[] { sep }, StringSplitOptions.None);
+                    bool any = false;
+                    for (int i = 0; i < parts.Length; i++)
+                    {
+                        string p = parts[i].Trim();
+                        if (p.Length == 0)
+                            continue;
+                        if (HasCyr(p))
+                        {
+                            // Already translated (hazard title): keep as-is.
+                            parts[i] = p;
+                            continue;
+                        }
+                        string t = _t != null ? _t(p) : null;
+                        if (string.IsNullOrEmpty(t) || t == p)
+                            t = ApplyRules(p);
+                        if (!string.IsNullOrEmpty(t) && t != p)
+                        {
+                            parts[i] = t;
+                            any = true;
+                        }
+                        else
+                        {
+                            parts[i] = p;
+                        }
+                    }
+                    return any ? string.Join(sep, parts) : null;
+                }
+            }
+            catch
+            {
+            }
+            return null;
         }
 
         // HudAuto.Where returns a runtime-assembled prompt ("THIRSTY 11%: WATER ON YOU: ...")

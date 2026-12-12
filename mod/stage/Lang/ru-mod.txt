@@ -1,4 +1,4 @@
-@name Русский
+@name Русский (mod)
 @ Device	@ Устройство
 @your name (or @everyone) in a channel you are in	@ваше имя (или @everyone) в канале, где вы состоите
 #   AT THE HUB #	#   в хабе #
@@ -1396,7 +1396,10 @@ Damage countdown	Отсчёт до урона
 DANGER	Опасно
 Danger	Опасность
 DANGER: EXPLOSIVE	Опасно: взрывчатка
+DANGER: EXPLOSIVE MIX	Опасно: смесь взрывоопасна
 DANGER: FUEL GAS	Опасно: горючий газ
+DEADLY: HELMET ON	Смертельно: не снимайте шлем
+HELMET ON: Шлем надет
 Dangerously high pressure (# kPa)	Опасно высокое давление (# кПа)
 DARK	Темно
 DARK # min	ТЕМНО # мин
@@ -2782,6 +2785,8 @@ MOST POPULAR	Популярное
 most power: Volume Pump (Tank Farm) # kW	больше всего энергии: газовый компрессор (парк цистерн) # кВт
 Most tags	Больше всего меток
 Mostly hydrogen: it pushes the oxygen out. You suffocate here within seconds. Helmet on; you need # kPa oxygen to breathe.	В основном водород: он вытесняет кислород. Здесь вы задохнётесь за секунды. Наденьте шлем; чтобы дышать, нужно # кПа кислорода.
+Mostly #: it pushes the # out. You suffocate here within seconds. Helmet on; the lungs need # kPa # for a full breath.	В основном #: он вытесняет #. Здесь вы задохнётесь за секунды. Наденьте шлем; лёгким нужно # кПа # для полного вдоха.
+Below # kPa the lungs take less than a full breath and you slowly suffocate. Keep the helmet on, add # or scrub out the #.	Ниже # кПа лёгкие берут меньше полного вдоха, и вы медленно задыхаетесь. Не снимайте шлем, добавьте # или выведите #.
 MOUSE AND KEYS ON THIS TABLET	Мышь и клавиши на этом планшете
 MOVE	Двигать
 MOVE THE SDS FIRMWARE HERE	Переместите прошивку SDS сюда
@@ -3131,8 +3136,8 @@ NOT ENOUGH CREDITS ON YOUR CARDS.	На ваших картах недостат�
 Not enough credits on your cards.	На ваших картах недостаточно кредитов.
 Not enough methane (# kPa)	Недостаточно метана (# кПа)
 NOT ENOUGH ON YOUR CARD	На вашей карте недостаточно
-Not enough oxygen (# kPa)	Недостаточно кислорода (# кПа)
-Not enough oxygen (# kPa)   +# more	Недостаточно кислорода (# кПа)   ещё +#
+Not enough oxygen (# kPa)	Мало кислорода (# кПа)
+Not enough oxygen (# kPa)   +# more	Мало кислорода (# кПа)   ещё +#
 NOT FOUND	Не найдено
 NOT HELD BY THE SERVER	Не удерживается сервером
 NOT IN MY SCRIPTS NOW	Сейчас нет в моих скриптах
@@ -3703,7 +3708,7 @@ PRESSURE  # KPA  OK	Давление  # кпа  ок
 Pressure after	Давление после
 Pressure before the spark	Давление до искры
 Pressure danger from	Опасность давления от
-Pressure far too low (# kPa)	Давление куда ниже нормы (# кПа)
+Pressure far too low (# kPa)	Давление очень низкое (# кПа)
 Pressure from	Давление от
 Pressure high	Давление высокое
 PRESSURE LOSS	Потеря давления
@@ -8845,7 +8850,9 @@ BACK TO THE BUILDER'S CODE	ОБРАТНО К КОДУ СОЗДАТЕЛЯ
 BATTERY CRITICAL	БАТАРЕЯ КРИТИЧЕСКИ
 BENCHMARK: REPORT READY	ТЕСТ: ОТЧЁТ ГОТОВ
 BLACK BOX: DRAG TO REWIND	ЧЁРНЫЙ ЯЩИК: ТЯНИТЕ, ЧТОБЫ ОТМОТАТЬ
-BREATHABLE, BUT	ДЫШИТСЯ, НО
+BREATHABLE, BUT	Дышится, но осторожно
+CHECK IT	Проверьте
+LOOKS FINE	Выглядит нормально
 BUILD A WEATHER STATION FOR TYPE, TIME AND EFFECTS	Постройте метеостанцию для прогноза бури
 BUILD THEM ANYWHERE ON THIS WORLD. EVERY ONE ABOVE THE	СТРОЙТЕ ИХ ГДЕ УГОДНО В ЭТОМ МИРЕ. КАЖДЫЙ ВЫШЕ
 BUYERS TAKE AT ONCE	ПОКУПАТЕЛИ БЕРУТ СРАЗУ

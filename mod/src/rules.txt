@@ -1,4 +1,12 @@
 # HUD banners: PadLang.T never sees these (HudAuto.Banners/Lines/Where)
+# Analyzer hazard banner: assembled in code as "DEADLY: HELMET ON" etc.;
+# without a whole-string key the dictionary translated only its tail.
+^DEADLY: HELMET ON$	Смертельно: не снимайте шлем
+^DANGER: EXPLOSIVE MIX$	Опасно: смесь взрывоопасна
+^DANGER: EXPLOSIVE$	Опасно: взрывчатка
+^DANGER: FUEL GAS$	Опасно: горючий газ
+^BREATHABLE, BUT$	Дышится, но осторожно
+^DEADLY: (.+)$	Смертельно: $1
 ^THIRSTY ([\d,.]+%)$	Жажда ($1)
 ^THIRSTY ([\d,.]+()%?)\s*:\s*(.+)$	Жажда ($1): $3
 ^HUNGRY ([\d,.]+%)$	Голод ($1)
@@ -217,3 +225,10 @@
 ^Hello, (.+)$	Привет, $1
 ^Hello (.+),$	Привет, $1,
 ^(.+) in the Device Scanner$	$1 в сканере устройств
+
+# --- подсказки анализатора атмосферы: советы собирается в коде по шаблонам
+# (Mostly <gas>: it pushes the <gas> out. ...); целого ключа в словаре нет,
+# поэтому TranslateComposite ищет здесь совпадение по шаблону.
+^Mostly (.+?): it pushes the (.+?) out\. You suffocate here within seconds\. Helmet on; the lungs need ([\d,.]+) kPa (.+?) for a full breath\.$	В основном $1: он вытесняет $2. Здесь вы задохнётесь за секунды. Наденьте шлем; лёгким нужно $3 кПа $4 для полного вдоха.
+^Mostly (.+?): it pushes the (.+?) out\. You suffocate here within seconds\. Helmet on; you need ([\d,.]+) kPa (.+?) to breathe\.$	В основном $1: он вытесняет $2. Здесь вы задохнётесь за секунды. Наденьте шлем; чтобы дышать, нужно $3 кПа $4.
+^Below ([\d,.]+) kPa the lungs take less than a full breath and you slowly suffocate\. Keep the helmet on, add (.+?) or scrub out the (.+?)\.$	Ниже $1 кПа лёгкие берут меньше полного вдоха, и вы медленно задыхаетесь. Не снимайте шлем, добавьте $2 или выведите $3.
