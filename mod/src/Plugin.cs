@@ -446,6 +446,21 @@ namespace FieldPadRuTweaks
             {
                 Logger.LogWarning("FieldPad RU Tweaks: PadMod.HudAuto not found");
             }
+            // Forecast (WhatIf) notes: WiNotes cuts note.Text into two lines
+            // BEFORE any PadLang.T call, so the assembled English warning
+            // ("DOOR IS OPEN ALREADY: ...") reached the screen untranslated
+            // even though the same string translates fine elsewhere. Translate
+            // each note at the top of WiNotes, before the cut. Idempotent:
+            // already-Russian text is left alone.
+            MethodInfo wiNotes = os.GetMethod("WiNotes", BindingFlags.NonPublic | BindingFlags.Instance);
+            if (wiNotes != null)
+            {
+                PatchSafe(wiNotes, M(nameof(WiNotesPrefix)), null, "PadOs.WiNotes");
+            }
+            else
+            {
+                Logger.LogWarning("FieldPad RU Tweaks: PadOs.WiNotes not found");
+            }
 
             _done = true;
             Logger.LogInfo("FieldPad RU Tweaks: ready");
@@ -1742,6 +1757,43 @@ namespace FieldPadRuTweaks
             if (string.IsNullOrEmpty(tr) || tr == s)
                 return ApplyRules(s);
             return tr;
+        }
+
+        // WiNotesPrefix: translate every note in the outcome before WiNotes
+        // cuts it into at most two lines. WiNote is a class with public fields
+        // (Level/Text/Side), so mutating Text in place is safe and visible to
+        // the original body. Already-Russian notes are skipped (idempotent).
+        private static void WiNotesPrefix(object __4)
+        {
+            if (__4 == null)
+                return;
+            try
+            {
+                FieldInfo fNotes = __4.GetType().GetField("Notes", BindingFlags.Public | BindingFlags.Instance);
+                if (fNotes == null)
+                    return;
+                System.Collections.IList notes = fNotes.GetValue(__4) as System.Collections.IList;
+                if (notes == null)
+                    return;
+                for (int i = 0; i < notes.Count; i++)
+                {
+                    object note = notes[i];
+                    if (note == null)
+                        continue;
+                    FieldInfo fText = note.GetType().GetField("Text", BindingFlags.Public | BindingFlags.Instance);
+                    if (fText == null)
+                        continue;
+                    string cur = fText.GetValue(note) as string;
+                    if (string.IsNullOrEmpty(cur) || HasCyr(cur))
+                        continue;
+                    string tr = TranslateWithRules(cur);
+                    if (!string.IsNullOrEmpty(tr) && tr != cur)
+                        fText.SetValue(note, tr);
+                }
+            }
+            catch
+            {
+            }
         }
 
         // HudAuto.Banners fills List<HudRow> with Name = Title + Value ("THIRSTY 11%")

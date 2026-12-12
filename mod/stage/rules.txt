@@ -270,7 +270,7 @@ VENT IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Вентиляция уже
 ^([0-9.]+) MOL FROM (.+) TO (.+?)(, SETTLED IN ABOUT (.+))?$	$1 мол от $2 к $3$4
 , SETTLED IN ABOUT ([0-9.]+) MIN$	, установится примерно за $1 мин
 , SETTLED IN ABOUT ([0-9.]+) S$	, установится примерно за $1 с
-^(ROOM|PIPE NETWORK|TANK)  ([0-9.]+) M3(  ([0-9]+) HERE)?$	$1  $2 м³$3
+^(ROOM|PIPE NETWORK|TANK)  ([0-9.]+) M3(  ([0-9]+) HERE)?$	$1  $2 м3$3
 ^ATM(?:0|O)S WHAT IF$	Атмосфера: прогноз
 ^WHAT IF SAYS DANGER\. PULL THE LEVER TO (.+)$	Прогноз говорит «Опасно». Потяни рычаг, чтобы: $1
 
