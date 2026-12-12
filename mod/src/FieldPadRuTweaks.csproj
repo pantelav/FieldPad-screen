@@ -5,7 +5,7 @@
     <AssemblyName>FieldPadRuTweaks</AssemblyName>
     <RootNamespace>FieldPadRuTweaks</RootNamespace>
     <LangVersion>9.0</LangVersion>
-    <Version>1.1.3</Version>
+    <Version>1.1.4</Version>
     <DebugType>none</DebugType>
     <NoWarn>CS0436;CS1701;CS1702</NoWarn>
   </PropertyGroup>
