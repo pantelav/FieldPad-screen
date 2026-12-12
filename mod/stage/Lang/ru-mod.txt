@@ -10068,3 +10068,5 @@ On = 1	Вкл = 1
 On = 0	Вкл = 0
 Error = 1. The checks below look for the reason.	Error = 1. Проверки ниже ищут причину.
 Error = 0	Error = 0
+LOOK AT THIS	Смотрите
+Unlock it to use its buttons by hand.	Разблокируйте для кнопок вручную.

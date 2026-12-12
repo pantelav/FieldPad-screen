@@ -461,6 +461,21 @@ namespace FieldPadRuTweaks
             {
                 Logger.LogWarning("FieldPad RU Tweaks: PadOs.WiNotes not found");
             }
+            // Forecast (WhatIf) notes: WiNotes cuts note.Text into two lines
+            // BEFORE any PadLang.T call, so the assembled English warning
+            // ("DOOR IS OPEN ALREADY: ...") reached the screen untranslated
+            // even though the same string translates fine elsewhere. Translate
+            // each note at the top of WiNotes, before the cut. Idempotent:
+            // already-Russian text is left alone.
+            MethodInfo diagDetail = os.GetMethod("DiagDetail", BindingFlags.NonPublic | BindingFlags.Instance);
+            if (diagDetail != null)
+            {
+                PatchSafe(diagDetail, M(nameof(DiagDetailPrefix)), null, "PadOs.DiagDetail");
+            }
+            else
+            {
+                Logger.LogWarning("FieldPad RU Tweaks: PadOs.DiagDetail not found");
+            }
 
             _done = true;
             Logger.LogInfo("FieldPad RU Tweaks: ready");
@@ -1935,6 +1950,73 @@ namespace FieldPadRuTweaks
                     if (!string.IsNullOrEmpty(tr) && tr != cur)
                         fText.SetValue(note, tr);
                 }
+            }
+            catch
+            {
+            }
+        }
+
+        // DiagDetailPrefix: the diagnostics detail pane wraps Evidence and Fix
+        // with PadGfx.Wrap BEFORE any Text/T call (3 lines max for evidence),
+        // so only whole-line fragments reached the translator and the English
+        // bodies survived ("7 devices on it, 0 generators, 0 batteries." /
+        // "Add a generator, ...") even though the same strings translate in
+        // the banner. Translate the step's Title/Evidence/Fix fields before
+        // the wrap. DiagStep fields are public; mutation is visible to the
+        // original body and to the banner path (same step object).
+        private static void TranslateDiagStep(object step)
+        {
+            if (step == null)
+                return;
+            Type st = step.GetType();
+            FieldInfo fTitle = st.GetField("Title", BindingFlags.Public | BindingFlags.Instance);
+            if (fTitle != null)
+            {
+                string cur = fTitle.GetValue(step) as string;
+                if (!string.IsNullOrEmpty(cur) && !HasCyr(cur))
+                {
+                    string tr = TranslateWithRules(cur);
+                    if (!string.IsNullOrEmpty(tr) && tr != cur)
+                        fTitle.SetValue(step, tr);
+                }
+            }
+            FieldInfo fFix = st.GetField("Fix", BindingFlags.Public | BindingFlags.Instance);
+            if (fFix != null)
+            {
+                string cur = fFix.GetValue(step) as string;
+                if (!string.IsNullOrEmpty(cur) && !HasCyr(cur))
+                {
+                    string tr = TranslateWithRules(cur);
+                    if (!string.IsNullOrEmpty(tr) && tr != cur)
+                        fFix.SetValue(step, tr);
+                }
+            }
+            FieldInfo fEv = st.GetField("Evidence", BindingFlags.Public | BindingFlags.Instance);
+            if (fEv != null)
+            {
+                System.Collections.IList ev = fEv.GetValue(step) as System.Collections.IList;
+                if (ev != null)
+                {
+                    for (int i = 0; i < ev.Count; i++)
+                    {
+                        string cur = ev[i] as string;
+                        if (string.IsNullOrEmpty(cur) || HasCyr(cur))
+                            continue;
+                        string tr = TranslateWithRules(cur);
+                        if (!string.IsNullOrEmpty(tr) && tr != cur)
+                            ev[i] = tr;
+                    }
+                }
+            }
+        }
+
+        private static void DiagDetailPrefix(object __6)
+        {
+            if (__6 == null)
+                return;
+            try
+            {
+                TranslateDiagStep(__6);
             }
             catch
             {

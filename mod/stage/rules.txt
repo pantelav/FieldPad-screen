@@ -434,3 +434,9 @@ scroll up	листайте вверх
 ^Nothing missing or used up\.$	Ничего не отсутствует и не израсходовано.
 ^NETWORK ([0-9]+) HAS NO SUPPLY$	Сеть $1 без питания
 ^Damage ([0-9.]+%)$	Повреждение $1
+^NETWORK ([0-9]+) HAS NO SUPPLY$	Сеть $1 без питания
+^Network ([0-9]+) has no supply$	Сеть $1 без питания
+FIX: Add a generator, solar panel or battery to this network\.	Исправление: нужен генератор, солнечная панель или батарея в эту сеть.
+Add a generator, solar panel or battery to this network\.	Нужен генератор, солнечная панель или батарея в эту сеть.
+^([0-9]+) devices on it, 0 generators, 0 batteries\.$	$1 устройств на ней, 0 генераторов, 0 батарей.
+Lock = 1: buttons and the screen do nothing; logic still works\.	Lock = 1: кнопки и экран не работают; логика действует.
