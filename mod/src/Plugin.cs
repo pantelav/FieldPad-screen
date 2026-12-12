@@ -1165,7 +1165,15 @@ namespace FieldPadRuTweaks
                     if (dt != null && dt.FullName != null
                         && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
                         continue;
-                    return m.Name == "DiagDetail";
+                    // Wrap is an iterator state machine: its MoveNext frame is
+                    // the first non-plugin frame, DiagDetail sits behind it.
+                    // Scan the whole stack for DiagDetail instead of returning
+                    // on the first frame (fix10 failed for exactly this).
+                    if (m.Name == "DiagDetail")
+                        return true;
+                    if (m.Name == "MoveNext")
+                        continue;
+                    return false;
                 }
             }
             catch
