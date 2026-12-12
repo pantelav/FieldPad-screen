@@ -1100,6 +1100,35 @@ namespace FieldPadRuTweaks
             return false;
         }
 
+        // Same stack walk, scoped to the diagnostics chain list (DiagChain):
+        // area + title rows there use 4px budgets for 6px Russian glyphs.
+        private static bool CallerIsDiagChain()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return m.Name == "DiagChain";
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
             try
@@ -1126,6 +1155,22 @@ namespace FieldPadRuTweaks
                     string trH = _t(__2);
                     if (!string.IsNullOrEmpty(trH) && HasCyr(trH) && trH.Length * 6 - 1 > __5)
                         __5 = trH.Length * 6 - 1;
+                }
+                // Diagnostics chain (DiagChain): Area is fixed at x+48 and the
+                // title is clipped to (w-52)/6 chars at 4px budgeting by the
+                // original. Russian areas/titles were drawn at that 4px budget
+                // in 6px glyphs and word-refitted, chopping long labels
+                // mid-word ("постройкBuilt", "ПереключSwitched") and letting
+                // the NEXT column paint over the tail. For this caller use the
+                // full panel width for both columns instead: the area label
+                // can overflow into the empty title start, and the title can
+                // overflow into the empty right side of its row. A lost label
+                // is worse than a temporary overlap inside the row.
+                if (__2 != null && CallerIsDiagChain())
+                {
+                    string trD = _t(__2);
+                    if (!string.IsNullOrEmpty(trD) && HasCyr(trD))
+                        __5 = Math.Max(__5, trD.Length * 6 - 1);
                 }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
