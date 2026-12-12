@@ -6383,7 +6383,7 @@ Lamp timer (IC10)	Таймер лампы (IC10)
 DOORS	Двери
 FAULTS	Неисправности
 LIMIT REACHED	Лимит достигнут
-WHAT IF	Что если
+WHAT IF	Прогноз
 more in the Nets tab	больше во вкладке Сети
 ROOM SCANNER	Сканер комнат
 SCAN READY	Скан готов
@@ -6494,7 +6494,7 @@ FALL LIMIT	Предел падения
 -3 MIN	-3 мин
 (KPA/S)	(Кпа/с)
 NO ACTIONS YET	Действий пока нет
-TRACE	Трасса
+TRACE	Связи
 CHIP TRACE	Трасса чипа
 GRAPH	Граф
 CHIPS IN	Чипов внутри

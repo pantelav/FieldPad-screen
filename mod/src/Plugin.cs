@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.9")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.10")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
