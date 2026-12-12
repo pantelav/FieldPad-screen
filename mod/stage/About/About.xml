@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ModMetadata xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+<ModMetadata>
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.6</Version>
+  <Version>1.1.7</Version>
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
@@ -59,108 +59,20 @@ BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523
 
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
-  <ChangeLog>[b]v1.1.6[/b]
-- «Живой вид» повсюду теперь «трансляция»: экран трансляции в Связи, запросы трансляции и карточка лицензии («Трансляции»)
-- Подсказка кнопки SDS тоже переводится целиком: «Библиотека приложений, Магазин SDS, Служба поддержки SDS»
-- Лицензии магазина: Stockpile теперь «Склад», Jetpack Overclock - «Разгон джетпака» (пункты про скорость, режим MAX и показ температуры переписаны), Deep Mining - «Добыча в этом месте», OVERRIDE BYPASS - понятное описание вместо дословного, Sensor Suite - без «мезона» в описании
+  <ChangeLog>
+[b]v1.1.7[/b]
+- Уведомления (колокольчик): заголовки инструкций ЧС и кнопки «Напомнить через 10 мин» / «Без звука» теперь по-русски; подпись терминального статуса опущена ниже и больше не налезает на время
+- «Склады»: кнопка «&lt; Библиотека» не выходит за пределы, подсказка кнопки обмена переводится целиком, подсказки раздела «Как считает HALVOR» влезают в панель; сама кнопка обмена без капса — «Обмен вкл» / «Обмен выкл» / «Обмен +N»
+- Страница «Счёт»: статус «Есть» вместо длинной надписи о собственности, «Подробно» вместо «Подробности» — больше ничего не перекрывает
+- Магазин, шапка: «Дом» — «Главная», «Планы» — «Тарифы», «Счёт» — «Аккаунт"
 
 [hr][/hr]
 
-[b]v1.1.6[/b]
-- "Live view" is now "трансляция" (broadcast) everywhere: the Comms broadcast screen, broadcast requests and the licence card ("Трансляции")
-- The SDS taskbar tooltip now translates fully too: "Библиотека приложений, Магазин SDS, Служба поддержки SDS"
-- Store licences: Stockpile is now Склад, Jetpack Overclock is Разгон джетпака (rewritten speed, MAX mode and temperature bullets), Deep Mining reads Добыча в этом месте, OVERRIDE BYPASS has a plain description instead of a literal one, Sensor Suite drops "мезон" from its description
-
-[hr][/hr]
-
-[b]v1.1.5[/b]
-- Анализатор атмосферы: подпись «N находок» рядом с баннером опасности убрана - длинные русские баннеры больше не налезают на счётчик (сам список находок под баннером на месте)
-- Подсказки кнопок панели задач справа от «Пуск»: теперь переводится весь список приложений («Датчики: Анализатор атмосферы, Сканер устройств, …»), а раньше названия оставались на английском
-
-[hr][/hr]
-
-[b]v1.1.5[/b]
-- Atmosphere analyzer: the "N findings" count next to the hazard banner is gone - long Russian banners no longer spill under it (the findings list under the banner stays)
-- Taskbar button tooltips right of Start: the whole app list now translates ("Датчики: Анализатор атмосферы, Сканер устройств, ..."), before the app names stayed English
-
-[hr][/hr]
-
-[b]v1.1.4[/b]
-- Меню «Пуск»: кнопка «Старт» теперь «Пуск», колонка «Сенсор» — «Датчики», «Экип» — «Снаряжение», «Библиотека» — «Библиотека приложений», подпись сканера комнат — «3D обзор области»
-- Экран скафандра: «Воткнуть в скафандр» — «Подключить к скафандру», «Вынуть» — «Отключить», индикатор «Ранец» — «Джетпак», «настройки: TAB авто» — «Настройки: вкладка AUTO»
-- Вкладка «Почему» на экране скафандра переименована в «Журнал» — там журнал событий автоматики скафандра
-- Описание: убран дублирующий раздел «Репозиторий» (ссылка осталась в «Как улучшить перевод»), добавлено пояснение про поддержку русского языка автором оригинала
-
-[hr][/hr]
-
-[b]v1.1.4[/b]
-- Start menu: the Start button is now Пуск, the Sensor column is Датчики, Gear is Снаряжение, Library is Библиотека приложений, and the room scanner subtitle reads 3D обзор области
-- Suit screen: Воткнуть в скафандр is now Подключить к скафандру, Вынуть is Отключить, the Backpack indicator is Джетпак, and настройки: TAB авто is Настройки: вкладка AUTO
-- The suit screen's Почему tab is renamed Журнал — it is the suit automatics event log
-- Description: removed the duplicate Repository section (the link stays in How to improve the translation) and added a note about the original author adding Russian support
-
-[hr][/hr]
-
-[b]v1.1.3[/b]
-- Язык мода выделен отдельно: словарь теперь грузится кодом ru-mod и отображается как «Русский (mod)». Автор Iwan в FieldPad 1.7.7 добавил свой русский (Ru) — он не полный, наш Ru-mod его не трогает и не затирает
-- Меню «Старт»: исправлен капс во всех подписях (проверка регистра знала только старый код ru и не признавала ru-mod)
-- Анализатор атмосферы: блок «Что делать» больше не рисуется в полширины (бюджет переноса резался дважды), заголовки опасностей не обрезаются, баннер опасности — в обычном регистре и читаемо: «Смертельно: не снимайте шлем»
-- Подсказка при наведении на опасность в анализаторе теперь переводится целиком (раньше оставалась английской)
-- Словарь, правила и исходники — в репозитории github.com/pantelav/FieldPad-screen, там можно предложить правки перевода
-
-[hr][/hr]
-
-[b]v1.1.3[/b]
-- The mod's language is now separate: the dictionary loads under the code ru-mod and shows as Русский (mod). Author Iwan added his own Russian (Ru) in FieldPad 1.7.7 — it is not complete either; our Ru-mod no longer overwrites it
-- Start menu: fixed ALL CAPS captions (the case check only knew the old ru code and did not recognise ru-mod)
-- Atmosphere analyzer: the "What to do" block no longer wraps at half width (wrap budget was cut twice), hazard titles are no longer clipped, and the danger banner is normal case and readable: Смертельно: не снимайте шлем
-- The hover tooltip on a hazard in the analyzer is now translated in full (it used to stay English)
-- Dictionary, rules and sources are in github.com/pantelav/FieldPad-screen — translation fixes are welcome there
-
-[hr][/hr]
-
-[b]v1.1.2[/b]
-- Названия предметов сверены с официальной русской локализацией игры: 15 строк, оставшихся английскими, 48 строк со смесью кириллицы и латиницы и 35 сломанных переводов заменены на официальные названия
-- Наборы (Kit) теперь называются «Набор (...)», как в игре, а не «Комплект (...)»
-- 27 служебных ключей-склеек (APPLIANCEMICROWAVE, MOTHERBOARDLOGIC и подобные) вместо идентификатора получили нормальные названия
-- Добавлен отсутствовавший заголовок раздела BIOS «Оборудование»
-- Из rules.txt удалены 27 дублирующихся правил
-- Меню «Старт»: убраны капс и неестественные сокращения в подписях (Запасы / осталось времени, Питание / газ / жидкость, Хэш / единицы / справка, Внешние модули, Плеер ПК / моя музыка и другие), все подписи укладываются в слот
-- Добавлены отсутствовавшие переводы TELEMETRY, Atmos, Scanner, Maintenance
-- Сокращены подписи «Связь с чипом», «Связь со скафандром» и «Горячие клавиши» — длинные значения обрезались в списке недавних элементов
-- Приветствие в меню и тултип «... in the Device Scanner» теперь переводятся (составные строки, которых нет в словаре)
-
-[hr][/hr]
-
-[b]v1.1.2[/b]
-- Item names checked against the game's official Russian localization: 15 strings that stayed English, 48 strings mixing Cyrillic and Latin, and 35 broken translations are replaced with the official names
-- Kits are now called Набор (...) as in the game, not Комплект (...)
-- 27 internal glued keys (APPLIANCEMICROWAVE, MOTHERBOARDLOGIC and the like) now carry real names instead of the raw id
-- Added the missing BIOS section header Оборудование
-- Removed 27 duplicate rules from rules.txt
-- Start menu: removed caps and awkward abbreviations from captions (Запасы / осталось времени, Питание / газ / жидкость, Хэш / единицы / справка, Внешние модули, Плеер ПК / моя музыка and others); every caption now fits its slot
-- Added the missing TELEMETRY, Atmos, Scanner and Maintenance translations
-- Shortened the Chip Link, Suit Link and Hotkeys labels - the long ones were cut off in the recent items row
-- The menu greeting and the "... in the Device Scanner" tooltip are now translated (composite strings that are not in the dictionary)
-
-[hr][/hr]
-
-[b]v1.1.1[/b]
-- Анализатор атмосферы, калькуляторы и сканер комнаты: подпись объёма теперь «Объём» вместо «Громкость». В коде одна английская строка Volume служила и для объёма газа, и для громкости — в этих экранах литерал заменён
-- В настройках звука громкость осталась громкостью
-
-[hr][/hr]
-
-[b]v1.1.1[/b]
-- Atmos analyzer, calculators and room scan: the gas volume label now reads Объём instead of Громкость. One English string, Volume, served both the gas volume and the sound level; the literal is swapped in those screens only
-- The sound settings still say volume
-
-[hr][/hr]
-
-[b]v1.1.0[/b]
-- Первый релиз в Workshop: перевод планшета SDS FieldPad на русский (словарь + плагин FieldPadRuTweaks)
-- Требуется оригинальный мод The "Mighty" SDS FieldPad Tablet (3820568523) — прописан зависимостью DependsOn
-- Нейросетевой перевод, переведено не полностью; встречаются неточности и кривая вёрстка некоторых экранов
+[b]v1.1.7[/b]
+- Notifications (bell): emergency guide titles and the "Snooze 10 min" / "Mute" buttons are now in Russian; the grey status label sits lower and no longer overlaps the time
+- Stockpile: the "&lt; Library" button no longer spills out, the sharing button's tooltip translates in full, the "How Halvor counts" hints fit their panel, and the sharing button itself is sentence-case: Обмен вкл / Обмен выкл / Обмен +N
+- Account page: status reads Есть instead of the long ownership line, Подробно instead of Подробности — nothing overlaps anymore
+- Store header: Дом is now Главная, Планы is now Тарифы, Счёт is now Аккаунт
 </ChangeLog>
   <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />

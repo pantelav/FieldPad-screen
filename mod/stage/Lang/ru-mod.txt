@@ -324,7 +324,7 @@ WATCH THE ORDER BOOKS AND THE NEWS	Следить за книгами заказ
 3D AREA SURVEY	3D обзор области
 4 MIN	4 мин
 < App Library	< Библиотека приложений
-< APP LIBRARY	< Библиотека приложений
+< APP LIBRARY	< Библиотека
 < APPS	< Прил.
 < BACK	Назад
 < Back	< Назад
@@ -467,7 +467,7 @@ Above this much nitrous oxide you are knocked out.	Выше такого кол�
 Above this the game counts breathing as stressed.	Выше этого игра считает дыхание затруднённым.
 Accent colour	Акцентный цвет
 ACCEPT	Принять
-ACCOUNT	Счёт
+ACCOUNT	Аккаунт
 ACCOUNT MANAGER	Менеджер
 Action	Действие
 Actions	Действия
@@ -1477,7 +1477,7 @@ DESCRIPTION	Описание
 Desert tan with dark diagonal bands.	Пустынный беж с тёмными диагоналями.
 DESIGN	Дизайн
 DESIGN, DATA AND STYLE NO LONGER CHANGE THIS CODE. THE PICTURE THERE IS THE OLD ONE.	Дизайн, данные и стиль больше не меняют этот код. картинка там старая.
-DETAILS	Подробности
+DETAILS	Подробно
 Details	Подробности
 Details: # characters at least	Подробности: не менее # символов
 DETECT	Обнаружить
@@ -1624,6 +1624,22 @@ Emergency guide	Инструкция ЧС
 Emergency guides	Инструкции ЧС
 EMERGENCY IS IN ALPHA	Чс в альфе
 EMERGENCY: GUIDE #	Чс: инструкция #
+EMERGENCY: GUIDE FIRE	Чс: инструкция: Пожар
+GUIDE FIRE	Инструкция ЧС: Пожар
+GUIDE PRESSURE LOSS	Инструкция ЧС: Потеря давления
+GUIDE TOXIC AIR	Инструкция ЧС: Токсичный воздух
+GUIDE LIQUID IN A GAS PIPE	Инструкция ЧС: Жидкость в газовой трубе
+GUIDE STORM	Инструкция ЧС: Буря
+GUIDE SUIT AIR RUNNING OUT	Инструкция ЧС: Воздух в скафандре кончается
+GUIDE BLACKOUT	Инструкция ЧС: Обесточено
+GUIDE TOO HOT OR TOO COLD	Инструкция ЧС: Слишком жарко или холодно
+EMERGENCY: GUIDE PRESSURE LOSS	Чс: инструкция: Потеря давления
+EMERGENCY: GUIDE TOXIC AIR	Чс: инструкция: Токсичный воздух
+EMERGENCY: GUIDE LIQUID IN A GAS PIPE	Чс: инструкция: Жидкость в газовой трубе
+EMERGENCY: GUIDE STORM	Чс: инструкция: Буря
+EMERGENCY: GUIDE SUIT AIR RUNNING OUT	Чс: инструкция: Воздух в скафандре кончается
+EMERGENCY: GUIDE BLACKOUT	Чс: инструкция: Обесточено
+EMERGENCY: GUIDE TOO HOT OR TOO COLD	Чс: инструкция: Слишком жарко или холодно
 empty	пусто
 Empty	Пусто
 EMPTY	Пусто
@@ -1902,7 +1918,7 @@ FREIGHTER CARGO +#%	Груз грузовика +#%
 FREIGHTER FEE #%	Плата за грузовик #%
 FREIGHTERS A CLICK CALLS	Грузовики по одному клику
 FRIDGE WITHOUT POWER: COLD STORE	Холодильник без питания: холодный склад
-FRIDGES, SUIT STORAGE.	Холодильники, хранение скафандров.
+FRIDGES, SUIT STORAGE.	холодильники, шкафы скафандров.
 FROM	От
 From # kPa breathing gets unpleasant and harmful over time. A filtration unit or plants bring it down.	От # кПа дышать становится неприятно, со временем вредно. Фильтровальный блок или растения снизят его.
 FROM ABOVE	Сверху
@@ -2163,7 +2179,7 @@ HOLDING	Удержание
 HOLDING THE TABLET	Держит планшет
 Holds	Держит
 HOLDS ANY WRITABLE VALUE	Удерживает любое значение
-HOME	Дом
+HOME	Главная
 Home	Главная
 HOPE	Надежда
 Hot	Жарко
@@ -3477,7 +3493,7 @@ OWN	Своё
 OWN (THE ROWS BELOW)	Своё (строки ниже)
 OWN GOODS BONUS	Бонус за свой товар
 OWN GOODS BONUS +# CR OF # CR (NOT FROM THE HUB)	Бонус за свой товар +# CR из # CR (не из хаба)
-OWNED	В вашей собственности
+OWNED	Есть
 OWNER	Владелец
 Owner .............. Iwan	Владелец .............. Iwan
 OWNER: everything, hands the channel over, deletes it.	ВЛАДЕЛЕЦ: всё, передаёт канал, удаляет его.
@@ -3637,7 +3653,7 @@ Plain olive, as issued.	Простой оливовый, как выдают.
 PLAN	План
 PLAN DISCOUNT	Скидка по плану
 PLAN REPUTATION +#%	Репутация по плану +#%
-PLANS	Планы
+PLANS	Тарифы
 PLANS GIVE #% MORE REPUTATION	Планы дают на #% больше репутации
 Plant	Растение
 Plant Scanner	Сканер растений
@@ -3691,7 +3707,7 @@ Power use	Расход питания
 Power use. 1 = the game's tablet.	Расход питания. 1 = планшет игры.
 Powered	С питанием
 powered	с питанием
-POWERED CONTAINERS REPORT LIVE.	Контейнеры с питанием отчитываются вживую.
+POWERED CONTAINERS REPORT LIVE.	С питанием — отчитываются сами.
 powered, on, # W	с питанием, вкл, # Вт
 Prefab	Префаб
 Prefab hash	Хэш префаба
@@ -4423,7 +4439,7 @@ SIGNS AND EXTRAS	Знаки и дополнения
 silanol (# kPa)	силанол (# кПа)
 SILENT	Молча
 Silicon	Кремний
-SILOS, VENDING MACHINES, POWERED	Силосы, торговые автоматы, с питанием
+SILOS, VENDING MACHINES, POWERED	Силосы, торговые автоматы,
 Silver	Серебро
 SINCE	С
 SINCE THE LAST SOL	С последнего сола
@@ -4462,7 +4478,7 @@ SMART tuning	Настройка SMART
 SMART: WATCHING	SMART: слежу
 SNAP	Щёлк
 Snapshot	Снимок
-SNOOZE 10 MIN	Отложить на 10 мин
+SNOOZE 10 MIN	Напомнить через 10 мин
 So little methane that a Zrilian suffocates within seconds.	Метана так мало, что зрилианец задохнётся за секунды.
 So little oxygen that you suffocate within seconds.	Кислорода так мало, что вы задохнётесь за секунды.
 Socket #	Разъём #
@@ -4764,7 +4780,7 @@ TAX ON THIS SOL'S PROFIT	Налог с прибыли этого сола
 TAX RATE	Ставка налога
 TEAL	Бирюзовый
 Team	Группа
-TEAM +#	Команда +#
+TEAM +#	Обмен +#
 TEAM NOTES	Заметки команды
 TECHNICAL	Техническое
 TEMP	Темп
@@ -5167,7 +5183,7 @@ TRIGGER	Триггер
 Troubles	Проблемы
 Try again	Повторить
 TUNED	Настроено
-TURN AUDIT ON AND OPEN, CLOSE OR	Включите аудит и откройте, закройте или
+TURN AUDIT ON AND OPEN, CLOSE OR	Включите аудит, откройте, закройте,
 Turn it off once the problem is found (Rescue).	Выключите, когда проблема найдена (Спасение).
 TURN IT OVER FIRST	Сначала переверните
 Turn off	Выключить
@@ -6397,7 +6413,9 @@ DebugLog	Журнал отладки
 THIS SCREEN DRAWS IN	Этот экран рисует в
 SDS STOCKPILE	Склад SDS
 STOCKPILE INVENTORY SUITE 4.2	Складской комплекс 4.2
-TEAM OFF	Команда выкл
+TEAM OFF	Обмен выкл
+TEAM ON	Обмен вкл
+TEAM: the audits of every tablet in the game are shared (the newest count of each container wins). # other tablets share now.	ОБМЕН: инвентаризации всех планшетов в игре общие (побеждает самый свежий подсчёт каждого контейнера). Сейчас делятся: #.
 NO CONTAINERS YET	Контейнеров пока нет
 NOTHING LOGGED YET	Пока ничего не записано
 NO CHANGES SEEN YET	Изменений пока не видно
