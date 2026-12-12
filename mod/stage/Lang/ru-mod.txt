@@ -539,7 +539,7 @@ AIR SUPPLY OFF: HELMET OPEN IN GOOD AIR	Подача воздуха выкл: ш
 AIR TEMP	Темп. воздуха
 AIR TIME	Время воздуха
 Air under	Воздух ниже
-AIR, WATER, FOOD OK. SETTINGS: TAB AUTO	Воздух, вода, еда в норме. настройки: TAB авто
+AIR, WATER, FOOD OK. SETTINGS: TAB AUTO	Воздух, вода, еда в норме. Настройки: вкладка AUTO
 AIRDROP	Сброс
 Airdrop	Сброс
 AIRDROP DECLINED	Сброс отклонён
@@ -5221,7 +5221,7 @@ UNMUTE	Звук вкл
 Unmute the PC	Включить звук ПК
 UNPIN	UNPIN
 Unpin	Открепить
-UNPLUG	Вынуть
+UNPLUG	Отключить
 Unplug hold time	Время удержания для отключения
 UNPLUG THE ANTENNA CABLE FIRST	Сначала выньте кабель антенны
 UNPLUG THE PANEL CABLE FIRST	Сначала выньте кабель панели
@@ -5581,7 +5581,7 @@ release	отпустите
 to close	чтобы закрыть
 Filter	Фильтр
 Waste	Отходы
-Jetpack	Ранец
+Jetpack	Джетпак
 Coolant	Хладагент
 Food	Еда
 Health	Здоровье
@@ -5688,7 +5688,7 @@ EXTERNAL PRESSURE	Наружное давление
 EXTERNAL TEMP	Наружная темп.
 RIGHT HAND	Правая рука
 LEFT HAND	Левая рука
-JETPACK	Ранец
+JETPACK	Джетпак
 INTERNAL TEMP	Внутр. темп.
 INTERNAL PRESSURE	Внутр. давление
 1 BAG	1 сумка
@@ -6600,7 +6600,7 @@ NOTHING TO TUNE NEAR YOU	Рядом нечего настраивать
 SMART DETECTION IS OFF	Умное определение выкл
 STOP: NORMAL AT ONCE, LEFT ALONE 30 S	Стоп: норма сразу, без внимания 30 с
 The blue cable goes from the SUIT port to the suit's back.	Синий кабель идёт от порта SUIT к спине скафандра.
-PLUG INTO SUIT	Воткнуть в скафандр
+PLUG INTO SUIT	Подключить к скафандру
 WAITING FOR THE SUIT	Ждём скафандр
 NO VIEW: + ADD	Нет видов: + добавить
 NO CHANNELS. DEVICE SCANNER >	Нет каналов. сканер устройств >
