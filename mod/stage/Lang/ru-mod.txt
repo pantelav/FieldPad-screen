@@ -4786,7 +4786,7 @@ Team	Группа
 TEAM +#	Обмен +#
 TEAM NOTES	Заметки команды
 TECHNICAL	Техническое
-TEMP	Температура
+TEMP	Темп-ра
 Temp. trend	Тренд темп.
 Temperature	Температура
 TEMPERATURE	Температура
