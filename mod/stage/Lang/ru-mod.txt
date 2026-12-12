@@ -321,10 +321,10 @@ WATCH THE ORDER BOOKS AND THE NEWS	Следить за книгами заказ
 24 hours	24 часа
 30 DAYS	30 дней
 30 MIN	30 мин
-3D AREA SURVEY	3D съёмка местности
+3D AREA SURVEY	3D обзор области
 4 MIN	4 мин
-< App Library	< Библиотека
-< APP LIBRARY	< Библиотека
+< App Library	< Библиотека приложений
+< APP LIBRARY	< Библиотека приложений
 < APPS	< Прил.
 < BACK	Назад
 < Back	< Назад
@@ -643,8 +643,8 @@ ANY MODULAR CONSOLE	Любая модульная консоль
 ANYONE	Все
 ANYONE READS, MODERATORS AND UP WRITE	Читают все, пишут модераторы и выше
 APP	Приложение
-App Library	Библиотека
-APP LIBRARY: LICENCE REQUIRED	Библиотека: нужна лицензия
+App Library	Библиотека приложений
+APP LIBRARY: LICENCE REQUIRED	Библиотека приложений: нужна лицензия
 APPEARANCE	Внешний вид
 APPLICATION	Заявка
 APPLICATION: DOCK OFFICER	Заявка: офицер дока
@@ -1977,7 +1977,7 @@ Gather quiet pop ups	Собирать тихие всплывающие
 GAUGE	Шкала
 GAUGES	Шкалы
 GAUGES, CHARTS, BUTTONS	Шкалы, графики, кнопки
-Gear	Экип
+Gear	Снаряжение
 GEAR ROW	Ряд снаряжения
 GENERAL ALARM (RNRenn)	Общая тревога (RNRenn)
 GENERAL ALARM ON  BY RNRENN	Общая тревога вкл  от RNRENN
@@ -4281,8 +4281,8 @@ Send to the linked chip	Отправить в связанный чип
 SEND WITH THE UPLINK	Отправить через связь
 SENDING THE PHOTO TO COMMS	Отправка фото в связь
 Sends where you stand to every tablet as a distress	Шлёт, где вы стоите, на каждый планшет как сигнал бедствия
-Sense	Сенсор
-SENSE	Сенсор
+Sense	Датчики
+SENSE	Датчики
 SENSOR LABELS AND LINES: PAGE SENSORS	Метки и линии датчиков: страница датчики
 SENSOR MODES	Режимы датчиков
 SENSOR SUITE	Набор датчиков
@@ -4535,7 +4535,7 @@ STANDING ORDERS FOR EVERY BILL	Постоянные заказы на кажды
 STAR	Звезда
 STARLIGHT HAS SEEN THINGS. MOSTLY ERROR MESSAGES.	Звездный свет многое видел. в основном сообщения об ошибках.
 Stars, waves and scales. Holds KINTSUGI.	Звёзды, волны и чешуя. Держит KINTSUGI.
-Start	Старт
+Start	Пуск
 Start again at line 0	Начать снова со строки 0
 Start generators or wait for the sun; let the batteries fill	Запустите генераторы или дождитесь солнца; дайте аккумуляторам зарядиться
 START GRACE: NO RUNNING COSTS FOR # SOL	Стартовая льгота: без расходов # сол
@@ -8472,7 +8472,7 @@ Help - Maintenance Plan	Справка - План обслуживания
 Help - Resource Flow	Справка - Поток ресурсов
 Help - USB Viewer	Справка - Просмотр USB
 Code	Код
-GEAR	Экип
+GEAR	Снаряжение
 TEAM	Группа
 SDS	SDS
 | CODE | Code Editor, Chip Link.	| Код | Редактор кода, Связь с чипом.
