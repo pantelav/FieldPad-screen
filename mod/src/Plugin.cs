@@ -461,21 +461,6 @@ namespace FieldPadRuTweaks
             {
                 Logger.LogWarning("FieldPad RU Tweaks: PadOs.WiNotes not found");
             }
-            // Forecast (WhatIf) notes: WiNotes cuts note.Text into two lines
-            // BEFORE any PadLang.T call, so the assembled English warning
-            // ("DOOR IS OPEN ALREADY: ...") reached the screen untranslated
-            // even though the same string translates fine elsewhere. Translate
-            // each note at the top of WiNotes, before the cut. Idempotent:
-            // already-Russian text is left alone.
-            MethodInfo diagDetail = os.GetMethod("DiagDetail", BindingFlags.NonPublic | BindingFlags.Instance);
-            if (diagDetail != null)
-            {
-                PatchSafe(diagDetail, M(nameof(DiagDetailPrefix)), null, "PadOs.DiagDetail");
-            }
-            else
-            {
-                Logger.LogWarning("FieldPad RU Tweaks: PadOs.DiagDetail not found");
-            }
 
             _done = true;
             Logger.LogInfo("FieldPad RU Tweaks: ready");
@@ -1115,73 +1100,6 @@ namespace FieldPadRuTweaks
             return false;
         }
 
-        // Same stack walk, scoped to the diagnostics chain list (DiagChain):
-        // area + title rows there use 4px budgets for 6px Russian glyphs.
-        private static bool CallerIsDiagChain()
-        {
-            try
-            {
-                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
-                if (frames == null)
-                    return false;
-                foreach (var f in frames)
-                {
-                    System.Reflection.MethodBase m = f.GetMethod();
-                    if (m == null)
-                        continue;
-                    Type dt = m.DeclaringType;
-                    if (dt != null && dt == typeof(Plugin))
-                        continue;
-                    if (dt != null && dt.FullName != null
-                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
-                        continue;
-                    return m.Name == "DiagChain";
-                }
-            }
-            catch
-            {
-            }
-            return false;
-        }
-
-        // Same stack walk, scoped to the diagnostics detail pane (DiagDetail):
-        // its Wrap calls budget Evidence/Fix in 6px chars, and the already-
-        // translated Russian needs the full pane width to fit the line count.
-        private static bool CallerIsDiagDetail()
-        {
-            try
-            {
-                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
-                if (frames == null)
-                    return false;
-                foreach (var f in frames)
-                {
-                    System.Reflection.MethodBase m = f.GetMethod();
-                    if (m == null)
-                        continue;
-                    Type dt = m.DeclaringType;
-                    if (dt != null && dt == typeof(Plugin))
-                        continue;
-                    if (dt != null && dt.FullName != null
-                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
-                        continue;
-                    // Wrap is an iterator state machine: its MoveNext frame is
-                    // the first non-plugin frame, DiagDetail sits behind it.
-                    // Scan the whole stack for DiagDetail instead of returning
-                    // on the first frame (fix10 failed for exactly this).
-                    if (m.Name == "DiagDetail")
-                        return true;
-                    if (m.Name == "MoveNext")
-                        continue;
-                    return false;
-                }
-            }
-            catch
-            {
-            }
-            return false;
-        }
-
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
             try
@@ -1208,22 +1126,6 @@ namespace FieldPadRuTweaks
                     string trH = _t(__2);
                     if (!string.IsNullOrEmpty(trH) && HasCyr(trH) && trH.Length * 6 - 1 > __5)
                         __5 = trH.Length * 6 - 1;
-                }
-                // Diagnostics chain (DiagChain): Area is fixed at x+48 and the
-                // title is clipped to (w-52)/6 chars at 4px budgeting by the
-                // original. Russian areas/titles were drawn at that 4px budget
-                // in 6px glyphs and word-refitted, chopping long labels
-                // mid-word ("постройкBuilt", "ПереключSwitched") and letting
-                // the NEXT column paint over the tail. For this caller use the
-                // full panel width for both columns instead: the area label
-                // can overflow into the empty title start, and the title can
-                // overflow into the empty right side of its row. A lost label
-                // is worse than a temporary overlap inside the row.
-                if (__2 != null && CallerIsDiagChain())
-                {
-                    string trD = _t(__2);
-                    if (!string.IsNullOrEmpty(trD) && HasCyr(trD))
-                        __5 = Math.Max(__5, trD.Length * 6 - 1);
                 }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
@@ -1731,24 +1633,10 @@ namespace FieldPadRuTweaks
         };
         private static void WrapPrefix(ref string __0, ref int __1)
         {
-            if (string.IsNullOrEmpty(__0))
+            if (string.IsNullOrEmpty(__0) || HasCyr(__0))
                 return;
             try
             {
-                string tr0 = __0;
-                if (HasCyr(tr0))
-                {
-                    // Already-Russian text (translated by DiagDetailPrefix
-                    // before this Wrap): the DiagDetail branch below still
-                    // needs to run, otherwise the Russian wraps at the
-                    // English budget and overflows the pane's line count.
-                    if (CallerIsDiagDetail())
-                    {
-                        int paneChars = __1 + 14;
-                        __1 = Math.Max(8, paneChars);
-                    }
-                    return;
-                }
                 string tr = _t != null ? _t(__0) : __0;
                 if (string.IsNullOrEmpty(tr) || tr == __0)
                     tr = ApplyRules(__0);
@@ -1759,40 +1647,6 @@ namespace FieldPadRuTweaks
                     return;
                 if (CallerBudgetsIn4pxChars())
                     __1 = Math.Max(8, __1 * 4 / 6);
-                else if (CallerIsDiagDetail())
-                {
-                    // DiagDetail wraps Evidence (max 3 lines) and Fix (max 2
-                    // lines) at (w-22)/6 and (w-30)/6 chars. My DiagDetailPrefix
-                    // already translated the fields, so __0 is Russian here and
-                    // the WrapPrefix early-out on Cyrillic skipped this branch
-                    // entirely in fix8: the Russian (x1.35 longer) wrapped at
-                    // the ENGLISH budget, overflowed the 2-line Fix box, and
-                    // TextPrefix clipped line 2 with "~"
-                    // ("Разблокируйте, чтобы пользоваться кнопка~"). The fix
-                    // strings that fit ("Add a generator..." -> RU at the same
-                    // budget) wrapped fine, lock's did not.
-                    // Handle Russian-carried strings here: keep the pane's
-                    // pixel width (__1 chars at 6px). When the sentence does
-                    // not fit the pane's line count at that width, let it use
-                    // the FULL pane width (x+8..x+w-8 = _budget+14 chars at
-                    // 6px) instead of being truncated: 2 lines at full width
-                    // hold ~1.35x the English at pane width, which covers the
-                    // observed overflow without drawing outside the sunken
-                    // panel. Wrapped lines longer than the pane would be
-                    // clipped by the panel clip region, so never exceed it.
-                    int paneChars = __1 + 14;
-                    int linesAtPane = (tr.Length + __1 - 1) / Math.Max(1, __1);
-                    int linesAtFull = (tr.Length + paneChars - 1) / paneChars;
-                    // Fix box allows 2 lines, Evidence allows 3; caller name
-                    // alone does not say which. Distinguish by the field the
-                    // string came from: evidence strings are the ones that
-                    // were already Russian when WrapPrefix saw them and are
-                    // NOT the Fix of the selected step - we cannot know that
-                    // here, so use the stricter 2-line rule whenever the
-                    // text fits in 2 full-width lines; evidence (3 lines)
-                    // keeps pane width when it needs a third line.
-                    __1 = Math.Max(8, paneChars);
-                }
             }
             catch
             {
@@ -2036,73 +1890,6 @@ namespace FieldPadRuTweaks
                     if (!string.IsNullOrEmpty(tr) && tr != cur)
                         fText.SetValue(note, tr);
                 }
-            }
-            catch
-            {
-            }
-        }
-
-        // DiagDetailPrefix: the diagnostics detail pane wraps Evidence and Fix
-        // with PadGfx.Wrap BEFORE any Text/T call (3 lines max for evidence),
-        // so only whole-line fragments reached the translator and the English
-        // bodies survived ("7 devices on it, 0 generators, 0 batteries." /
-        // "Add a generator, ...") even though the same strings translate in
-        // the banner. Translate the step's Title/Evidence/Fix fields before
-        // the wrap. DiagStep fields are public; mutation is visible to the
-        // original body and to the banner path (same step object).
-        private static void TranslateDiagStep(object step)
-        {
-            if (step == null)
-                return;
-            Type st = step.GetType();
-            FieldInfo fTitle = st.GetField("Title", BindingFlags.Public | BindingFlags.Instance);
-            if (fTitle != null)
-            {
-                string cur = fTitle.GetValue(step) as string;
-                if (!string.IsNullOrEmpty(cur) && !HasCyr(cur))
-                {
-                    string tr = TranslateWithRules(cur);
-                    if (!string.IsNullOrEmpty(tr) && tr != cur)
-                        fTitle.SetValue(step, tr);
-                }
-            }
-            FieldInfo fFix = st.GetField("Fix", BindingFlags.Public | BindingFlags.Instance);
-            if (fFix != null)
-            {
-                string cur = fFix.GetValue(step) as string;
-                if (!string.IsNullOrEmpty(cur) && !HasCyr(cur))
-                {
-                    string tr = TranslateWithRules(cur);
-                    if (!string.IsNullOrEmpty(tr) && tr != cur)
-                        fFix.SetValue(step, tr);
-                }
-            }
-            FieldInfo fEv = st.GetField("Evidence", BindingFlags.Public | BindingFlags.Instance);
-            if (fEv != null)
-            {
-                System.Collections.IList ev = fEv.GetValue(step) as System.Collections.IList;
-                if (ev != null)
-                {
-                    for (int i = 0; i < ev.Count; i++)
-                    {
-                        string cur = ev[i] as string;
-                        if (string.IsNullOrEmpty(cur) || HasCyr(cur))
-                            continue;
-                        string tr = TranslateWithRules(cur);
-                        if (!string.IsNullOrEmpty(tr) && tr != cur)
-                            ev[i] = tr;
-                    }
-                }
-            }
-        }
-
-        private static void DiagDetailPrefix(object __6)
-        {
-            if (__6 == null)
-                return;
-            try
-            {
-                TranslateDiagStep(__6);
             }
             catch
             {

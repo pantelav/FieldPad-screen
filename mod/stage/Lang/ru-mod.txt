@@ -881,7 +881,7 @@ BROKER FEES AND SALES TAX	Комиссии брокера и налог с пр�
 Brushed gold. IWAN'S VAULT only.	Матовое золото. Только ХРАНИЛИЩЕ IWAN.
 BS	Ерунда
 Bug fixes	Исправления ошибок
-BUILD	Сборка
+BUILD	постройка
 BUILD # AIRLOCKS	Постройте # шлюзов
 BUILD # DEEP MINER	Постройте # глубоких буров
 BUILD # FABRICATORS ANYWHERE ON THE WORLD. EVERY ONE FULLY BUILT AFTER YOU TAKE THIS ON COUNTS.	Постройте # фабрикаторов где угодно в мире. считаются все, достроенные после принятия задания.
@@ -2594,7 +2594,7 @@ Lock ...	Замок ...
 Lock on	Захват
 LOCK ON	Захват
 Lock on the target card	Захват по карточке цели
-Locked	Заблокировано
+Locked	Закрыто
 LOCKED	Заблокировано
 LOCKING	Блокировка
 Log	Лог
@@ -4705,7 +4705,7 @@ SURPRISE ME	Удиви меня
 SURVEY in DEEP MINING: the places where the most worthwhile regions meet, scored by ore value, with drill points and waypoints set by one click.	СЪЁМКА в ГЛУБОКОМ БУРЕНИИ: места, где сходятся самые выгодные районы, с оценкой по стоимости руды, с точками бурения и маршрутами в один клик.
 SURVEY OVER THE WHOLE WORLD	Съёмка всего мира
 Swap the tank or fill it at a canister	Замените баллон или заправьте от канистры
-SWITCH	Вкл
+SWITCH	Переключатель
 Switch big users off: EMERGENCY > LOAD SHED	Выключите крупных потребителей: ЧС > СБРОС НАГРУЗКИ
 SWITCH IT OFF	Выключите это
 SWITCH IT ON TO HAND IT TO YOUR STAFF	Включите, чтобы передать персоналу
@@ -5809,7 +5809,7 @@ TO LOOK AT	Для осмотра
 NO FAULT FOUND	Неисправностей не найдено
 checks passed the way the device's kind needs them.	проверки пройдены так, как нужно для этого вида устройства.
 EVIDENCE	Доказательства
-FIX	Исправление
+FIX	Исправить
 WIDGETS,	Виджеты,
 THE SCREEN RUNS AN OLDER VERSION: INSTALL AGAIN	Экран на старой версии: установите снова
 LUA CHIP READY  /	Чип LUA готов  /
@@ -10046,28 +10046,3 @@ TELEMETRY	Телеметрия
 Atmos	Атмосфера
 Scanner	Сканер
 Maintenance	Обслуживание
-CHIPS	Чипы
-ATMOS	Атмосфера
-Built and whole	Построено, целое
-Switched on	Включено
-Switched off	Выключено
-No chip reads or sets it	Ни один чип его не читает и не задаёт
-Not on a data network	Нет сети данных
-No error	Ошибки нет
-The device reports an error	Устройство сообщает ошибку
-Needs no power	Питание не требуется
-No power cable	Нет кабеля питания
-Add a generator, solar panel or battery to this network.	В эту сеть нужен генератор, солнечная панель или батарея.
-Connect a cable to its power port. Some devices have power and data on separate ports.	Подключите кабель к порту питания. У некоторых устройств питание и данные — на разных портах.
-No chip, sensor or logic device can read or set it.	Ни чип, ни датчик, ни логическое устройство не может его читать или задавать.
-No cable network on its power connector.	На силовом разъёме нет кабельной сети.
-Not finished	Не достроено
-Broken	Сломано
-Badly damaged	Сильно повреждено
-On = 1	Вкл = 1
-On = 0	Вкл = 0
-Error = 1. The checks below look for the reason.	Error = 1. Проверки ниже ищут причину.
-Error = 0	Error = 0
-LOOK AT THIS	Обратите внимание
-Unlock it to use its buttons by hand.	Разблокируйте, чтобы пользоваться кнопками вручную.
-FINE	ОК
