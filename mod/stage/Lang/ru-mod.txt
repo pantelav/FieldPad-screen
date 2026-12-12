@@ -513,7 +513,7 @@ AFTER THE BURN	После прожига
 After the test	После проверки
 AGAIN	Ещё раз
 AGAIN: RESET	Ещё раз: сброс
-AGAINST IC10 AND SWITCHES	Против IC10 и переключателей
+AGAINST IC10 AND SWITCHES	Несмотря на IC10 и переключатели
 AGE	Возраст
 AGREEMENT	Соглашение
 AGREEMENTS	Соглашения
@@ -1023,7 +1023,7 @@ CCTV in the App Library: the CCTV mod's cameras live on the tablet, one or four 
 CCTV MOD MISSING	Мод CCTV отсутствует
 CCTV MOD NOT FOUND	Мод CCTV не найден
 Celestial	Небесные тела
-CELESTIAL VIEW	Вид неба
+CELESTIAL VIEW	Небесные тела
 CELL	Ячейка
 Centre here	Центр здесь
 CENTRE ON ME	Центр на мне
@@ -1219,7 +1219,7 @@ COMMS OPTIONS	Настройки связи
 COMMS options: who may see your view, its picture size, the HUD, your status	Настройки связи: кому виден ваш вид, размер картинки, HUD, ваш статус
 COMMS STARTS IN A WORLD	Связь работает в мире
 COMMS: LICENCE REQUIRED	Связь: нужна лицензия
-COMMS: messages to other operators, channels, places and devices sent along, and live views of another tablet.	СВЯЗЬ: сообщения другим операторам, каналы, отправка мест и устройств, живые виды другого планшета.
+COMMS: messages to other operators, channels, places and devices sent along, and live views of another tablet.	СВЯЗЬ: сообщения другим операторам, каналы, отправка мест и устройств, трансляции другого планшета.
 COMPACT	Компактно
 COMPANIES NEED A CREDIT RATING OF B OR BETTER.	Компаниям нужен рейтинг B или выше.
 COMPANIES NEED A CREDIT RATING OF C OR BETTER.	Компаниям нужен рейтинг C или выше.
@@ -2079,7 +2079,7 @@ Headroom	Запас
 headroom # kW   # supplies   # cables   # fuses	запас # кВт   # источников   # кабелей   # предохранителей
 HEALTH	Здоровье
 HEAT	Тепло
-HEAT AND PROPELLANT SHOWN	Тепло и топливо показаны
+HEAT AND PROPELLANT SHOWN	Температура и топливо на экране
 Heat capacity	Теплоёмкость
 Heat flow	Тепловой поток
 Heat released	Выделено тепла
@@ -2094,7 +2094,7 @@ HELD	В руках
 Held # s: closes every FieldPad window	Удержание # с: закрывает все окна FieldPad
 held back by light	задержан светом
 HELD BACK: LIGHT	Задержан: свет
-HELD BY THE SERVER	Удерживает сервер
+HELD BY THE SERVER	Удержание на сервере
 HELD NOW: #	В руках сейчас: #
 Held: the mouse works the tablet in the hand	В руках: мышь управляет планшетом
 Hello Iwan,	Привет, Iwan,
@@ -2142,7 +2142,7 @@ HISTORY	История
 HISTORY #	История #
 Hold	Удержание
 HOLD	Удержание
-Hold any writable value against everything that writes it.	Удерживайте любое записываемое значение против всего, что его пишет.
+Hold any writable value against everything that writes it.	Удерживает любое значение, пока его пытаются изменить.
 Hold at	Держать на
 HOLD OFF	Удержание выкл
 HOLD ON	Удержание вкл
@@ -2162,7 +2162,7 @@ HOLD: UNSCREW	Удержание: вывернуть
 HOLDING	Удержание
 HOLDING THE TABLET	Держит планшет
 Holds	Держит
-HOLDS ANY WRITABLE VALUE	Держит любое записываемое значение
+HOLDS ANY WRITABLE VALUE	Удерживает любое значение
 HOME	Дом
 Home	Главная
 HOPE	Надежда
@@ -2332,9 +2332,9 @@ Items	Предметы
 ITEMS	Предметы
 ITEMS IN THE SCANNED ROOMS	Предметы в просканированных комнатах
 Its name, short name, subtitle, group, place, icon and help back to the standard; shown again.	Имя, короткое имя, подзаголовок, группа, место, значок и справка к стандарту; снова показаны.
-JETPACK OVERCLOCK	Разгон ранца
+JETPACK OVERCLOCK	Разгон джетпака
 Jetpack overclock down	Разгон ранца меньше
-JETPACK OVERCLOCK in SUIT LINK > FLIGHT: OC 1, OC 2 and MAX for more thrust, speed and height. MAX runs hot and needs the lever. Uses more propellant.	РАЗГОН РАНЦА в SUIT LINK > ПОЛЁТ: OC 1, OC 2 и MAX - больше тяги, скорости и высоты. MAX греется и требует рычага. Больше топлива.
+JETPACK OVERCLOCK in SUIT LINK > FLIGHT: OC 1, OC 2 and MAX for more thrust, speed and height. MAX runs hot and needs the lever. Uses more propellant.	РАЗГОН ДЖЕТПАКА в Связь с EVA > ПОЛЁТ: режимы OC 1, OC 2 и MAX дают большую тягу, скорость и высоту. MAX сильно греется и включается рычагом. Расход топлива выше.
 Jetpack overclock up	Разгон ранца больше
 JETPACK OVERCLOCK: LICENCE REQUIRED (SDS STORE)	Разгон ранца: нужна лицензия (магазин SDS)
 JOB	Работа
@@ -2539,10 +2539,10 @@ LIVE DATA FROM YOUR BASE	Живые данные с вашей базы
 LIVE FACE	Живая панель
 LIVE OR AUDITED	Вживую или по проверке
 LIVE VALUES	Живые значения
-LIVE VIEW	Живой вид
-LIVE VIEW REQUEST	Запрос живого вида
-Live view requests	Запросы живого вида
-LIVE VIEWS	Живые виды
+LIVE VIEW	Трансляция
+LIVE VIEW REQUEST	Запрос трансляции
+Live view requests	Запросы трансляции
+LIVE VIEWS	Трансляции
 LIVE: Airlock West	ВЖИВУЮ: западный шлюз
 LIVE: Greenhouse   CLICK: BACK	ВЖИВУЮ: теплица   КЛИК: НАЗАД
 LIVE: POWERED, READ OVER ITS POWER LINE	Вживую: с питанием, читается по линии питания
@@ -2697,7 +2697,7 @@ MATERIALS	Материалы
 MATERIALS BOUGHT	Куплено материалов
 MAX	Макс
 max # kW	макс # кВт
-MAX WITH THE LEVER	Макс с рычагом
+MAX WITH THE LEVER	Режим MAX включается рычагом
 Maximum	Максимум
 MAXIMUM	Максимум
 MAY QUIT AT A SOL'S END	Может уйти в конце сола
@@ -2727,14 +2727,14 @@ Mentions	Упоминания
 MENU	Меню
 MESON	Мезон
 MESON THROUGH WALLS	Мезон через стены
-MESON VIEW: CABLES AND PIPES	Вид мезона: кабели и трубы
+MESON VIEW: CABLES AND PIPES	Кабели и трубы сквозь стены
 Message	Сообщение
 Messages	Сообщения
 MESSAGES	Сообщения
-MESSAGES / LIVE VIEW	Сообщения / живой просмотр
+MESSAGES / LIVE VIEW	Сообщения / трансляция
 MESSAGES AND CHANNELS	Сообщения и каналы
 Messages written to you alone	Сообщения только вам
-Messages, channels and live views between tablets.	Сообщения, каналы и живые виды между планшетами.
+Messages, channels and live views between tablets.	Сообщения, каналы и трансляции между планшетами.
 Meteor, storm and pressure loss cover from # CR a day.	Защита от метеоров, бурь и потери давления от # CR в сол.
 MIDDLE DRAG: MOVE	Средняя кнопка: двигать
 Midnight	Полночь
@@ -2913,7 +2913,7 @@ NEW IC1# PROGRAM	Новая программа IC1#
 new name	новое имя
 NEW NOTE	Новая заметка
 NEW PRODUCTION PLAN	Новый план производства
-New program: COMMS (messages, channels, live view)	Новая программа: СВЯЗЬ (сообщения, каналы, живой вид)
+New program: COMMS (messages, channels, live view)	Новая программа: СВЯЗЬ (сообщения, каналы, трансляция)
 New programs: COMMS, Maintenance Plan, Resource Flow and SDS VAULT	Новые программы: СВЯЗЬ, План обслуживания, Поток ресурсов и SDS VAULT
 NEW REQUEST	Новый запрос
 New request	Новый запрос
@@ -3469,7 +3469,7 @@ OVERCLOCK PACK	Набор разгона
 Overclock, override and the scanner's pro mode together.	Разгон, переопределение и про-режим сканера вместе.
 OVERCLOCKED	Разогнано
 overloaded cables may break.	перегруженные кабели могут порваться.
-OVERRIDE BYPASS in the Device Scanner (More): the server holds a value while IC10 code, logic writers and switches try to change it, until you release it.	ОБХОД ПЕРЕОПРЕДЕЛЕНИЯ в сканере устройств (Ещё): сервер держит значение, пока код IC10, логические писатели и переключатели пытаются его изменить, до вашего снятия.
+OVERRIDE BYPASS in the Device Scanner (More): the server holds a value while IC10 code, logic writers and switches try to change it, until you release it.	ОБХОД БЛОКИРОВКИ в сканере устройств (Ещё): сервер удерживает значение, пока код IC10, логические сети и переключатели пытаются его изменить, пока вы сами его не отпустите.
 OVERRIDE BYPASS: LICENCE REQUIRED (SDS STORE)	Обход переопределения: нужна лицензия (магазин SDS)
 OVERVIEW	Обзор
 OVERWRITE	Перезаписать
@@ -3908,7 +3908,7 @@ Relaunch the game, Steam installs the update.	Перезапустите игр�
 RELAXED	Мягкие
 RELEASE	Освободить
 Release all	Отпустить
-RELEASE ONE OR ALL	Освободить одно или все
+RELEASE ONE OR ALL	Снять одно или все сразу
 REMIND	НАПОМНИТЬ
 REMIND 1 MIN	Напомнить через 1 мин
 REMIND ME	Напомнить мне
@@ -4602,9 +4602,9 @@ STILL TO BUY	Ещё купить
 STOCK USED, AT MARKET	Использовано запаса, по рынку
 STOCK: A FEW MORE VALUES IN THE GAME'S OWN HUD. NOTHING ELSE IS DRAWN	Сток: ещё несколько значений в родном HUD игры. больше ничего не рисуется
 STOCK: SUIT = INTERN ROWS, TOP BAR = ALERTS, WAYPOINT, SENSORS	Сток: скафандр = ряды стажёра, верхняя полоса = тревоги, маршрут, датчики
-STOCKPILE	Запас
-STOCKPILE in the App Library: every container of your scanned rooms on a floor plan, powered ones live, the others counted when you open them, low stock alerts and routes.	STOCKPILE в библиотеке приложений: каждый контейнер ваших просканированных комнат на плане, с питанием - вживую, остальные считаются при открытии, оповещения о низком запасе и маршруты.
-STOCKPILE INVENTORY SUITE #	Набор инвентаризации STOCKPILE #
+STOCKPILE	Склад
+STOCKPILE in the App Library: every container of your scanned rooms on a floor plan, powered ones live, the others counted when you open them, low stock alerts and routes.	Склад в библиотеке приложений: каждый контейнер ваших просканированных комнат на плане этажа, с питанием - в реальном времени, остальные пересчитываются при открытии, оповещения о малом запасе и маршруты.
+STOCKPILE INVENTORY SUITE #	Складской комплекс #
 Stop	Стоп
 STOP	Стоп
 Stop sharing your view	Перестать делиться видом
@@ -4833,7 +4833,7 @@ THE COMPANY IS WOUND UP NOW: GOODS SOLD, ORDERS CANCELLED, EVERY DEBT PAID. WHAT
 The company, on your company tablet.	Компания, на вашем корпоративном планшете.
 THE DEAL OF THE HOUR IS REAL AND CHANGES EVERY HOUR. THE TEN MINUTE OFFER ENDS EVERY TEN MINUTES. ONLY FEATURE LICENCES UNLOCK FEATURES.	Сделка часа настоящая и меняется каждый час. десятиминутное предложение кончается каждые десять минут. функции открывают только лицензии на функции.
 The debug log is on.	Лог отладки включён.
-The deep mining program: every region over the minimap, what a deep miner brings up where you stand, the named regions, and your deep miners with their output.	Программа глубокого бурения: каждый район над миникартой, что выдаёт глубокий шахтёр там, где вы стоите, названные районы и ваши глубокие шахтёры с их добычей.
+The deep mining program: every region over the minimap, what a deep miner brings up where you stand, the named regions, and your deep miners with their output.	Программа глубокого бурения: все районы на миникарте, что добывает шахтёр там, где вы стоите, названия районов и ваши шахтёры с их добычей.
 THE DEEP MINING REGIONS ON THE TABLET.	Районы глубокого бурения на планшете.
 THE DEVICE	Устройство
 the devices ask for # kW	устройства просят # кВт
@@ -4861,7 +4861,7 @@ THE GUARD HAS ANSWERED: RESET TO RUN AGAIN	Защита ответила: сбр
 The helmet	Шлем
 The helmet HUD	HUD шлема
 THE HELMET HUD HAS ITS OWN VOLUME: SDS HUD > SOUND	У HUD шлема своя громкость: SDS HUD > звук
-The helmet HUD runs the sensor lenses itself: ore veins, cables and pipes through walls, the sky. Switched with the sensor key.	HUD шлема сам управляет линзами датчиков: жилы руды, кабели и трубы сквозь стены, небо. Переключаются клавишей датчиков.
+The helmet HUD runs the sensor lenses itself: ore veins, cables and pipes through walls, the sky. Switched with the sensor key.	HUD шлема сам включает линзы датчиков: жилы руды, кабели и трубы сквозь стены, небо. Переключаются клавишей датчиков.
 THE HELMET KEY STOPS THE OPENING FOR A WHILE	Клавиша шлема на время останавливает открытие
 The hour quiet ends	Тихий час кончается
 The hour quiet starts	Тихий час начинается
@@ -5115,7 +5115,7 @@ TOP BAND	Верхняя полоса
 Top bar	Верхняя панель
 TOP RATED	Лучшие
 TOP SPEED	Макс. скорость
-TOP SPEED AND HEIGHT UP	Макс. скорость и высота вверх
+TOP SPEED AND HEIGHT UP	Увеличение макс. скорости и высоты
 TOPIC	Тема
 Total	Всего
 TOTAL	Всего
@@ -5236,7 +5236,7 @@ UP NEXT	Далее
 up to # kW	до # кВт
 UP TO FOUR GAS SENSORS SIDE BY SIDE: PRESSURE, TEMPERATURE AND OXYGEN OF EACH ROOM.	До четырёх газовых датчиков рядом: давление, температура и кислород каждой комнаты.
 UP TO SIX BATTERIES AS GAUGES SIDE BY SIDE, WITH THE POWER DRAWN.	До шести аккумуляторов шкалами рядом, с отдаваемой мощностью.
-Up to three times the jetpack's thrust, through SUIT LINK.	До трёхкратной тяги ранца, через SUIT LINK.
+Up to three times the jetpack's thrust, through SUIT LINK.	Тяга джетпака до трёх раз больше, через Связь с EVA.
 UP/DOWN PICK   TAB/ENTER TAKE   ESC CLOSE	Вверх/вниз выбор   TAB/ENTER взять   ESC закрыть
 UPDATE	Обновить
 Update	Обновить
@@ -5386,7 +5386,7 @@ WELCOME TO THE SDS STORE	Добро пожаловать в магазин SDS
 WELL-WORN	Сильно потёрт
 What a cabin at 0 kPa does to you.	Что с вами делает кабина при 0 кПа.
 What a chip holds (the IC1# Editor mod's limits when it changes them).	Что держит чип (лимиты мода IC1# Editor, когда он их меняет).
-WHAT A MINER BRINGS UP HERE	Что шахтёр поднимает здесь
+WHAT A MINER BRINGS UP HERE	Добыча в этом месте
 What a Zrilian breathes out. It knocks out when it builds up.	Что выдыхает зрилианец. От накопления вырубает.
 WHAT CAN BE TURNED INTO CASH AGAINST WHAT IS DUE SOON. ABOVE # IS HEALTHY.	Что можно обернуть в деньги против скорого к оплате. выше # - здорово.
 WHAT CLOSES THE HELMET	Что закрывает шлем
@@ -5535,7 +5535,7 @@ Your own company, registered with SDS: the exchange, freighters, industry, facil
 YOUR OWN OFFICE	Ваш офис
 YOUR PLAN	Ваш план
 YOUR PROFILES	Ваши профили
-YOUR RIGS AND THEIR OUTPUT	Ваши установки и их выдача
+YOUR RIGS AND THEIR OUTPUT	Ваши шахтёры и их добыча
 Your screen as you see it goes to who watches, HUD and	Ваш экран, как вы его видите, идёт тем, кто смотрит, HUD и
 YOUR STEAM PICTURE, IN PIXELS	Ваше фото STEAM, в пикселях
 Your suit's tank is nearly empty.	Баллон вашего скафандра почти пуст.
@@ -6868,7 +6868,7 @@ F7, or the panel button in the title bar, opens a narrow panel on the right. It 
 | NOTES | Your notes; a click opens them.	| ЗАМЕТКИ | Ваши заметки; клик их открывает.
 | AIR HERE | The air where you are.	| ВОЗДУХ ЗДЕСЬ | Воздух там, где вы стоите.
 | POWER NET | The network you look at or pinned.	| СИЛОВАЯ СЕТЬ | Сеть, на которую вы смотрите или закрепили.
-| STOCK | STOCKPILE's low stock and audits.	| СКЛАД | Мало товара и аудиты STOCKPILE.
+| STOCK | STOCKPILE's low stock and audits.	| СКЛАД | Малые запасы и ревизии склада.
 | REMINDERS | The clock and the next reminder.	| НАПОМИНАНИЯ | Часы и ближайшее напоминание.
 - The arrows in a view's head change it, x takes it out, + ADD A VIEW adds one.	Стрелки в шапке вида меняют его, x убирает, + ДОБАВИТЬ ВИД добавляет.
 The arrows in a view's head change it, x takes it out, + ADD A VIEW adds one.	Стрелки в шапке вида меняют его, x убирает, + ДОБАВИТЬ ВИД добавляет.
@@ -7388,8 +7388,8 @@ NOTIFY in a channel's head: ALL (every message), @ME (only mentions) or OFF. Dir
 > Click a player: WRITE A MESSAGE or WATCH THEIR VIEW.	Клик по игроку: НАПИСАТЬ СООБЩЕНИЕ или СМОТРЕТЬ ЕГО ВИД.
 Click a player: WRITE A MESSAGE or WATCH THEIR VIEW.	Клик по игроку: НАПИСАТЬ СООБЩЕНИЕ или СМОТРЕТЬ ЕГО ВИД.
 @shot Comms	Comms
-## Live view	Живой вид
-Live view	Живой вид
+## Live view	Трансляция
+Live view	Трансляция
 = See another player's view, in COMMS and in your HUD	Смотрите вид другого игрока в СВЯЗИ и в своём HUD
 See another player's view, in COMMS and in your HUD	Смотрите вид другого игрока в СВЯЗИ и в своём HUD
 WATCH THEIR VIEW asks the player first; they ALLOW or DENY in their COMMS. Their screen as they see it (HUD and tablet included) then comes a few times a second; HUD: ON shows it in your helmet HUD too.	СМОТРЕТЬ ЕГО ВИД сначала спрашивает игрока; он РАЗРЕШАЕТ или ОТКЛОНЯЕТ в своей СВЯЗИ. Затем его экран, как он его видит (вместе с HUD и планшетом), приходит несколько раз в секунду; HUD: ВКЛ показывает его и в HUD вашего шлема.
@@ -7943,17 +7943,17 @@ DEVICES: every device with its state; the picked one in full: a sorter's mode an
 FLOW: what passed the network's chutes in the last minute by kind, each thing once, and what is in the chutes now. It is counted only while the app is open, so the first minute says COUNTING.	ПОТОК: что прошло по трубам сети за минуту по видам, каждая вещь раз, и что сейчас в трубах. Считается только пока приложение открыто, поэтому первую минуту пишет СЧИТАЮ.
 - ALERTS: things stuck (6 s in the same chute), devices without power or off, an import that waits 10 s (the device does not take it), full storage, a sorter in Filter mode without a filter. Each with LEAD ME THERE.	ТРЕВОГИ: застрявшее (6 с в одной трубе), устройства без питания или выключенные, вход, ждущий 10 с (устройство не берёт), полное хранилище, сортировщик в режиме Фильтр без фильтра. У каждой ВЕДИ МЕНЯ ТУДА.
 ALERTS: things stuck (6 s in the same chute), devices without power or off, an import that waits 10 s (the device does not take it), full storage, a sorter in Filter mode without a filter. Each with LEAD ME THERE.	ТРЕВОГИ: застрявшее (6 с в одной трубе), устройства без питания или выключенные, вход, ждущий 10 с (устройство не берёт), полное хранилище, сортировщик в режиме Фильтр без фильтра. У каждой ВЕДИ МЕНЯ ТУДА.
-## STOCKPILE	STOCKPILE
+## STOCKPILE	Склад
 = Every container and what is in it	Каждый контейнер и что в нём
 Every container and what is in it	Каждый контейнер и что в нём
-STOCKPILE is the SDS inventory app. It places the containers of your scanned rooms on a floor plan and counts every item over all of them.	STOCKPILE - приложение SDS для инвентаря. Оно расставляет контейнеры ваших просканированных комнат на плане и считает каждый предмет по всем ним.
+STOCKPILE is the SDS inventory app. It places the containers of your scanned rooms on a floor plan and counts every item over all of them.	Склад - приложение SDS для учёта запасов. Оно расставляет контейнеры ваших просканированных комнат на плане этажа и считает каждый предмет по всем ним.
 Run the [[app:Room Scanner]] first: the scan finds the containers.	Сначала запустите [[app:Room Scanner|Сканер комнат]]: скан находит контейнеры.
 | LIVE | A container with power (silo, vending machine, powered fridge, suit storage) reports its contents over its power line, all the time.	| ВЖИВУЮ | Контейнер с питанием (силос, торговый автомат, холодильник с питанием, хранилище скафандров) сообщает содержимое по своей силовой линии всё время.
 | AUDIT | Every other one (lockers, crates, shelves, plain fridges) is only known from an audit.	| ИНВЕНТАРИЗАЦИЯ | Остальные (шкафчики, ящики, полки, обычные холодильники) известны только из инвентаризации.
-Turn AUDIT on in STOCKPILE's head. Then, with the running tablet on you:	Включите ИНВЕНТАРИЗАЦИЮ в шапке STOCKPILE. Затем с работающим планшетом при себе:
+Turn AUDIT on in STOCKPILE's head. Then, with the running tablet on you:	Включите РЕВИЗИЮ в шапке склада. Затем с работающим планшетом при себе:
 1. Open or close a container near you, or look into an open one (a shelf) for a moment.	1. Откройте или закройте контейнер рядом с вами либо на миг загляните в открытый (полку).
 2. The tablet beeps and logs what is inside.	2. Планшет пискнет и запишет, что внутри.
-Between audits STOCKPILE shows what was there and how old the count is.	Между инвентаризациями STOCKPILE показывает, что было, и насколько стар подсчёт.
+Between audits STOCKPILE shows what was there and how old the count is.	Между ревизиями склад показывает, что было раньше и насколько стар подсчёт.
 | TEAM | With TEAM on, every tablet in the game shares its audits: the newest count of each container wins, with the name of who counted it.	| КОМАНДА | С включённой КОМАНДОЙ каждый планшет в игре делится инвентаризациями: побеждает свежайший подсчёт каждого контейнера с именем того, кто считал.
 - OVERVIEW: figures, the groups, the floor plan (filled LIVE, ringed AUDITED, empty UNKNOWN) and the last movements.	ОБЗОР: цифры, группы, план (заполненные ВЖИВУЮ, обведённые ПРОИНВЕНТАРИЗОВАНО, пустые НЕИЗВЕСТНО) и последние движения.
 OVERVIEW: figures, the groups, the floor plan (filled LIVE, ringed AUDITED, empty UNKNOWN) and the last movements.	ОБЗОР: цифры, группы, план (заполненные ВЖИВУЮ, обведённые ПРОИНВЕНТАРИЗОВАНО, пустые НЕИЗВЕСТНО) и последние движения.
@@ -8281,8 +8281,8 @@ The owner: [[app:Settings]], SYSTEM, Claim makes a tablet yours.	Владеле�
 Suit settings and logic writes from a client go through the server.	Настройки скафандра и логические записи с клиента идут через сервер.
 - Who has the HUD module is known to everyone (the pods on the helmets).	Кто имеет модуль HUD, известно всем (блоки на шлемах).
 Who has the HUD module is known to everyone (the pods on the helmets).	Кто имеет модуль HUD, известно всем (блоки на шлемах).
-- [[app:Comms]]: channels, direct messages and live views between the players; kept with the world on the server.	[[app:Comms|Связь]]: каналы, личные сообщения и живые виды между игроками; хранятся с миром на сервере.
-[[app:Comms]]: channels, direct messages and live views between the players; kept with the world on the server.	[[app:Comms|Связь]]: каналы, личные сообщения и живые виды между игроками; хранятся с миром на сервере.
+- [[app:Comms]]: channels, direct messages and live views between the players; kept with the world on the server.	[[app:Comms|Связь]]: каналы, личные сообщения и трансляции между игроками; хранятся с миром на сервере.
+[[app:Comms]]: channels, direct messages and live views between the players; kept with the world on the server.	[[app:Comms|Связь]]: каналы, личные сообщения и трансляции между игроками; хранятся с миром на сервере.
 ## The DS-8 Server Rack	Стойка DS-8
 The DS-8 Server Rack	Стойка DS-8
 = The sister mod	Мод-сестра
@@ -8483,7 +8483,7 @@ DISPLAY BUILDER	Конструктор экранов
 OVERRIDE BYPASS	Обход блокировки
 SDS ORBITAL DATA	Данные SDS
 SDS CLOUD	Облако SDS
-Ore, meson and celestial views in the HUD.	Руды, мезон и небо в HUD.
+Ore, meson and celestial views in the HUD.	Руды, кабели сквозь стены и небо в HUD шлема.
 Find, tune and overclock nearby systems.	Поиск, настройка и разгон соседних систем.
 A hand held HUD with target lock.	Ручной HUD с захватом цели.
 The deep mining regions on the tablet.	Районы глубинной добычи на планшете.
@@ -8495,7 +8495,7 @@ See more, tune more, lock on.	Больше видно, больше настро
 AIRLOCKS UP TO X16	Шлюзы до 16 шт.
 OTHER SYSTEMS UP TO X4	Прочие системы до 4 шт.
 ZOOM 2X AND 4X	Зум 2x и 4x
-THRUST UP TO X3	Тяга до x3
+THRUST UP TO X3	Тяга до ×3
 Apply first to run it.	Сначала примените, потом запускайте.
 PLACED BUT NOT FINISHED: COMPLETE THEIR BUILD STATES.	Поставлены, но не достроены: завершите их этапы сборки.
 PROBLEMS, FIRST:	Сначала проблемы:
@@ -8553,7 +8553,7 @@ Hold this device: it stays here when you look away.	Держите это уст
 KEY REGISTERED:	КЛЮЧ ЗАРЕГИСТРИРОВАН:
 LIGHT AND DARK NEED MORE THAN A DAY: IT STAYS STRESSED.	СВЕТУ И ТЕМНОТЕ НУЖНО БОЛЬШЕ ДНЯ: ОНО ОСТАЁТСЯ В СТРЕССЕ.
 LIMITS TAKEN FROM THE CODE:	ПРЕДЕЛЫ ВЗЯТЫ ИЗ КОДА:
-LIVE VIEW REQUEST:	ЗАПРОС ЖИВОГО ПРОСМОТРА:
+LIVE VIEW REQUEST:	ЗАПРОС ТРАНСЛЯЦИИ:
 Let this device go: the scanner shows what you look at again.	Отпустить устройство: сканер снова показывает то, на что вы смотрите.
 Light and dark need more than a day here.	Свету и темноте здесь нужно больше дня.
 Link a device: type its name, pick it, then pick a value. Its live value shows in the note.	Привязать устройство: введите его имя, выберите его, затем выберите значение. Его живое значение покажется в заметке.
@@ -8907,7 +8907,7 @@ Draws the screen past the game's anti aliasing while you hold it: crisp pixels	�
 EMERGENCY: GUIDE	EMERGENCY: РУКОВОДСТВО
 EXTENDED adds displays, labels and lines. GAME ONLY: what the game's lenses show	EXTENDED добавляет экраны, подписи и линии. GAME ONLY: то, что показывают линзы игры
 Empties the pipe network: its active vents blow	Опустошает сеть труб: её активные вентиляции дуют
-Errors, warnings and STOCKPILE's audits give the tablet a short push in your hand	Ошибки, предупреждения и проверки STOCKPILE слегка толкают планшет в руке
+Errors, warnings and STOCKPILE's audits give the tablet a short push in your hand	Ошибки, предупреждения и ревизии склада слегка толкают планшет в руке
 Every klaxon on the network sounds the alarm and	Каждый клаксон в сети бьёт тревогу и
 FOUR SCRIPTS RUN ALREADY	УЖЕ РАБОТАЮТ ЧЕТЫРЕ СКРИПТА
 FROM THE WATCH LIST	ИЗ СПИСКА НАБЛЮДЕНИЯ

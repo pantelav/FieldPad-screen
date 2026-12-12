@@ -3,7 +3,7 @@
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.4</Version>
+  <Version>1.1.6</Version>
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
@@ -59,7 +59,33 @@ BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523
 
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
-  <ChangeLog>[b]v1.1.4[/b]
+  <ChangeLog>[b]v1.1.6[/b]
+- «Живой вид» повсюду теперь «трансляция»: экран трансляции в Связи, запросы трансляции и карточка лицензии («Трансляции»)
+- Подсказка кнопки SDS тоже переводится целиком: «Библиотека приложений, Магазин SDS, Служба поддержки SDS»
+- Лицензии магазина: Stockpile теперь «Склад», Jetpack Overclock - «Разгон джетпака» (пункты про скорость, режим MAX и показ температуры переписаны), Deep Mining - «Добыча в этом месте», OVERRIDE BYPASS - понятное описание вместо дословного, Sensor Suite - без «мезона» в описании
+
+[hr][/hr]
+
+[b]v1.1.6[/b]
+- "Live view" is now "трансляция" (broadcast) everywhere: the Comms broadcast screen, broadcast requests and the licence card ("Трансляции")
+- The SDS taskbar tooltip now translates fully too: "Библиотека приложений, Магазин SDS, Служба поддержки SDS"
+- Store licences: Stockpile is now Склад, Jetpack Overclock is Разгон джетпака (rewritten speed, MAX mode and temperature bullets), Deep Mining reads Добыча в этом месте, OVERRIDE BYPASS has a plain description instead of a literal one, Sensor Suite drops "мезон" from its description
+
+[hr][/hr]
+
+[b]v1.1.5[/b]
+- Анализатор атмосферы: подпись «N находок» рядом с баннером опасности убрана - длинные русские баннеры больше не налезают на счётчик (сам список находок под баннером на месте)
+- Подсказки кнопок панели задач справа от «Пуск»: теперь переводится весь список приложений («Датчики: Анализатор атмосферы, Сканер устройств, …»), а раньше названия оставались на английском
+
+[hr][/hr]
+
+[b]v1.1.5[/b]
+- Atmosphere analyzer: the "N findings" count next to the hazard banner is gone - long Russian banners no longer spill under it (the findings list under the banner stays)
+- Taskbar button tooltips right of Start: the whole app list now translates ("Датчики: Анализатор атмосферы, Сканер устройств, ..."), before the app names stayed English
+
+[hr][/hr]
+
+[b]v1.1.4[/b]
 - Меню «Пуск»: кнопка «Старт» теперь «Пуск», колонка «Сенсор» — «Датчики», «Экип» — «Снаряжение», «Библиотека» — «Библиотека приложений», подпись сканера комнат — «3D обзор области»
 - Экран скафандра: «Воткнуть в скафандр» — «Подключить к скафандру», «Вынуть» — «Отключить», индикатор «Ранец» — «Джетпак», «настройки: TAB авто» — «Настройки: вкладка AUTO»
 - Вкладка «Почему» на экране скафандра переименована в «Журнал» — там журнал событий автоматики скафандра
@@ -135,13 +161,7 @@ If this interferes with Iwan's plans in any way, just drop me a line.</Descripti
 - Первый релиз в Workshop: перевод планшета SDS FieldPad на русский (словарь + плагин FieldPadRuTweaks)
 - Требуется оригинальный мод The "Mighty" SDS FieldPad Tablet (3820568523) — прописан зависимостью DependsOn
 - Нейросетевой перевод, переведено не полностью; встречаются неточности и кривая вёрстка некоторых экранов
-
-[hr][/hr]
-
-[b]v1.1.0[/b]
-- First Workshop release: Russian translation of the SDS FieldPad Tablet (dictionary + FieldPadRuTweaks plugin)
-- Requires the original The "Mighty" SDS FieldPad Tablet (3820568523) - declared as a DependsOn dependency
-- Neural-network translation, not 100% complete; some wording may be inaccurate and a few screens may have rough layout</ChangeLog>
+</ChangeLog>
   <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />
   <OrderAfter ModID="iwan.sdsfieldpad" />

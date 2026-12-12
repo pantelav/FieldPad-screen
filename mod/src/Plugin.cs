@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.2")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.6")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -289,6 +289,8 @@ namespace FieldPadRuTweaks
             MethodInfo smallWidth = gfx.GetMethod("SmallWidth", BindingFlags.Public | BindingFlags.Static);
             MethodInfo textM = gfx.GetMethod("Text", BindingFlags.Public | BindingFlags.Instance, null,
                 new[] { typeof(int), typeof(int), typeof(string), typeof(int), typeof(bool), typeof(int) }, null);
+            MethodInfo textWidthM = gfx.GetMethod("TextWidth", BindingFlags.Public | BindingFlags.Static, null,
+                new[] { typeof(string), typeof(bool) }, null);
             MethodInfo gi = gfx.GetMethod("Gi", BindingFlags.Public | BindingFlags.Static);
             MethodInfo px = gfx.GetMethod("Px", BindingFlags.Public | BindingFlags.Instance, null, new[] { typeof(int), typeof(int), typeof(int) }, null);
             PropertyInfo fontAll = gfx.GetProperty("FontAll", BindingFlags.Public | BindingFlags.Static);
@@ -329,6 +331,8 @@ namespace FieldPadRuTweaks
             PatchSafe(smallText, M(nameof(SmallTextPrefix)), null, "PadGfx.SmallText");
             PatchSafe(smallWidth, M(nameof(SmallWidthPrefix)), null, "PadGfx.SmallWidth");
             PatchSafe(textM, M(nameof(TextPrefix)), null, "PadGfx.Text");
+            if (textWidthM != null)
+                PatchSafe(textWidthM, M(nameof(TextWidthPrefix)), null, "PadGfx.TextWidth");
             PatchSafe(caseM, M(nameof(CasePrefix)), null, "PadLang.Case");
             PatchSafe(t, null, M(nameof(TPostfix)), "PadLang.T");
             MethodInfo useM = lang.GetMethod("Use", BindingFlags.Public | BindingFlags.Static);
@@ -746,6 +750,34 @@ namespace FieldPadRuTweaks
             return false;
         }
 
+        // HazardList draws the verdict banner left-bold and the count
+        // ("3 findings" / translated "3 находок") right-aligned on the SAME
+        // line of the 220 px panel, with no overlap check. Russian banners
+        // (28 chars vs 17 in English, 7 px/char bold) spill under the count:
+        // "Смертельно: не снимайте шлем" ends at ~209 px, "3 находок" starts
+        // at ~157 px. The count itself adds nothing the list below does not
+        // show, so hide it entirely (user decision): blank the string in
+        // Text and zero its width in TextWidth, so TextRight draws nothing.
+        // Match both the assembled English source and the RU-mod templates
+        // ("# finding"/"# findings -> находка/находок") — the latter check
+        // also catches the translated form reaching us via TextRight.
+        private static readonly Regex FindingsCount = new Regex(@"^\d+ findings?$|^# findings?$|^\d+ наход\w*$", RegexOptions.Compiled);
+
+        private static bool IsFindingsCount(string s)
+        {
+            return !string.IsNullOrEmpty(s) && FindingsCount.IsMatch(s.Trim());
+        }
+
+        private static bool TextWidthPrefix(string s, ref int __result)
+        {
+            if (IsFindingsCount(s))
+            {
+                __result = 0;
+                return false;
+            }
+            return true;
+        }
+
         // PadGfx.Text draws with maxWidth bounds, but callers pass a char count
         // from the 3x5/bold advance: Cyrillic at 6px/char spills past the slot
         // ("Количе" runs into the input box). When the Russian string does not
@@ -756,6 +788,11 @@ namespace FieldPadRuTweaks
         {
             try
             {
+                if (IsFindingsCount(__2))
+                {
+                    __2 = "";
+                    return;
+                }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
                 string tr = _t(__2);
@@ -1266,6 +1303,12 @@ namespace FieldPadRuTweaks
                 return;
             try
             {
+                string bar = TranslateTaskBarTip(__4);
+                if (!string.IsNullOrEmpty(bar))
+                {
+                    __4 = bar;
+                    return;
+                }
                 // Split first, translate second: hazard titles are translated by
                 // TextPrefix BEFORE Tip() is called, so a whole-string lookup on
                 // "Мало кислорода (0.03 кПа).\nMostly carbon dioxide..." can
@@ -1286,6 +1329,65 @@ namespace FieldPadRuTweaks
             {
                 __4 = ApplyRules(__4);
             }
+        }
+
+        // The taskbar group tooltip is assembled in code
+        // (GroupNames[j] + ": " + comma-joined Title()s + tail), and Title()
+        // returns raw English. PadLang.Find splits on ": " only once, so the
+        // app list inside stays English ("Датчики: Atmos Analyzer, ...").
+        // Translate each list item through the dictionary here; the tail
+        // sentences ("Click to pick one of them." / "Click to open X, click
+        // again for the list.") already have rules and go through
+        // ApplyRules. Returns null when the string is not a group tooltip.
+        private static string TranslateTaskBarTip(string s)
+        {
+            try
+            {
+                int nl = s.IndexOf("\n", StringComparison.Ordinal);
+                if (nl < 0)
+                    return null;
+                int colon = s.IndexOf(": ", StringComparison.Ordinal);
+                if (colon <= 0 || colon > nl)
+                    return null;
+                string head = s.Substring(0, colon);
+                string headRu = _t != null ? _t(head) : head;
+                if (headRu == null)
+                    return null;
+                // The SDS group head stays "SDS" in the dictionary (no
+                // Cyrillic), so HasCyr alone would let its list through
+                // untranslated. Require the head to be a known group title,
+                // translated or the SDS acronym itself.
+                if (!HasCyr(headRu) && head != "SDS")
+                    return null;
+                string listPart = s.Substring(colon + 2, nl - colon - 2);
+                if (listPart.EndsWith(".", StringComparison.Ordinal))
+                    listPart = listPart.Substring(0, listPart.Length - 1);
+                string tail = s.Substring(nl + 1);
+                string[] items = listPart.Split(new[] { ", " }, StringSplitOptions.None);
+                for (int i = 0; i < items.Length; i++)
+                {
+                    string it = items[i].Trim();
+                    string tr = _t != null ? _t(it) : it;
+                    if (!string.IsNullOrEmpty(tr))
+                        items[i] = tr;
+                }
+                string tailRu = ApplyRules(tail);
+                // "Клик - открыть App Library, ...": the app name inside the
+                // tail stays English after ApplyRules, so translate it via
+                // the dictionary too.
+                Match mOpen = Regex.Match(tailRu, @"^Клик - открыть (.+), ещё клик - список\.$");
+                if (mOpen.Success && _t != null)
+                {
+                    string appRu = _t(mOpen.Groups[1].Value.Trim());
+                    if (!string.IsNullOrEmpty(appRu) && HasCyr(appRu))
+                        tailRu = "Клик - открыть " + appRu + ", ещё клик - список.";
+                }
+                return headRu + ": " + string.Join(", ", items) + ".\n" + tailRu;
+            }
+            catch
+            {
+            }
+            return null;
         }
 
         // Splits a code-built tooltip on ".\n" or " — " and translates each part
