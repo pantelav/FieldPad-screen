@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.11")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.8")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -1578,7 +1578,11 @@ namespace FieldPadRuTweaks
                 string bar = TranslateTaskBarTip(__4);
                 if (!string.IsNullOrEmpty(bar))
                 {
-                    __4 = bar;
+                    // Consolidated 1.1.8: the taskbar path used to skip rules,
+                    // so "Почему: ..." tails and other assembled sentences
+                    // stayed English. Run the same picture as the other
+                    // branches now (dictionary already done inside).
+                    __4 = ApplyRules(bar);
                     return;
                 }
                 // Split first, translate second: hazard titles are translated by

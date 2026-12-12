@@ -273,3 +273,82 @@ VENT IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Вентиляция уже
 ^(ROOM|PIPE NETWORK|TANK)  ([0-9.]+) M3(  ([0-9]+) HERE)?$	$1  $2 м³$3
 ^ATM(?:0|O)S WHAT IF$	Атмосфера: прогноз
 ^WHAT IF SAYS DANGER\. PULL THE LEVER TO (.+)$	Прогноз говорит «Опасно». Потяни рычаг, чтобы: $1
+
+# --- Подсказки Hazards (анализатор атмосферы, страница Прогноз, проверка тары)
+# Заголовки/советы собираются конкатенацией (числа, газы, имя газа), поэтому
+# шаблоны - регулярки с якорями; значения в обычном регистре, единицы - кПа/МПа/°C.
+Pressure far too low \(([0-9.]+) kPa\)	Давление слишком низкое ($1 кПа)
+Low pressure \(([0-9.]+) kPa\)	Низкое давление ($1 кПа)
+Extreme pressure \(([0-9.]+) kPa\)	Экстремальное давление ($1 кПа)
+Dangerously high pressure \(([0-9.]+) kPa\)	Опасно высокое давление ($1 кПа)
+High pressure \(([0-9.]+) kPa\)	Высокое давление ($1 кПа)
+Below ([0-9.]+) kPa breathing is laboured \(the game's low pressure\)\. Find the leak or keep the helmet on\.	Ниже $1 кПа дышать тяжело (низкое давление в игре). Найдите утечку или держите шлем надетым.
+Breathing gets hard below ([0-9.]+) kPa\. Keep the suit closed and look for a leak or an open door\.	Ниже $1 кПа дышать трудно. Держите костюм закрытым и ищите утечку или открытую дверь.
+Deadly without a hardsuit\. Opening anything here throws gas, items and you around\. Vent it before entering\.	Без герметичного костюма смертельно. Открытие чего угодно здесь швыряет газ, предметы и вас. Стравите давление перед входом.
+Above ([0-9.]+) kPa the game counts breathing as stressed\. Doors and airlocks to lower pressure will blow open\. Vent it down\.	Выше $1 кПа игра считает дыхание напряжённым. Двери и шлюзы в сторону меньшего давления вышибет. Стравите давление.
+Above ([0-9.]+) kPa it is uncomfortable and doors push hard\. Lower it with a vent or a pump\.	Выше $1 кПа некомфортно, двери давят с силой. Снизьте вентиляцией или насосом.
+There is no air here\. Helmet on and suit sealed; anything unprotected dies\. Doors to pressurised rooms will blow when opened\.	Воздуха здесь нет. Шлем надет, костюм герметичен; незащищённый погибает. Двери в комнаты под давлением вышибет при открытии.
+Not enough (.+) \(([0-9.]+) kPa\)	Не хватает: $1 ($2 кПа)
+Too little (.+) \(([0-9.]+) kPa\)	Мало: $1 ($2 кПа)
+Mostly (.+): it pushes the (.+) out\. 	В основном $1: он вытесняет $2. 
+You suffocate here within seconds\. Helmet on; the lungs need ([0-9.]+) kPa (.+) for a full breath\.	Здесь задохнётесь за считаные секунды. Наденьте шлем; лёгким нужно $1 кПа $2 для полного вдоха.
+Below ([0-9.]+) kPa the lungs take less than a full breath and you slowly suffocate\. Keep the helmet on, add (.+) or scrub out the (.+)\.	Ниже $1 кПа лёгкие берут меньше полного вдоха, вы медленно задыхаетесь. Держите шлем надетым, добавьте $2 или вычистите $3.
+Much CO2 \(([0-9.]+) kPa\)	Много CO2 ($1 кПа)
+Carbon dioxide does no harm in the game, it only takes room from the oxygen\. Plants take it up; a filtration unit removes it\.	Углекислый газ в игре не вредит, он лишь занимает место кислорода. Растения его поглощают; фильтр удаляет.
+Toxic air: (.+) \(([0-9.]+) kPa\)	Токсичный воздух: $1 ($2 кПа)
+Toxins: (.+) \(([0-9.]+) kPa\)	Токсины: $1 ($2 кПа)
+Traces of (.+) \(([0-9.]+) kPa\)	Следы: $1 ($2 кПа)
+Above ([0-9.]+) kPa of toxins together the lungs take damage with every breath\. Helmet on, filter it out before taking it off\.	Выше $1 кПа суммарных токсинов лёгкие повреждаются с каждым вдохом. Шлем надет, отфильтруйте, прежде чем снимать.
+The game warns from ([0-9.]+) kPa; the lungs take damage above ([0-9.]+) kPa together\. Keep the helmet on until a filter has removed it\.	Игра предупреждает от $1 кПа; лёгкие повреждаются выше $2 кПа суммарно. Держите шлем надетым, пока фильтр не удалит токсины.
+Harmless for now\. Worth filtering before it builds up\.	Пока безвредно. Стоит отфильтровать, пока не накопилось.
+Nitrous oxide knocks you out \(([0-9.]+) kPa\)	Закись азота вырубает ($1 кПа)
+Nitrous oxide \(([0-9.]+) kPa\)	Закись азота ($1 кПа)
+Above ([0-9.]+) kPa it puts you to sleep\. Helmet on and filter it\.	Выше $1 кПа усыпляет. Наденьте шлем и отфильтруйте.
+What you breathe out\. From ([0-9.]+) kPa it knocks you out: filter it before it builds up\.	То, что вы выдыхаете. От $1 кПа вырубает: отфильтруйте, пока не накопилось.
+Every breath of it adds stun; from ([0-9.]+) kPa it knocks you out\. Keep the helmet on or filter it\.	Каждый вдох добавляет оглушения; от $1 кПа вырубает. Держите шлем надетым или отфильтруйте.
+Oxygen rich \(([0-9.]+) kPa\)	Богатый кислородом воздух ($1 кПа)
+Fires start easier and burn hotter with this much oxygen\. Keep sparks and heat sources away\.	При таком кислороде огонь вспыхивает легче и горит горячее. Держите искры и тепло подальше.
+Scalding hot \(([0-9.\-]+) C\)	Обжигающе горячий воздух ($1 °C)
+Very hot \(([0-9.\-]+) C\)	Очень горячий воздух ($1 °C)
+Too hot \(([0-9.\-]+) C\)	Слишком жарко ($1 °C)
+Above ([0-9.\-]+) C breathing this air burns the lungs\. Keep the suit on or cool the room\.	Выше $1 °C этот воздух обжигает лёгкие. Держите костюм надетым или охладите комнату.
+Burns the lungs and the body without a suit\. Cool it: wall coolers, a cold pipe radiator or venting\.	Обжигает лёгкие и тело без костюма. Охладите: настенные охладители, радиатор холодной трубы или вентиляция.
+Deep frozen \(([0-9.\-]+) C\)	Глубокая заморозка ($1 °C)
+Too cold \(([0-9.\-]+) C\)	Слишком холодно ($1 °C)
+Below ([0-9.\-]+) C breathing this air freezes the lungs; water and plants freeze\. Heat it up\.	Ниже $1 °C этот воздух замораживает лёгкие; вода и растения замерзают. Нагрейте.
+Frostbite in moments without a suit\. Heat the room or stay sealed\.	Обморожение за считаные мгновения без костюма. Нагрейте комнату или оставайтесь герметичным.
+About to burst \(([0-9]+) % liquid\)	Вот-вот лопнет ($1 % жидкости)
+Liquid filling up \(([0-9]+) %\)	Труба заполняется жидкостью ($1 %)
+A gas pipe holds only a little liquid: at 100 % it takes damage\. Drain it now or it bursts\.	Газовая труба держит мало жидкости: при 100 % получает урон. Слейте сейчас, иначе лопнет.
+Liquid in a gas pipe bursts it when it gets full\. Warm it up or drain it\.	Газовую трубу рвёт, когда она заполняется жидкостью. Нагрейте или слейте.
+Some liquid in the pipe	В трубе есть жидкость
+A little is fine, more will burst it\.	Немного — нормально, больше — трубу порвёт.
+Pipe pressure near the limit \(([0-9.]+) MPa\)	Давление трубы у предела ($1 МПа)
+High pipe pressure \(([0-9.]+) MPa\)	Высокое давление в трубе ($1 МПа)
+Gas pipes burst above 60\.8 MPa\. Release pressure before it goes\.	Газовые трубы лопаются выше 60.8 МПа. Стравите давление, пока не поздно.
+Getting close to what a pipe holds\. Keep an eye on it\.	Близко к пределу трубы. Следите за ней.
+Canister under high pressure \(([0-9.]+) MPa\)	Канистра под высоким давлением ($1 МПа)
+Careful where you open or put it\.	Осторожно открывайте и ставьте её.
+Very hot gas \(([0-9.\-]+) C\)	Очень горячий газ ($1 °C)
+Hot pipes burn and heat everything around them\. Cool it before it reaches rooms\.	Горячие трубы обжигают и греют всё вокруг. Охладите, пока тепло не дошло до комнат.
+Extremely cold gas \(([0-9.\-]+) C\)	Очень холодный газ ($1 °C)
+Most gases freeze out at this temperature and block the pipe\.	Большинство газов при этой температуре вымерзают и закупоривают трубу.
+This mixture burns or explodes with a single spark: welding, grinding, a short, a furnace\. 	Эта смесь горит или взрывается от одной искры: сварка, шлифовка, короткое замыкание, печь. 
+(It is already hot, it may light by itself\. )	Уже горячо — может загореться сама. 
+Separate the gases or vent it before anything sparks\.	Разделите газы или стравите смесь, пока что-нибудь не искрнуло.
+Harmless on its own, but the moment oxygen gets in it becomes explosive: an opened door, a leak, a vent\. Not breathable either\. Keep it sealed away from air\.	Сама по себе безвредна, но стоит попасть кислороду — взрывоопасна: открытая дверь, утечка, вентиляция. И не дышится. Держите герметично, подальше от воздуха.
+Fine in a sealed line or tank\. Never let it mix with oxygen: together they burn or explode\.	Нормально в герметичной линии или баке. Не дайте смешаться с кислородом: вместе горят или взрываются.
+Not enough oxygen to burn right now, but more oxygen makes it explosive\. Find and stop the source\.	Сейчас кислорода не хватает для горения, но с добавкой кислорода станет взрывоопасно. Найдите и остановите источник.
+Not enough to burn yet\. If it keeps rising, find where it comes from\.	Пока не горит. Если растёт дальше — ищите, откуда берётся.
+Liquid collects in the pipe\. Liquid in a gas pipe bursts it: warm it up or drain it\.	Жидкость собирается в трубе. Газовую трубу от жидкости рвёт: нагрейте или слейте.
+It turns into liquid on cold surfaces\. Warm the room or remove it\.	На холодных поверхностях превращается в жидкость. Нагрейте комнату или уберите.
+Frozen gas blocks and bursts pipes\. Heat the pipe or move the gas on\.	Замёрзший газ закупоривает и рвёт трубы. Нагрейте трубу или перекачайте газ.
+It is about to freeze out of the air\. Heat the room\.	Вот-вот вымерзет из воздуха. Нагрейте комнату.
+Liquid is turning into gas: the pressure will rise\.	Жидкость превращается в газ: давление вырастет.
+Frost and condensation	Иней и конденсат
+Steam in cold air turns into water and ice on every surface\.	Пар в холодном воздухе превращается в воду и лёд на каждой поверхности.
+(.+) condensing	$1 конденсируется
+(.+) close to freezing	$1 почти замерзает
+(.+) boiling off	$1 кипит и уходит в газ
+([0-9]+) more, scroll	ещё $1, листайте
+scroll up	листайте вверх

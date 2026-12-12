@@ -8965,6 +8965,14 @@ SAFE TO OPEN	Можно открывать
 CAUTION	Осторожно
 SETTLED	Установилось
 HELMET CLOSED	Шлем закрыт
+Burnable mix: 	Горючая смесь: 
+ with 	 + 
+Fuel atmosphere: 	Топливная атмосфера: 
+Fuel: 	Топливо: 
+Fuel in the air: 	Топливо в воздухе: 
+oxygen	кислород
+nitrous oxide	закись азота
+nothing burnable mixed in	Ничего горючего не подмешано
 PIPE NETWORK	Сеть труб
 TANK	Цистерна
  (YOU)	 (вы)
