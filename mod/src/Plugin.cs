@@ -770,6 +770,24 @@ namespace FieldPadRuTweaks
             }
             if (!_small5x7 || __instance == null || string.IsNullOrEmpty(s) || _t == null || _gi == null || _fontAll == null)
                 return true;
+            // Forecast scale ends (13.12 night, user wording): WiStream draws
+            // "NOW" into a hard 30px slot and "SETTLED" with maxWidth 60.
+            // "Сейчас" (41px) can never fit the left slot and was clipped to
+            // "Сейч~"; "Было" (23px) fits, and "Станет" (35px) fits the right
+            // slot and reads as the settled end of the scale. Scoped to the
+            // WiStream caller only: "NOW" elsewhere keeps its dictionary
+            // meaning ("прямо сейчас"). Draw directly, bypassing the fit.
+            if ((s == "NOW" || s == "SETTLED") && CallerIsWiStream())
+            {
+                string lbl = (s == "NOW") ? "Было" : "Станет";
+                int endLbl = DrawRu(__instance, x, y - 1, lbl, rgb, maxWidth);
+                if (endLbl >= 0)
+                {
+                    __result = endLbl;
+                    return false;
+                }
+                return true;
+            }
             string tr = _t(s);
             if (!HasCyr(tr))
                 return true;
@@ -967,6 +985,15 @@ namespace FieldPadRuTweaks
         {
             if (!_small5x7 || string.IsNullOrEmpty(s) || _t == null)
                 return true;
+            // Must agree with the draw override in SmallTextPrefix: WiStream
+            // right-aligns "SETTLED" via SmallWidth(s), so the measured width
+            // has to be the override label's, or the label shifts/jumps.
+            if ((s == "NOW" || s == "SETTLED") && CallerIsWiStream())
+            {
+                string lbl = (s == "NOW") ? "Было" : "Станет";
+                __result = lbl.Length * 6 - 1;
+                return false;
+            }
             string tr = _t(s);
             if (!HasCyr(tr))
                 return true;
@@ -1036,6 +1063,35 @@ namespace FieldPadRuTweaks
                         && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
                         continue;
                     return m.Name == "WhatIfPanel";
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
+        // Same stack walk, scoped to the Forecast stream scale (WiStream):
+        // only there do NOW/SETTLED become Было/Станет.
+        private static bool CallerIsWiStream()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return m.Name == "WiStream";
                 }
             }
             catch
