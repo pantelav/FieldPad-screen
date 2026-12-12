@@ -1370,7 +1370,7 @@ CREDIT RATING	Кредитный рейтинг
 CREDIT SCORE	Кредитный балл
 CREWS OF TWO OR MORE. RESPONSE TIME: YES.	Экипажи от двух человек. время ответа: да.
 CRITICAL	Критично
-CRITICAL ACTIONS	Критичные действия
+CRITICAL ACTIONS	Критические действия
 Critical: act soon	Критично: действуйте скорее
 Cross hair	Прицел
 Ctrl+G: go to a line	Ctrl+G: перейти к строке
@@ -1602,7 +1602,7 @@ Edit	Изменить
 EDIT	Изменить
 Edit #	Изменить #
 Edit # -	Изменить # -
-EDIT / PROGRAMS / SCRIPTS	Изменить / программы / скрипты
+EDIT / PROGRAMS / SCRIPTS	Правка / программы / скрипты
 Edit code	Изменить код
 Edit IC10	Изменить IC10
 Edit IC10 -	Изменить IC10 -
@@ -1723,7 +1723,7 @@ Explain your IC10 code to it. It listens.	Объясните ему свой к�
 EXPORT	Экспорт
 EXPORT #	Экспорт #
 EXPORT # KWH TO SDS	Экспорт: # кВт/ч в SDS
-EXT. MODULES	Внеш. модули
+EXT. MODULES	Внешние модули
 EXTENDED (SDS)	Расширенная (SDS)
 EXTENDED WARRANTY	Расширенная гарантия
 EXTENDED WARRANTY: ACTIVE (COVERS NOTHING)	Расширенная гарантия: активна (ничего не покрывает)
@@ -1926,7 +1926,7 @@ Fuel burned	Топливо сожжено
 FULL	Полно
 FULL NAME	Полное имя
 Full view	Полный вид
-furnace	печь
+furnace	Печь
 FURNACE	Печь
 Furnace	Печь
 Furnace room	Печная
@@ -1951,7 +1951,7 @@ GAME: the time of day where you are. PC: your computer's clock	ИГРА: вре�
 Gas	Газ
 GAS	Газ
 gas	газ
-GAS / PRESS / TEMP	Газ / давл / темп
+GAS / PRESS / TEMP	Газ / давление / температура
 Gas and harvest	Газ и сбор
 GAS FLOW	Поток газа
 GAS FLOW  # CELLS  # LEAK  FASTEST # M/S	Поток газа  # ячеек  # утечка  макс # м/с
@@ -2055,6 +2055,7 @@ Haptic feedback	Тактильный отклик
 HARDSUIT	Прочный скафандр
 HARDSUIT   IC1# SLOT	Прочный скафандр   слот IC1#
 Hardware	Оборудование
+HARDWARE	Оборудование
 HARM POLLUTANT	Вред загрязнением
 Harmful gas resistance	Стойкость к вредным газам
 Harmful gas tolerance	Допуск вредных газов
@@ -2062,7 +2063,7 @@ Harms you with every breath. Helmet on, filter it out before taking it off.	Вр
 HARVEST	Сбор
 Has	Есть
 hash #	хэш #
-HASH / UNITS / REF	Хэш / единицы / спр
+HASH / UNITS / REF	Хэш / единицы / справка
 HASH of the selection	ХЭШ выбранного
 HASH() for IC1#	HASH() для IC1#
 Hatch	Люк
@@ -2167,7 +2168,7 @@ HOT	Жарко
 Hot gas from	Горячий газ от
 Hot pipes burn and heat everything round them.	Горячие трубы обжигают и греют всё вокруг.
 HOTKEYS	Горячие клавиши
-Hotkeys	Горячие клавиши
+Hotkeys	Клавиши
 HOTKEYS FULL	Горячие клавиши заполнены
 HOW EVERYTHING WORKS	Как всё устроено
 HOW HALVOR COUNTS	Как считает HALVOR
@@ -2727,7 +2728,7 @@ MESON VIEW: CABLES AND PIPES	Вид мезона: кабели и трубы
 Message	Сообщение
 Messages	Сообщения
 MESSAGES	Сообщения
-MESSAGES / LIVE VIEW	Сообщения / живой вид
+MESSAGES / LIVE VIEW	Сообщения / живой просмотр
 MESSAGES AND CHANNELS	Сообщения и каналы
 Messages written to you alone	Сообщения только вам
 Messages, channels and live views between tablets.	Сообщения, каналы и живые виды между планшетами.
@@ -3542,7 +3543,7 @@ PAYMENT TO YOUR CARD	Оплата на вашу карту
 PAYROLL SOL #	Фонд оплаты труда сол #
 PAYS THE INVOICES WHEN THEY ARE DUE, PAYS BACK THE CREDIT LINE OVER A CASH RESERVE AND WARNS WHEN THE MONEY RUNS SHORT. THE TRADERS KEEP THE RESERVE TOO.	Оплачивает счета в срок, гасит кредитную линию сверх денежного резерва и предупреждает, когда деньги кончаются. торговцы тоже держат резерв.
 PC PLAYER	Плеер пк
-PC PLAYER / MY MUSIC	Плеер пк / моя музыка
+PC PLAYER / MY MUSIC	Плеер ПК / моя музыка
 PC PLAYER NEEDS WINDOWS. MY MUSIC WORKS EVERYWHERE.	Плеер пк нужен WINDOWS. моя музыка работает везде.
 PC PLAYER: what plays on the PC (Spotify, a browser,	PC PLAYER: что играет на ПК (Spotify, браузер,
 PC sound on or off	Звук ПК вкл или выкл
@@ -4554,7 +4555,7 @@ Station batteries	Батареи станции
 STATIONEER DATA SYSTEMS. YOUR GROWTH IS OUR BUSINESS.	STATIONEER DATA SYSTEMS. ваш рост - наш бизнес.
 Status	Статус
 STATUS	Статус
-STATUS AT A GLANCE	Статус сразу
+STATUS AT A GLANCE	Статус одним взглядом
 Status LCD	Статус LCD
 STATUS LCD AND A NOTICE FOR EVERY NEW SONG	Статус LCD и уведомление о каждой новой песне
 STAY	Остаться
@@ -4580,7 +4581,7 @@ Step	Шаг
 STEP #	Шаг #
 Step back out of the fire's room and close the door behind you	Выйдите из комнаты с огнём и закройте за собой дверь
 Steps	Шаги
-STICK FILES / COPY	Файлы флешки / копия
+STICK FILES / COPY	Файлы накопителя / копия
 STICK FORMATTED	Флешка отформатирована
 STICK FULL	Флешка заполнена
 STICK FULL: # B MORE NEEDED	Флешка заполнена: нужно ещё # б
@@ -4702,7 +4703,7 @@ Switching on and off, sleep and wake up	Включение и выключени
 SYNCED   LAST EDIT: Iwan	Синхронизировано   последнее изменение: Iwan
 SYSTEM	Сервис
 System	Сервис
-SYSTEM CONFIG	Конфиг системы
+SYSTEM CONFIG	Конфигурация системы
 SYSTEM FAULT RECORDED	Системный сбой записан
 SYSTEM HALTED	Система остановлена
 SYSTEMS	Системы
@@ -7276,7 +7277,7 @@ DRAW: PEN, LINE (its length), AREA (its size), TEXT (type the label, then click 
 Zoomed in, the scanned rooms show their names; the deep miners show as small drills.	Приблизившись, просканированные комнаты показывают свои имена; глубокие шахтёры рисуются малыми бурами.
 # Code | Chip Link	# Код | Связь с чипом
 ## Chip Link	Связь с чипом
-Chip Link	Связь с чипом
+Chip Link	Связь чипа
 = The orange cable into chips and networks	Оранжевый кабель к чипам и сетям
 The orange cable into chips and networks	Оранжевый кабель к чипам и сетям
 @app Chip Link	Chip Link
@@ -7426,7 +7427,7 @@ Mark places, find your way back	Отмечайте места, находите 
 Mark the place you stand on with a name, up to 100. Any number of them can be active: the box at the start of a row switches one on or off (SWITCH ON / SWITCH OFF does the same for the picked one). Active waypoints show bright in the HUD, at its edge when they are off the screen, and on the compasses. One of them is the NAV target: the compass on the right points to it with its distance, direction and height, and the HUD shows its distance. NAVIGATE makes the picked one the NAV target. ALL ON and ALL OFF switch every waypoint at once, ONLY THIS leaves just the picked one. With AUTO OFF a waypoint switches itself off when you reach it (within 3 m). A new mark is active at once. Waypoints can be shared with the team.	Отметьте место, где стоите, с именем - до 100. Активными могут быть сколько угодно: флажок в начале строки включает и выключает (ВКЛЮЧИТЬ / ВЫКЛЮЧИТЬ делают то же для выбранной). Активные метки ярко видны в HUD, у его края, когда они вне экрана, и на компасах. Одна из них - цель NAV: компас справа указывает на неё с расстоянием, направлением и высотой, а HUD показывает расстояние. НАВИГИРОВАТЬ делает выбранную целью NAV. ВСЕ ВКЛ и ВСЕ ВЫКЛ переключают все метки сразу, ТОЛЬКО ЭТА оставляет лишь выбранную. С АВТО ВЫКЛ метка выключается, когда вы до неё доходите (в пределах 3 м). Новая метка активна сразу. Метками можно делиться с командой.
 @shot Waypoints	Waypoints
 ## Suit Link	Связь со скафандром
-Suit Link	Связь со скафандром
+Suit Link	Связь с EVA
 = The blue cable into your suit: times left, settings, automatics	Синий кабель в скафандр: сколько осталось, настройки, автоматика
 The blue cable into your suit: times left, settings, automatics	Синий кабель в скафандр: сколько осталось, настройки, автоматика
 @app Suit Link	Suit Link
@@ -9026,7 +9027,7 @@ PICK WHO IT GOES TO	ВЫБЕРИТЕ, КОМУ ЭТО ИДЁТ
 PINNED: STAYS WHILE YOU LOOK AWAY	ЗАКРЕПЛЕНО: ОСТАЁТСЯ, ПОКА ВЫ СМОТРИТЕ В СТОРОНУ
 PLACE A BUY ORDER	РАЗМЕСТИТЬ ЗАЯВКУ НА ПОКУПКУ
 POSTED, WAITING FOR APPLICATIONS	ОПУБЛИКОВАНО, ЖДЁМ ЗАЯВОК
-POWER / GAS / LIQUID	ПИТАНИЕ / ГАЗ / ЖИДКОСТЬ
+POWER / GAS / LIQUID	Питание / газ / жидкость
 POWER SHARING OFF	ОБЩИЙ ДОСТУП К ПИТАНИЮ ВЫКЛ
 PRESSURE LOW IS OFF: THE HELMET STAYS OPEN IN VACUUM	НИЗКОЕ ДАВЛЕНИЕ ВЫКЛ: ШЛЕМ ОСТАЁТСЯ ОТКРЫТЫМ В ВАКУУМЕ
 PREVIEW  THIS ROOM NOW	ПРЕДПРОСМОТР  ЭТА КОМНАТА СЕЙЧАС
@@ -9090,7 +9091,7 @@ SUIT CHIP SAVED TO THE LIBRARY	ЧИП КОСТЮМА СОХРАНЁН В БИБ�
 SUIT FROM TABLET needs the lever	КОСТЮМ ОТ ПЛАНШЕТА требует рычаг
 SUIT RUNS FROM THE TABLET	КОСТЮМ РАБОТАЕТ ОТ ПЛАНШЕТА
 SUIT: PRESSURE LOSS, BEACON SENT	КОСТЮМ: УТЕЧКА ДАВЛЕНИЯ, МАЯК ОТПРАВЛЕН
-SUPPLIES / TIME LEFT	ЗАПАСЫ / ОСТАЛОСЬ ВРЕМЕНИ
+SUPPLIES / TIME LEFT	Запасы / осталось времени
 SYSTEM FAULT RECORDED: CLICK TO REPORT IT TO SDS	СБОЙ СИСТЕМЫ ЗАПИСАН: КЛИКНИТЕ, ЧТОБЫ СООБЩИТЬ В SDS
 ScriptedScreens, StationeersLua	ScriptedScreens, StationeersLua
 Sends the request to SDS with the files switched on above	Отправляет запрос в SDS с включёнными выше файлами
@@ -9422,49 +9423,49 @@ SUPPLY # #	Доставить: # - #
 BUILD # #	Построить: # - #
 CONSTRUCTION ENDS IN 	Строительство: завершится через 
 ENDS 	кончаеться через 
-KIT (PAYLOAD DELIVERY CONTAINER)	Комплект (Контейнер доставки грузов)
-KIT (CHUTE UMBILICAL)	Комплект (Наземное питание: предметы)
-KIT (IRON WALL)	Комплект (Железная стена)
-KIT (WALL)	Комплект (Композитная стена)
-KIT (RAILING)	Комплект (Перила)
-KIT (CLADDING)	Комплект (Композитное покрытие)
-KIT (REINFORCED WALLS)	Комплект (Укреплённые окна)
-KIT (COMPOSITE WINDOW SHUTTER)	Комплект (Композитные рольставни)
-KIT (LADDER)	Комплект (Вертикальная лестница)
-KIT (PIPE)	Комплект (Труба)
-KIT (FURNACE)	Комплект (Печь)
-KIT (ARC FURNACE)	Комплект (Дуговая печь)
-KIT (ELECTRONICS PRINTER)	Комплект (Принтер электроники)
-KIT (ROCKET MANUFACTORY)	Комплект (Ракетная фабрика)
-KIT (SECURITY PRINTER)	Комплект (Принтер безопасности)
-KIT (BLAST DOOR)	Комплект (Усиленная дверь)
-KIT (LINEAR RAIL DOOR)	Комплект (Линейный рельс: Дверь)
-KIT (FURNITURE)	Комплект (Мебель)
-KIT (TABLES)	Комплект (Столы)
-KIT (CHAIRS)	Комплект (Стулья)
-KIT (BEDS)	Комплект (Кровати)
-KIT (SORTER)	Комплект (Сортировщик)
-KIT (HYDRAULIC PIPE BENDER)	Комплект (Гидравлический сгибатель труб)
-KIT (AUTOLATHE)	Комплект (Автолат)
-KIT (DOOR)	Комплект (Дверь)
-KIT (INTERIOR DOORS)	Комплект (Интерьерные двери)
-KIT (BASIC CHUTES)	Комплект (Транспортная труба)
-KIT (POWERED CHUTES)	Комплект (Электронные транспортные трубы)
-KIT (SDB HOPPER)	Комплект (SDB Загрузочная воронка)
-KIT (AIRLOCK)	Комплект (Дверь шлюза)
-KIT (BATTERY)	Комплект (Батарея)
-KIT (BATTERY CHARGER)	Комплект (Зарядное устройство)
-KIT (GROW LIGHT)	Комплект (Фитолампа)
-KIT (SOLAR PANEL)	Комплект (Солнечная панель)
-KIT (WIND TURBINE)	Комплект (Ветрогенератор)
-KIT (COMPUTER)	Комплект (Компьютер)
-KIT (DEEP MINER)	Комплект (Глубинный рудокоп)
-KIT (LANDING PAD BASIC)	Комплект (Посадочная площадка)
-KIT (SATELLITE DISH)	Комплект (Спутниковая антенна)
-KIT (VENDING MACHINE)	Комплект (Склад)
-KIT (GENERATOR)	Комплект (Генератор)
-KIT (SHOWER)	Комплект (Душ)
-KIT (BEACON)	Комплект (Стационарный маяк)
+KIT (PAYLOAD DELIVERY CONTAINER)	Набор (Контейнер доставки грузов)
+KIT (CHUTE UMBILICAL)	Набор (Наземное питание: предметы)
+KIT (IRON WALL)	Набор (Железная стена)
+KIT (WALL)	Набор (Композитная стена)
+KIT (RAILING)	Набор (Перила)
+KIT (CLADDING)	Набор (Композитное покрытие)
+KIT (REINFORCED WALLS)	Набор (Укреплённые окна)
+KIT (COMPOSITE WINDOW SHUTTER)	Набор (Композитные рольставни)
+KIT (LADDER)	Набор (Вертикальная лестница)
+KIT (PIPE)	Набор (Труба)
+KIT (FURNACE)	Набор (Печь)
+KIT (ARC FURNACE)	Набор (Дуговая печь)
+KIT (ELECTRONICS PRINTER)	Набор (Принтер электроники)
+KIT (ROCKET MANUFACTORY)	Набор (Ракетная фабрика)
+KIT (SECURITY PRINTER)	Набор (Принтер безопасности)
+KIT (BLAST DOOR)	Набор (Усиленная дверь)
+KIT (LINEAR RAIL DOOR)	Набор (Линейный рельс: Дверь)
+KIT (FURNITURE)	Набор (Мебель)
+KIT (TABLES)	Набор (Столы)
+KIT (CHAIRS)	Набор (Стулья)
+KIT (BEDS)	Набор (Кровати)
+KIT (SORTER)	Набор (Сортировщик)
+KIT (HYDRAULIC PIPE BENDER)	Набор (Гидравлический сгибатель труб)
+KIT (AUTOLATHE)	Набор (Автолат)
+KIT (DOOR)	Набор (Дверь)
+KIT (INTERIOR DOORS)	Набор (Интерьерные двери)
+KIT (BASIC CHUTES)	Набор (Транспортная труба)
+KIT (POWERED CHUTES)	Набор (Электронные транспортные трубы)
+KIT (SDB HOPPER)	Набор (SDB Загрузочная воронка)
+KIT (AIRLOCK)	Набор (Дверь шлюза)
+KIT (BATTERY)	Набор (Батарея)
+KIT (BATTERY CHARGER)	Набор (Зарядное устройство)
+KIT (GROW LIGHT)	Набор (Фитолампа)
+KIT (SOLAR PANEL)	Набор (Солнечная панель)
+KIT (WIND TURBINE)	Набор (Ветрогенератор)
+KIT (COMPUTER)	Набор (Компьютер)
+KIT (DEEP MINER)	Набор (Глубинный рудокоп)
+KIT (LANDING PAD BASIC)	Набор (Посадочная площадка)
+KIT (SATELLITE DISH)	Набор (Спутниковая антенна)
+KIT (VENDING MACHINE)	Набор (Склад)
+KIT (GENERATOR)	Набор (Генератор)
+KIT (SHOWER)	Набор (Душ)
+KIT (BEACON)	Набор (Стационарный маяк)
 OZONE	Озон
 SILANOL	Силанол
 LIQUID OXYGEN	Жидкий кислород
@@ -9505,7 +9506,7 @@ CARTRIDGEDEEPMINER	Картридж глубокого бура
 CARTRIDGEACCESSCONTROLLER	Картридж контроллера доступа
 INTEGRATED CIRCUIT (IC10)	Интегральная схема (IC10)
 INTEGRATED CIRCUIT	Интегральная схема
-KIT (MONORAIL SIGNALS)	Комплект (Монорельсовые сигналы)
+KIT (MONORAIL SIGNALS)	Набор (Монорельсовые сигналы)
 MONORAIL SIGNALS	Монорельсовые сигналы
 CANNED MUSHROOM	Консервированные грибы
 MK II SCREWDRIVER	Отвёртка MK II
@@ -9513,26 +9514,26 @@ SCREWDRIVER	Отвёртка
 CANNED RICE PUDDING	Консервированный рисовый пудинг
 CHOCOLATE BAR	Шоколадный батончик
 PUMPKIN SOUP	Тыквенный суп
-KIT (POWER CONNECTOR)	Комплект (Коннектор питания)
+KIT (POWER CONNECTOR)	Набор (Коннектор питания)
 ACCESSCARDRED	Красная карта доступа
-KIT (LARRE DOCK BYPASS)	Комплект (Станция Ларри: Обходная)
-KIT (LARGE DOCK BYPASS)	Комплект (Большой обводной док)
+KIT (LARRE DOCK BYPASS)	Набор (Станция Ларри: Обходная)
+KIT (LARGE DOCK BYPASS)	Набор (Большой обводной док)
 POWDERED EGGS	Яичный порошок
 CANNED FRENCH FRIES	Консервированный картофель фри
 KIT PORTABLE A FRAME SIGN (STRIPES)	Переносной знак на треноге (полосы)
 CANNED CONDENSED MILK	Консервированное сгущённое молоко
-KIT (MEDIUM RADIATOR)	Комплект (Средний газовый радиатор)
-KIT (MDIUM RADIATOR)	Комплект (Средний радиатор)
+KIT (MEDIUM RADIATOR)	Набор (Средний газовый радиатор)
+KIT (MDIUM RADIATOR)	Набор (Средний радиатор)
 APPLIANCECHEMISTRYSTATION	Химическая станция
-KIT (CONSOLE)	Комплект (Консоль)
+KIT (CONSOLE)	Набор (Консоль)
 CIRCUITBOARDGRAPHDISPLAY	Плата дисплея графиков
 COOKED SOYBEAN	Варёная соя
-KIT (TRANSFORMER SMALL)	Комплект (Маленький трансформатор)
+KIT (TRANSFORMER SMALL)	Набор (Маленький трансформатор)
 CAKE	Торт
 CANNED EDAMAME	Консервированные бобы эдамаме
-KIT (SMALL DIRECT HEAT EXCHANGER)	Комплект (Теплообменник)
+KIT (SMALL DIRECT HEAT EXCHANGER)	Набор (Теплообменник)
 CORN SOUP	Кукурузный суп
-KIT (FLASHING LIGHT)	Комплект (Мигающая лампочка)
+KIT (FLASHING LIGHT)	Набор (Мигающая лампочка)
 MINING DRILL	Бур
 MINING DRILL (HEAVY)	Тяжёлый бур
 PNEUMATIC MINING DRILL	Пневмобур
@@ -9547,76 +9548,76 @@ ACCESSCARDPINK	Розовая карта доступа
 ACCESSCARDPURPLE	Фиолетовая карта доступа
 ACCESSCARDWHITE	Белая карта доступа
 ACCESSCARDYELLOW	Жёлтая карта доступа
-ADHESIVE INSULATION	adhesive insulation
-ADVANCED TABLET	продвинутая планшет
+ADHESIVE INSULATION	Клейкая изоляция
+ADVANCED TABLET	Улучшенный планшет
 ANGLE GRINDER	Болгарка
-APPLIANCEBOBBLEHEADBASICSUIT	appliancebobbleheadbasicsuit
-APPLIANCEBOBBLEHEADHARDSUIT	appliancebobbleheadhardsuit
-APPLIANCEBOBBLEHEADMARINE	appliancebobbleheadmarine
+APPLIANCEBOBBLEHEADBASICSUIT	Болванчик (Базовый скафандр)
+APPLIANCEBOBBLEHEADHARDSUIT	Болванчик (Прочный скафандр)
+APPLIANCEBOBBLEHEADMARINE	Болванчик (Морпех)
 APPLIANCEDESKLAMPLEFT	Настольная лампа (левая)
 APPLIANCEDESKLAMPRIGHT	Настольная лампа (правая)
-APPLIANCEMICROWAVE	appliancemicrowave
+APPLIANCEMICROWAVE	Микроволновка
 APPLIANCEPACKAGINGMACHINE	Упаковочный автомат
 APPLIANCEPLANTGENETICANALYZER	Анализатор генов растений
 APPLIANCEPLANTGENETICSPLICER	Сплайсер генов растений
 APPLIANCEPLANTGENETICSTABILIZER	Стабилизатор генов растений
-APPLIANCEREAGENTPROCESSOR	appliancereagentprocessor
+APPLIANCEREAGENTPROCESSOR	Процессор реагентов
 APPLIANCESEEDTRAY	Лоток для семян
-APPLIANCETABLETDOCK	appliancetabletdock
+APPLIANCETABLETDOCK	Планшетная зарядная станция
 ARC WELDER	Дуговой сварщик
-ASTROLOY SHEETS	астролой sheets
-AUTOLATHEPRINTERMOD	autolatheprintermod
-BAKED POTATO	запечённый картофель
+ASTROLOY SHEETS	Астролойные листы
+AUTOLATHEPRINTERMOD	Улучшение (Автолат)
+BAKED POTATO	Печеный картофель
 BASKET BALL	Баскетбольный мяч
 BATTERY CHARGER SMALL	Малое зарядное устройство
-BURGER	бургер
-BURGER BOX	бургер коробка
-CABLE COIL (HEAVY)	кабельный моток (heavy)
-CABLE COIL (SUPER HEAVY)	кабельный моток (super heavy)
-CABLE GUN	кабельный пистолет
-CANISTER	баллон
+BURGER	Бургер
+BURGER BOX	Коробка для бургера
+CABLE COIL (HEAVY)	Моток кабеля (Силовой)
+CABLE COIL (SUPER HEAVY)	Моток кабеля (Сверхтяжёлый)
+CABLE GUN	Кабельное оружие
+CANISTER	Газовый баллон
 CANNED POWDERED EGGS	Консервированные порошковый яичный
 CARDBOARDBOX	Картонная коробка
 CARDBOARDBOXLARGE	Большая картонная коробка
-CEREAL BAR	злаковый батончик
-CHARCOAL	древесный уголь
+CEREAL BAR	Злаковый батончик
+CHARCOAL	Древесный уголь
 CHEM LIGHT (BLUE)	Химический фонарь (синий)
 CHEM LIGHT (GREEN)	Химический фонарь (зелёный)
 CHEM LIGHT (RED)	Химический фонарь (красный)
 CHEM LIGHT (WHITE)	Химический фонарь (белый)
 CHEM LIGHT (YELLOW)	Химический фонарь (жёлтый)
-CHOCOLATE CAKE	шоколадный торт
-CHOCOLATE CEREAL BAR	шоколадный злаковый батончик
-CIRCUITBOARDADVAIRLOCKCONTROL	circuitboardadvairlockcontrol
-CIRCUITBOARDAIRCONTROL	circuitboardaircontrol
-CIRCUITBOARDAIRLOCKCONTROL	circuitboardairlockcontrol
-CIRCUITBOARDDOORCONTROL	circuitboarddoorcontrol
-CIRCUITBOARDGASDISPLAY	circuitboardgasdisplay
-CIRCUITBOARDHASHDISPLAY	circuitboardhashdisplay
+CHOCOLATE CAKE	Шоколадный торт
+CHOCOLATE CEREAL BAR	Шоколадный злаковый батончик
+CIRCUITBOARDADVAIRLOCKCONTROL	Плата (Расширенное управление шлюзом)
+CIRCUITBOARDAIRCONTROL	Плата (Управление атмосферой)
+CIRCUITBOARDAIRLOCKCONTROL	Плата (Управление шлюзом)
+CIRCUITBOARDDOORCONTROL	Плата (Управление дверями)
+CIRCUITBOARDGASDISPLAY	Плата (Параметры атмосферы)
+CIRCUITBOARDHASHDISPLAY	Плата (Дисплей хэш-значений)
 CIRCUITBOARDMODECONTROL	Плата управления режимом
-CIRCUITBOARDPOWERCONTROL	circuitboardpowercontrol
-CIRCUITBOARDSOLARCONTROL	circuitboardsolarcontrol
-COFFEE MUG	кофейная кружка
-CONDENSED MILK	сгущённое молоко
+CIRCUITBOARDPOWERCONTROL	Плата (Управление питанием)
+CIRCUITBOARDSOLARCONTROL	Плата (Управление солнечными панелями)
+COFFEE MUG	Кофейная кружка
+CONDENSED MILK	Сгущённое молоко
 COOKED CORN	Варёные кукурузный
 COOKED MUSHROOM	Варёные грибы
 COOKED PUMPKIN	Варёные тыква
 COOKED RICE	Варёные рис
 COOKED TOMATO	Варёные помидор
-CROWBAR	монтировка
-DATA DISK	данных диск
+CROWBAR	Лом
+DATA DISK	Диск (Настройка)
 DEEPCORE	deepcore
-DEMOLITION CHARGE	подрывной заряд
+DEMOLITION CHARGE	Дистанционная взрывчатка
 DIG-IT DRILLS	dig-it drills
-DIRT CANISTER	земли баллон
-DISPOSABLE BATTERY CHARGER	одноразовый батарея зарядное
-DUCT TAPE	клейкая лента
-EGG CARTON	яичная коробка
-ELECTRICAL BELT	электрический ремень
-ELECTRONIC PARTS	electronic детали
-ELECTRONICPRINTERMOD	electronicprintermod
-EMPTY CAN	пустая банка
-EVA SUIT	EVA скафандра
+DIRT CANISTER	Канистра с грунтом
+DISPOSABLE BATTERY CHARGER	Одноразовое зарядное устройство
+DUCT TAPE	Клейкая лента
+EGG CARTON	Упаковка для яиц
+ELECTRICAL BELT	Электрический пояс
+ELECTRONIC PARTS	Электронные компоненты
+ELECTRONICPRINTERMOD	Улучшение (Принтер электроники)
+EMPTY CAN	Пустая банка
+EVA SUIT	Скафандр
 FACILITY SERVICE SOL	facility service sol
 FILTER (ALCOHOL)	Фильтр (спирт)
 FILTER (CARBON DIOXIDE)	Фильтр (углекислый газ)
@@ -9634,23 +9635,23 @@ FILTER (POLLUTED WATER)	Фильтр (загрязнённая вода)
 FILTER (SALT)	Фильтр (соль)
 FILTER (SILANOL)	Фильтр (силанол)
 FILTER (WATER)	Фильтр (вода)
-FIRE EXTINGUISHER (REUSABLE)	пожарный огнетушитель (reusable)
+FIRE EXTINGUISHER (REUSABLE)	Огнетушитель (Многоразовый)
 FLAREGUN	ракетница
-FLASHLIGHT	фонарь
-FRENCH FRIES	картофель фри
-GAS CANISTER (SMART)	газовый баллон (smart)
-GAS MASK	газовый маска
-GLASSES	очки
-HAND DRILL	ручная дрель
-HANDHELD TABLET	handheld планшет
-HARD HAT	твёрдый каска
+FLASHLIGHT	Фонарик
+FRENCH FRIES	Картофель фри
+GAS CANISTER (SMART)	Газовый баллон (Электронный)
+GAS MASK	Противогаз
+GLASSES	Очки
+HAND DRILL	Дрель
+HANDHELD TABLET	Планшет
+HARD HAT	Каска
 HARD MINING BACKPACK	Тяжёлый шахтёрский рюкзак
-HARDSUIT BACKPACK	скафандр рюкзак
-HARDSUIT HELMET	скафандр шлем
-HARDSUIT JETPACK	скафандр ранец
-HARM HELMET	HARM шлем
-HARM SUIT	HARM скафандра
-HEADLAMP	налобный фонарь
+HARDSUIT BACKPACK	Прочный рюкзак
+HARDSUIT HELMET	Прочный шлем
+HARDSUIT JETPACK	Прочный реактивный ранец
+HARM HELMET	Шлем HARM
+HARM SUIT	Скафандр HARM
+HEADLAMP	Налобный фонарь
 HEAVY FILTER (ALCOHOL)	Большой фильтр (спирт)
 HEAVY FILTER (CARBON DIOXIDE)	Большой фильтр (углекислый газ)
 HEAVY FILTER (HELIUM)	Большой фильтр (гелий)
@@ -9667,207 +9668,207 @@ HEAVY FILTER (POLLUTED WATER)	Большой фильтр (загрязнённ�
 HEAVY FILTER (SALT)	Большой фильтр (соль)
 HEAVY FILTER (SILANOL)	Большой фильтр (силанол)
 HEAVY FILTER (WATER)	Большой фильтр (вода)
-HEMDROID REPAIR KIT	гемandroid ремонтный комплект
+HEMDROID REPAIR KIT	Ремкомплект HEM-дроида
 ICARUS HELMET	Икар шлем
 ICARUS SUIT	Икар скафандра
-ICE (OXITE)	лёд (oxite)
-INGOT (ASTROLOY)	слиток (astroloy)
-INGOT (CONSTANTAN)	слиток (constantan)
-INGOT (COPPER)	слиток (copper)
-INGOT (ELECTRUM)	слиток (electrum)
-INGOT (GOLD)	слиток (gold)
-INGOT (HASTELLOY)	слиток (hastelloy)
-INGOT (INCONEL)	слиток (inconel)
-INGOT (INVAR)	слиток (invar)
-INGOT (IRON)	слиток (iron)
-INGOT (LEAD)	слиток (lead)
-INGOT (NICKEL)	слиток (nickel)
-INGOT (SILICON)	слиток (silicon)
-INGOT (SILVER)	слиток (silver)
-INGOT (SOLDER)	слиток (solder)
-INGOT (STEEL)	слиток (steel)
-INGOT (STELLITE)	слиток (stellite)
-INGOT (WASPALOY)	слиток (waspaloy)
-JETPACK BASIC	ранец базовый
-KIT (ACCESS BRIDGE)	Комплект (Мост доступа)
-KIT (ACTIVE VENT)	Комплект (Активная вентиляция)
-KIT (ADVANCED COMPOSTER)	Комплект (Улучшенный компостер)
-KIT (ADVANCED FURNACE)	Комплект (Улучшенная печь)
-KIT (ADVANCED PACKAGING MACHINE)	Комплект (Улучшенная упаковочная машина)
-KIT (AIMEE)	Комплект (AIMeE)
-KIT (ARCHED WALL)	Комплект (Арочная стена)
-KIT (AREA POWER CONTROLLER)	Комплект (ИБП)
-KIT (ATMOSPHERICS)	Комплект (Атмосферные машины)
-KIT (AUTOMATED OVEN)	Комплект (Автоматическая микроволновка)
-KIT (AUTOMINER SMALL)	Комплект (Небольшой автоматический рудокоп)
-KIT (AVIONICS)	Комплект (Авионика)
-KIT (BASKET)	Комплект (Баскетбол)
-KIT (BATTERY LARGE)	Комплект (Большая батарея)
-KIT (CABLE ANALYZER)	Комплект (Анализатор кабеля)
-KIT (CABLE FUSES)	Комплект (Предохранители)
-KIT (CENTRIFUGE)	Комплект (Центрифуга)
-KIT (COMBUSTION DEEP MINER)	Комплект (Глубинный шахтёр на сгорании)
-KIT (CONTAINER MOUNT)	Комплект (Подставка для ящика)
-KIT (COUNTERFLOW HEAT EXCHANGER)	Комплект (Противоточный теплообменник)
-KIT (CRATE MK II)	Комплект (Улучшенный переносной ящик)
-KIT (CRATE)	Комплект (Переносной ящик)
-KIT (CREW ELECTRONICS)	Комплект (Электроника экипажного модуля)
-KIT (CREW MODULE CABLE CONNECTOR)	Комплект (Кабельный разъём экипажного модуля)
-KIT (CREW MODULE CHAIR)	Комплект (Кресло экипажного модуля)
-KIT (CREW MODULE SCREEN)	Комплект (Экран экипажного модуля)
-KIT (CREW PARTS)	Комплект (Части экипажного модуля)
-KIT (CRYO TUBE)	Комплект (Криокапсула)
-KIT (DIGITAL VALVE)	Комплект (Электрический клапан)
-KIT (DRINKING FOUNTAIN)	Комплект (Питьевой фонтан)
-KIT (ELEVATOR)	Комплект (Лифт)
-KIT (FLAT WALL)	Комплект (Плоская стена)
-KIT (FLOOR GRATING)	Комплект (Напольный настил)
-KIT (FRIDGE LARGE)	Комплект (Большая морозилка)
-KIT (FRIDGE SMALL)	Комплект (Морозилка)
-KIT (FUSELAGE)	Комплект (Фюзеляж)
-KIT (GAS FUEL GENERATOR)	Комплект (Газовый электрогенератор)
-KIT (GAS MIXER)	Комплект (Газовый смеситель)
-KIT (GAS UMBILICAL)	Комплект (Наземное питание: газ)
-KIT (GEOMETRIC WALL)	Комплект (Геометрическая стена)
-KIT (HANGAR DOOR)	Комплект (Ангарная дверь)
-KIT (HARVIE)	Комплект (Харви)
-KIT (HYDROPONIC STATION)	Комплект (Гидропонная станция)
-KIT (HYDROPONIC TRAY)	Комплект (Гидропонный лоток)
-KIT (IC HOUSING)	Комплект (Сокет)
-KIT (ICE CRUSHER)	Комплект (Измельчитель льда)
-KIT (IGNITER)	Комплект (Воспламенитель)
-KIT (INSULATED LIQUID PIPE)	Комплект (Изолированная жидкостная труба)
-KIT (INSULATED LIQUID TANK)	Комплект (Изолированная жидкостная цистерна)
-KIT (INSULATED PASSIVE VENT)	Комплект (Пассивная вентиляция: Изолированная)
-KIT (INSULATED PIPE UTILITY GAS)	Комплект (Изолированное трубное оборудование: газ)
-KIT (INSULATED PIPE UTILITY LIQUID)	Комплект (Изолированное трубное: жидкость)
-KIT (INSULATED PIPE)	Комплект (Изолированная труба)
-KIT (INSULATED TANK)	Комплект (Изолированная газовая цистерна)
-KIT (LANDING PAD ATMOSPHERICS)	Комплект (Посадочная площадка: газ и жидкость)
-KIT (LANDING PAD RUNWAY)	Комплект (Взлётно-посадочная полоса)
-KIT (LARGE DIRECT HEAT EXCHANGER)	Комплект (Большой теплообменник)
-KIT (LARGE EXTENDABLE RADIATOR)	Комплект (Большой выдвижной радиатор)
-KIT (LARGE SATELLITE DISH)	Комплект (Большая спутниковая тарелка)
-KIT (LARRE DOCK ATMOS)	Комплект (Станция Ларри: Атмосферная)
-KIT (LARRE DOCK CARGO)	Комплект (Станция Ларри: Грузовая)
-KIT (LARRE DOCK COLLECTOR)	Комплект (Станция Ларри: Сборочная)
-KIT (LARRE DOCK HYDROPONICS)	Комплект (Станция Ларри: Гидропонная)
-KIT (LARRE)	Комплект (Ларри)
-KIT (LAUNCH MOUNT)	Комплект (Пусковая установка)
-KIT (LIGHTS)	Комплект (Светильники)
-KIT (LINEAR RAIL)	Комплект (Линейные рельсы)
-KIT (LIQUID DIGITAL VALVE)	Комплект (Жидкостный электрический клапан)
-KIT (LIQUID DRAIN)	Комплект (Слив жидкости)
-KIT (LIQUID FILTRATION)	Комплект (Жидкостная фильтрация)
-KIT (LIQUID PIPE ANALYZER)	Комплект (Анализатор жидкости в трубе)
-KIT (LIQUID PIPE METER)	Комплект (Жидкостный манометр)
-KIT (LIQUID PIPE VALVE)	Комплект (Жидкостный вентиль)
-KIT (LIQUID PIPE)	Комплект (Жидкостная труба)
-KIT (LIQUID REGULATOR)	Комплект (Регулятор уровня жидкости)
-KIT (LIQUID TANK)	Комплект (Жидкостная цистерна)
-KIT (LIQUID UMBILICAL)	Комплект (Наземное питание: жидкость)
-KIT (LIQUID VOLUME PUMP)	Комплект (Жидкостный насос)
-KIT (LIQUID WALL COOLER)	Комплект (Жидкостный настенный охладитель)
-KIT (LOCKER)	Комплект (Шкафчики)
-KIT (LOGIC MEMORY)	Комплект (Чип памяти)
-KIT (LOGIC PROCESSOR)	Комплект (Чип обработки)
-KIT (LOGIC SWITCH)	Комплект (Логический переключатель)
-KIT (LOGIC TRANSMITTER)	Комплект (Логический передатчик)
-KIT (MEDIUM RADIATOR LIQUID)	Комплект (Средний жидкостный радиатор)
-KIT (MEDIUM SATELLITE DISH)	Комплект (Средняя спутниковая тарелка)
-KIT (MUSIC MACHINES)	Комплект (Музыкальные машины)
-KIT (ODA FLAG)	Комплект (Флаг ODA)
-KIT (OGRE)	Комплект (ВЭГО)
-KIT (ORBITAL LAUNCH MOUNT PAYLOAD)	Комплект (Груз: орбитальная пусковая платформа)
-KIT (ORBITAL LAUNCH MOUNT)	Комплект (Орбитальная пусковая платформа)
-KIT (PADDED WALL)	Комплект (Обитая стена)
-KIT (PASSIVE VENT)	Комплект (Пассивная вентиляция)
-KIT (PAYLOAD BAY LARGE)	Комплект (Грузовой отсек большой)
-KIT (PHASE CHANGE DEVICE)	Комплект (Устройства смены фаз веществ)
-KIT (PIPE ANALYZER)	Комплект (Анализатор газа в трубе)
-KIT (PIPE IGNITER)	Комплект (Трубный воспламенитель)
-KIT (PIPE LABEL)	Комплект (Наклейка для трубы)
-KIT (PIPE METER)	Комплект (Манометр)
-KIT (PIPE ORGAN)	Комплект (Орган)
-KIT (PIPE RADIATOR LIQUID)	Комплект (Жидкостный радиатор)
-KIT (PIPE RADIATOR)	Комплект (Газовый радиатор)
-KIT (PIPE UTILITY GAS)	Комплект (Трубное оборудование: газ)
-KIT (PIPE UTILITY LIQUID)	Комплект (Трубное оборудование: жидкость)
-KIT (PIPE VALVE)	Комплект (Газовый вентиль)
-KIT (PLANTER)	Комплект (Сеялка)
-KIT (PORTABLE AIR CONDITIONER)	Комплект (Переносной кондиционер)
-KIT (PORTABLE GENERATOR)	Комплект (Переносной генератор)
-KIT (PORTABLE HYDROPONICS)	Комплект (Переносная гидропонная установка)
-KIT (PORTABLE SCRUBBER)	Комплект (Переносной воздушный фильтр)
-KIT (PORTABLES CONNECTOR)	Комплект (Коннектор резервуара)
-KIT (POWER PYLON)	Комплект (Энергетический пилон)
-KIT (POWER TRANSMITTER OMNI)	Комплект (Передатчик энергии)
-KIT (POWER TRANSMITTER)	Комплект (Беспроводная передача энергии)
-KIT (POWER UMBILICAL)	Комплект (Наземное питание: энергия)
-KIT (POWERED VENT)	Комплект (Усиленная вентиляция)
-KIT (PRESSURE FED GAS ENGINE)	Комплект (Газовый двигатель с подачей давлением)
-KIT (PRESSURE FED LIQUID ENGINE)	Комплект (Жидкостный двигатель с подачей давлением)
-KIT (PRESSURE REGULATOR)	Комплект (Регулятор давления)
-KIT (PUMPED GAS ROCKET ENGINE)	Комплект (Газовый двигатель с насосной подачей)
-KIT (PUMPED LIQUID ENGINE)	Комплект (Жидкостный двигатель с насосной подачей)
-KIT (RECYCLER)	Комплект (Утилизатор)
-KIT (ROCKET ATMOSPHERICS)	Комплект (Атмосферные машины ракеты)
-KIT (ROCKET BATTERY)	Комплект (Ракетный аккумулятор)
-KIT (ROCKET CARGO STORAGE)	Комплект (Ракетное хранилище грузов)
-KIT (ROCKET CELESTIAL TRACKER)	Комплект (Ракетный небесный трекер)
-KIT (ROCKET CIRCUIT HOUSING)	Комплект (Ракетный сокет)
-KIT (ROCKET DATALINK)	Комплект (Ракетная связь)
-KIT (ROCKET GAS FUEL TANK)	Комплект (Ракетный газовый топливный бак)
-KIT (ROCKET LAUNCH TOWER)	Комплект (Пусковая башня)
-KIT (ROCKET LIQUID FUEL TANK)	Комплект (Ракетный жидкостный топливный бак)
-KIT (ROCKET MINER)	Комплект (Ракетный бур)
-KIT (ROCKET SCANNER)	Комплект (Ракетный сканер)
-KIT (ROVER MK I)	Комплект (Планетоход)
-KIT (SENSORS)	Комплект (Датчики)
-KIT (SIGN)	Комплект (Знак)
-KIT (SLEEPER)	Комплект (Спальник)
-KIT (SMALL FLAG)	Комплект (Маленький флаг)
-KIT (SMALL SATELLITE DISH)	Комплект (Спутниковая тарелка)
-KIT (SOLAR PANEL BASIC HEAVY)	Комплект (Базовая усиленная солнечная панель)
-KIT (SOLAR PANEL BASIC)	Комплект (Базовая солнечная панель)
-KIT (SOLAR PANEL HEAVY)	Комплект (Усиленная солнечная панель)
-KIT (SOLID GENERATOR)	Комплект (Твердотопливный генератор)
-KIT (SPEAKER)	Комплект (Громкоговоритель)
-KIT (STACKER)	Комплект (Стакер)
-KIT (STAIRS)	Комплект (Лестница)
-KIT (STAIRWELL)	Комплект (Лестничная клетка)
-KIT (STIRLING ENGINE)	Комплект (Двигатель Стирлинга)
-KIT (SUIT STORAGE)	Комплект (Стойка для скафандра)
-KIT (TANK)	Комплект (Газовая цистерна)
-KIT (TELESCOPE)	Комплект (Телескоп)
-KIT (TOILET)	Комплект (Туалет)
-KIT (TOOL MANUFACTORY)	Комплект (Фабрика инструментов)
-KIT (TRANSFORMER LARGE)	Комплект (Большой трансформатор)
-KIT (TRANSFORMER SMALL (ROCKET))	Комплект (Трансформатор: Маленький ракетный)
-KIT (TRIGGER PLATE)	Комплект (Нажимная пластина)
-KIT (TURBO VOLUME PUMP - GAS)	Комплект (Газовый турбокомпрессор)
-KIT (TURBO VOLUME PUMP - LIQUID)	Комплект (Жидкостный турбонасос)
-KIT (UPRIGHT WIND TURBINE)	Комплект (Вертикальный ветрогенератор)
-KIT (VENDING MACHINE REFRIGERATED)	Комплект (Холодильный склад)
-KIT (VOLUME PUMP)	Комплект (Газовый компрессор)
-KIT (WALL COOLER)	Комплект (Настенный охладитель)
-KIT (WALL HEATER)	Комплект (Настенный обогреватель)
-KIT (WATER BOTTLE FILLER)	Комплект (Водомат)
-KIT (WATER PURIFIER)	Комплект (Очиститель воды)
-KIT (WEATHER STATION)	Комплект (Метеостанция)
-KIT PORTABLE A FRAME SIGN (WIP)	Переносной знак на треноге (WIP)
-KIT PORTABLE BARRIER	Комплект переносной барьер
-KIT PORTABLE CHANNELIZER	Комплект переносной направляющая
-KIT PORTABLE WORK CONE	Комплект переносной рабочий конус
-KITSDBSILO	kitsdbsilo
-KITSTRUCTURECOMBUSTIONCENTRIFUGE	kitstructurecombustioncentrifuge
-LABELLER	labeller
+ICE (OXITE)	Лёд (Оксит)
+INGOT (ASTROLOY)	Слиток (Астролой)
+INGOT (CONSTANTAN)	Слиток (Константан)
+INGOT (COPPER)	Слиток (Медь)
+INGOT (ELECTRUM)	Слиток (Электрум)
+INGOT (GOLD)	Слиток (Золото)
+INGOT (HASTELLOY)	Слиток (Хастеллой)
+INGOT (INCONEL)	Слиток (Инконель)
+INGOT (INVAR)	Слиток (Инвар)
+INGOT (IRON)	Слиток (Железо)
+INGOT (LEAD)	Слиток (Свинец)
+INGOT (NICKEL)	Слиток (Никель)
+INGOT (SILICON)	Слиток (Кремний)
+INGOT (SILVER)	Слиток (Серебро)
+INGOT (SOLDER)	Слиток (Припой)
+INGOT (STEEL)	Слиток (Сталь)
+INGOT (STELLITE)	Слиток (Стеллит)
+INGOT (WASPALOY)	Слиток (Васпалой)
+JETPACK BASIC	Простой реактивный ранец
+KIT (ACCESS BRIDGE)	Набор (Мост доступа)
+KIT (ACTIVE VENT)	Набор (Активная вентиляция)
+KIT (ADVANCED COMPOSTER)	Набор (Улучшенный компостер)
+KIT (ADVANCED FURNACE)	Набор (Улучшенная печь)
+KIT (ADVANCED PACKAGING MACHINE)	Набор (Улучшенная упаковочная машина)
+KIT (AIMEE)	Набор (AIMeE)
+KIT (ARCHED WALL)	Набор (Арочная стена)
+KIT (AREA POWER CONTROLLER)	Набор (ИБП)
+KIT (ATMOSPHERICS)	Набор (Атмосферные машины)
+KIT (AUTOMATED OVEN)	Набор (Автоматическая микроволновка)
+KIT (AUTOMINER SMALL)	Набор (Небольшой автоматический рудокоп)
+KIT (AVIONICS)	Набор (Авионика)
+KIT (BASKET)	Набор (Баскетбол)
+KIT (BATTERY LARGE)	Набор (Большая батарея)
+KIT (CABLE ANALYZER)	Набор (Анализатор кабеля)
+KIT (CABLE FUSES)	Набор (Предохранители)
+KIT (CENTRIFUGE)	Набор (Центрифуга)
+KIT (COMBUSTION DEEP MINER)	Набор (Глубинный шахтёр на сгорании)
+KIT (CONTAINER MOUNT)	Набор (Подставка для ящика)
+KIT (COUNTERFLOW HEAT EXCHANGER)	Набор (Противоточный теплообменник)
+KIT (CRATE MK II)	Набор (Улучшенный переносной ящик)
+KIT (CRATE)	Набор (Переносной ящик)
+KIT (CREW ELECTRONICS)	Набор (Электроника экипажного модуля)
+KIT (CREW MODULE CABLE CONNECTOR)	Набор (Кабельный разъём экипажного модуля)
+KIT (CREW MODULE CHAIR)	Набор (Кресло экипажного модуля)
+KIT (CREW MODULE SCREEN)	Набор (Экран экипажного модуля)
+KIT (CREW PARTS)	Набор (Части экипажного модуля)
+KIT (CRYO TUBE)	Набор (Криокапсула)
+KIT (DIGITAL VALVE)	Набор (Электрический клапан)
+KIT (DRINKING FOUNTAIN)	Набор (Питьевой фонтан)
+KIT (ELEVATOR)	Набор (Лифт)
+KIT (FLAT WALL)	Набор (Плоская стена)
+KIT (FLOOR GRATING)	Набор (Напольный настил)
+KIT (FRIDGE LARGE)	Набор (Большая морозилка)
+KIT (FRIDGE SMALL)	Набор (Морозилка)
+KIT (FUSELAGE)	Набор (Фюзеляж)
+KIT (GAS FUEL GENERATOR)	Набор (Газовый электрогенератор)
+KIT (GAS MIXER)	Набор (Газовый смеситель)
+KIT (GAS UMBILICAL)	Набор (Наземное питание: газ)
+KIT (GEOMETRIC WALL)	Набор (Геометрическая стена)
+KIT (HANGAR DOOR)	Набор (Ангарная дверь)
+KIT (HARVIE)	Набор (Харви)
+KIT (HYDROPONIC STATION)	Набор (Гидропонная станция)
+KIT (HYDROPONIC TRAY)	Набор (Гидропонный лоток)
+KIT (IC HOUSING)	Набор (Сокет)
+KIT (ICE CRUSHER)	Набор (Измельчитель льда)
+KIT (IGNITER)	Набор (Воспламенитель)
+KIT (INSULATED LIQUID PIPE)	Набор (Изолированная жидкостная труба)
+KIT (INSULATED LIQUID TANK)	Набор (Изолированная жидкостная цистерна)
+KIT (INSULATED PASSIVE VENT)	Набор (Пассивная вентиляция: Изолированная)
+KIT (INSULATED PIPE UTILITY GAS)	Набор (Изолированное трубное оборудование: газ)
+KIT (INSULATED PIPE UTILITY LIQUID)	Набор (Изолированное трубное оборудование: жидкость)
+KIT (INSULATED PIPE)	Набор (Изолированная труба)
+KIT (INSULATED TANK)	Набор (Изолированная газовая цистерна)
+KIT (LANDING PAD ATMOSPHERICS)	Набор (Посадочная площадка: газ и жидкость)
+KIT (LANDING PAD RUNWAY)	Набор (Взлётно-посадочная полоса)
+KIT (LARGE DIRECT HEAT EXCHANGER)	Набор (Большой теплообменник)
+KIT (LARGE EXTENDABLE RADIATOR)	Набор (Большой выдвижной радиатор)
+KIT (LARGE SATELLITE DISH)	Набор (Большая спутниковая тарелка)
+KIT (LARRE DOCK ATMOS)	Набор (Станция Ларри: Атмосферная)
+KIT (LARRE DOCK CARGO)	Набор (Станция Ларри: Грузовая)
+KIT (LARRE DOCK COLLECTOR)	Набор (Станция Ларри: Сборочная)
+KIT (LARRE DOCK HYDROPONICS)	Набор (Станция Ларри: Гидропонная)
+KIT (LARRE)	Набор (Ларри)
+KIT (LAUNCH MOUNT)	Набор (Пусковая установка)
+KIT (LIGHTS)	Набор (Светильники)
+KIT (LINEAR RAIL)	Набор (Линейные рельсы)
+KIT (LIQUID DIGITAL VALVE)	Набор (Жидкостный электрический клапан)
+KIT (LIQUID DRAIN)	Набор (Слив жидкости)
+KIT (LIQUID FILTRATION)	Набор (Жидкостная фильтрация)
+KIT (LIQUID PIPE ANALYZER)	Набор (Анализатор жидкости в трубе)
+KIT (LIQUID PIPE METER)	Набор (Жидкостный манометр)
+KIT (LIQUID PIPE VALVE)	Набор (Жидкостный вентиль)
+KIT (LIQUID PIPE)	Набор (Жидкостная труба)
+KIT (LIQUID REGULATOR)	Набор (Регулятор уровня жидкости)
+KIT (LIQUID TANK)	Набор (Жидкостная цистерна)
+KIT (LIQUID UMBILICAL)	Набор (Наземное питание: жидкость)
+KIT (LIQUID VOLUME PUMP)	Набор (Жидкостный насос)
+KIT (LIQUID WALL COOLER)	Набор (Жидкостный настенный охладитель)
+KIT (LOCKER)	Набор (Шкафчики)
+KIT (LOGIC MEMORY)	Набор (Чип памяти)
+KIT (LOGIC PROCESSOR)	Набор (Чип обработки)
+KIT (LOGIC SWITCH)	Набор (Логический переключатель)
+KIT (LOGIC TRANSMITTER)	Набор (Логический передатчик)
+KIT (MEDIUM RADIATOR LIQUID)	Набор (Средний жидкостный радиатор)
+KIT (MEDIUM SATELLITE DISH)	Набор (Средняя спутниковая тарелка)
+KIT (MUSIC MACHINES)	Набор (Музыкальные машины)
+KIT (ODA FLAG)	Набор (Флаг ODA)
+KIT (OGRE)	Набор (ВЭГО)
+KIT (ORBITAL LAUNCH MOUNT PAYLOAD)	Набор (Груз: орбитальная пусковая платформа)
+KIT (ORBITAL LAUNCH MOUNT)	Набор (Орбитальная пусковая платформа)
+KIT (PADDED WALL)	Набор (Обитая стена)
+KIT (PASSIVE VENT)	Набор (Пассивная вентиляция)
+KIT (PAYLOAD BAY LARGE)	Набор (Грузовой отсек большой)
+KIT (PHASE CHANGE DEVICE)	Набор (Устройства смены фаз веществ)
+KIT (PIPE ANALYZER)	Набор (Анализатор газа в трубе)
+KIT (PIPE IGNITER)	Набор (Трубный воспламенитель)
+KIT (PIPE LABEL)	Набор (Наклейка для трубы)
+KIT (PIPE METER)	Набор (Манометр)
+KIT (PIPE ORGAN)	Набор (Орган)
+KIT (PIPE RADIATOR LIQUID)	Набор (Жидкостный радиатор)
+KIT (PIPE RADIATOR)	Набор (Газовый радиатор)
+KIT (PIPE UTILITY GAS)	Набор (Трубное оборудование: газ)
+KIT (PIPE UTILITY LIQUID)	Набор (Трубное оборудование: жидкость)
+KIT (PIPE VALVE)	Набор (Газовый вентиль)
+KIT (PLANTER)	Набор (Сеялка)
+KIT (PORTABLE AIR CONDITIONER)	Набор (Переносной кондиционер)
+KIT (PORTABLE GENERATOR)	Набор (Переносной генератор)
+KIT (PORTABLE HYDROPONICS)	Набор (Переносная гидропонная установка)
+KIT (PORTABLE SCRUBBER)	Набор (Переносной воздушный фильтр)
+KIT (PORTABLES CONNECTOR)	Набор (Коннектор резервуара)
+KIT (POWER PYLON)	Набор (Энергетический пилон)
+KIT (POWER TRANSMITTER OMNI)	Набор (Передатчик энергии)
+KIT (POWER TRANSMITTER)	Набор (Беспроводная передача энергии)
+KIT (POWER UMBILICAL)	Набор (Наземное питание: энергия)
+KIT (POWERED VENT)	Набор (Усиленная вентиляция)
+KIT (PRESSURE FED GAS ENGINE)	Набор (Газовый двигатель с подачей давлением)
+KIT (PRESSURE FED LIQUID ENGINE)	Набор (Жидкостный двигатель с подачей давлением)
+KIT (PRESSURE REGULATOR)	Набор (Регулятор давления)
+KIT (PUMPED GAS ROCKET ENGINE)	Набор (Газовый двигатель с насосной подачей)
+KIT (PUMPED LIQUID ENGINE)	Набор (Жидкостный двигатель с насосной подачей)
+KIT (RECYCLER)	Набор (Утилизатор)
+KIT (ROCKET ATMOSPHERICS)	Набор (Атмосферные машины ракеты)
+KIT (ROCKET BATTERY)	Набор (Ракетный аккумулятор)
+KIT (ROCKET CARGO STORAGE)	Набор (Ракетное хранилище грузов)
+KIT (ROCKET CELESTIAL TRACKER)	Набор (Ракетный небесный трекер)
+KIT (ROCKET CIRCUIT HOUSING)	Набор (Ракетный сокет)
+KIT (ROCKET DATALINK)	Набор (Ракетная связь)
+KIT (ROCKET GAS FUEL TANK)	Набор (Ракетный газовый топливный бак)
+KIT (ROCKET LAUNCH TOWER)	Набор (Пусковая башня)
+KIT (ROCKET LIQUID FUEL TANK)	Набор (Ракетный жидкостный топливный бак)
+KIT (ROCKET MINER)	Набор (Ракетный бур)
+KIT (ROCKET SCANNER)	Набор (Ракетный сканер)
+KIT (ROVER MK I)	Набор (Планетоход)
+KIT (SENSORS)	Набор (Датчики)
+KIT (SIGN)	Набор (Знак)
+KIT (SLEEPER)	Набор (Спальник)
+KIT (SMALL FLAG)	Набор (Маленький флаг)
+KIT (SMALL SATELLITE DISH)	Набор (Спутниковая тарелка)
+KIT (SOLAR PANEL BASIC HEAVY)	Набор (Базовая усиленная солнечная панель)
+KIT (SOLAR PANEL BASIC)	Набор (Базовая солнечная панель)
+KIT (SOLAR PANEL HEAVY)	Набор (Усиленная солнечная панель)
+KIT (SOLID GENERATOR)	Набор (Твердотопливный генератор)
+KIT (SPEAKER)	Набор (Громкоговоритель)
+KIT (STACKER)	Набор (Стакер)
+KIT (STAIRS)	Набор (Лестница)
+KIT (STAIRWELL)	Набор (Лестничная клетка)
+KIT (STIRLING ENGINE)	Набор (Двигатель Стирлинга)
+KIT (SUIT STORAGE)	Набор (Стойка для скафандра)
+KIT (TANK)	Набор (Газовая цистерна)
+KIT (TELESCOPE)	Набор (Телескоп)
+KIT (TOILET)	Набор (Туалет)
+KIT (TOOL MANUFACTORY)	Набор (Фабрика инструментов)
+KIT (TRANSFORMER LARGE)	Набор (Большой трансформатор)
+KIT (TRANSFORMER SMALL (ROCKET))	Набор (Трансформатор: Маленький ракетный)
+KIT (TRIGGER PLATE)	Набор (Нажимная пластина)
+KIT (TURBO VOLUME PUMP - GAS)	Набор (Газовый турбокомпрессор)
+KIT (TURBO VOLUME PUMP - LIQUID)	Набор (Жидкостный турбонасос)
+KIT (UPRIGHT WIND TURBINE)	Набор (Вертикальный ветрогенератор)
+KIT (VENDING MACHINE REFRIGERATED)	Набор (Холодильный склад)
+KIT (VOLUME PUMP)	Набор (Газовый компрессор)
+KIT (WALL COOLER)	Набор (Настенный охладитель)
+KIT (WALL HEATER)	Набор (Настенный обогреватель)
+KIT (WATER BOTTLE FILLER)	Набор (Водомат)
+KIT (WATER PURIFIER)	Набор (Очиститель воды)
+KIT (WEATHER STATION)	Набор (Метеостанция)
+KIT PORTABLE A FRAME SIGN (WIP)	Набор: портативный А-образный знак (В работе)
+KIT PORTABLE BARRIER	Набор: портативное ограждение
+KIT PORTABLE CHANNELIZER	Набор: портативный разделитель потока
+KIT PORTABLE WORK CONE	Набор: портативный рабочий конус
+KITSDBSILO	Набор (SDB Хранилище)
+KITSTRUCTURECOMBUSTIONCENTRIFUGE	Набор (Газотопливная центрифуга)
+LABELLER	Маркировщик
 LAPTOP	Ноутбук
-LIQUID CANISTER	жидкостный баллон
+LIQUID CANISTER	Жидкостный баллон
 LIQUID CANISTER (SMART)	Жидкостный баллон (Электронный)
-LIQUID VACUUM	жидкостный vacuum
-MARINE ARMOR	морская armor
-MARINE HELMET	морская шлем
+LIQUID VACUUM	Жидкосос
+MARINE ARMOR	Десантная броня
+MARINE HELMET	Десантный шлем
 MEDIUM FILTER (ALCOHOL)	Средний фильтр (спирт)
 MEDIUM FILTER (CARBON DIOXIDE)	Средний фильтр (углекислый газ)
 MEDIUM FILTER (HELIUM)	Средний фильтр (гелий)
@@ -9887,7 +9888,7 @@ MEDIUM FILTER (WATER)	Средний фильтр (вода)
 MINING BACKPACK	Шахтёрский рюкзак
 MINING BELT	Пояс шахтёра
 MINING BELT MK II	Пояс шахтёра MK II
-MINING CHARGE	mining заряд
+MINING CHARGE	Шахтёрская взрывчатка
 MINING-DRILL HEAD (BASIC)	Головка бура (базовая)
 MINING-DRILL HEAD (DURABLE)	Головка бура (прочная)
 MINING-DRILL HEAD (HIGH SPEED ICE)	Головка бура (скоростная, лёд)
@@ -9900,20 +9901,20 @@ MK II ARC WELDER	MK II дуговой сварщик
 MK II CROWBAR	MK II монтировка
 MK II DRILL	MK II дрель
 MK II DUCT TAPE	MK II клейкая лента
-MK II MINING DRILL	MK II mining дрель
-MK II WIRE CUTTERS	MK II wire cutters
+MK II MINING DRILL	Улучшенный шахтерский бур
+MK II WIRE CUTTERS	Улучшенные кусачки
 MK II WRENCH	Гаечный ключ MK II
-MOTHERBOARDCOMMS	motherboardcomms
-MOTHERBOARDLOGIC	motherboardlogic
-MOTHERBOARDMAP	motherboardmap
-MOTHERBOARDPROGRAMMABLECHIP	motherboardprogrammablechip
-MOTHERBOARDROCKETS	motherboardrockets
-MOTHERBOARDSORTER	motherboardsorter
+MOTHERBOARDCOMMS	Материнская плата (Связь)
+MOTHERBOARDLOGIC	Материнская плата (Логика)
+MOTHERBOARDMAP	Материнская плата (Карта)
+MOTHERBOARDPROGRAMMABLECHIP	Материнская плата (Программатор IC)
+MOTHERBOARDROCKETS	Материнская плата (Управление ракетой)
+MOTHERBOARDSORTER	Материнская плата (Сортировщик)
 MUFFIN	Маффин
 NEW MINING CHARTERS SIGNED	new mining charters signed
-NIGHT VISION GOGGLES	night vision goggles
+NIGHT VISION GOGGLES	Прибор ночного видения
 OFFICE RENT SOL	office rent sol
-ORE DETECTOR	ore detector
+ORE DETECTOR	Детектор руды
 OVERALLS (AUSTRALIA)	Спецодежда (Австралия)
 OVERALLS (BRAZIL)	Спецодежда (Бразилия)
 OVERALLS (CANADA)	Спецодежда (Канада)
@@ -9930,51 +9931,51 @@ OVERALLS (SOUTH AFRICA)	Спецодежда (Южная Африка)
 OVERALLS (UK)	Спецодежда (Объединённое Королевство)
 OVERALLS (UKRAINE)	Спецодежда (Украина)
 OVERALLS (US)	Спецодежда (США)
-PICKAXE	pickaxe
+PICKAXE	Кирка
 PIPE COWL	Колпак на газовую трубу
-PIPE HEATER KIT (GAS)	труба нагреватель комплект (gas)
-PIPE HEATER KIT (LIQUID)	Комплект (Обогреватель жидкостной трубы)
+PIPE HEATER KIT (GAS)	Набор (Обогреватель газовой трубы)
+PIPE HEATER KIT (LIQUID)	Набор (Обогреватель жидкостной трубы)
 PIPEBENDERMOD	Улучшение (гидравлический сгибатель труб)
-PLANT SAMPLER	растений sampler
-PORTABLECOMPOSTER	portablecomposter
-PORTABLESOLARPANEL	portablesolarpanel
+PLANT SAMPLER	Пробоотборник растений
+PORTABLECOMPOSTER	Переносной компостер
+PORTABLESOLARPANEL	Переносная солнечная панель
 QUANTITY AND PRICE	quantity and price
-REMOTE DETONATOR	remote detonator
-ROAD FLARE	road flare
+REMOTE DETONATOR	Дистанционный детонатор
+ROAD FLARE	Сигнальный огонь
 ROCKET SCANNER HEAD	Головка ракетного сканера
 ROCKET SURFACE SCANNER HEAD	Головка наземного ракетного сканера
 SDS EXPANDS ITS STATIONS	sds expands its stations
 SDS OFFICES FOR	sds offices for
 SDS STATION ALPHA	sds станция alpha
-SENSOR LENSES	сенсор lenses
-SENSOR PROCESSING UNIT (CELESTIAL SCANNER)	сенсор processing блок (celestial scanner)
-SENSOR PROCESSING UNIT (ORE SCANNER)	сенсор processing блок (ore scanner)
-SENSOR PROCESSING UNIT (T-RAY SCANNER)	сенсор processing блок (t-ray scanner)
+SENSOR LENSES	Сенсорные очки
+SENSOR PROCESSING UNIT (CELESTIAL SCANNER)	Блок обработки данных (Небесный сканер)
+SENSOR PROCESSING UNIT (ORE SCANNER)	Блок обработки данных (Георадар)
+SENSOR PROCESSING UNIT (T-RAY SCANNER)	Блок обработки данных (Терагерцовый сканер)
 SERVICE CONTRACT DISCOUNT	service contract discount
-SOLID FUEL (HYDROCARBON)	solid топливный (hydrocarbon)
-SOUND CARTRIDGE BASS	sound cartridge bass
-SOUND CARTRIDGE DRUMS	sound cartridge drums
-SOUND CARTRIDGE LEADS	sound cartridge leads
-SOUND CARTRIDGE SYNTH	sound cartridge synth
-SPACEPACK	spacepack
+SOLID FUEL (HYDROCARBON)	Твёрдое топливо (Углеводород)
+SOUND CARTRIDGE BASS	Звуковой картридж (Бас)
+SOUND CARTRIDGE DRUMS	Звуковой картридж (Барабаны)
+SOUND CARTRIDGE LEADS	Звуковой картридж (Ведущий)
+SOUND CARTRIDGE SYNTH	Звуковой картридж (Синтезатор)
+SPACEPACK	Реактивный ранец
 SPRAY GUN	Краскопульт
-STELLITE GLASS SHEETS	стеллит стеклянный sheets
+STELLITE GLASS SHEETS	Стеклянные листы (Стеллит)
 STORES	stores
-SURVIVAL BELT	survival ремень
-TERRAIN MANIPULATOR	terrain manipulator
-TOOL BELT MK II	tool ремень MK II
-TOOLPRINTERMOD	toolprintermod
+SURVIVAL BELT	Пояс выживания
+TERRAIN MANIPULATOR	Манипулятор ландшафта
+TOOL BELT MK II	Улучшенный пояс инструментов
+TOOLPRINTERMOD	Улучшение (Фабрика инструментов)
 TOYLUNA	toyluna
-TRACKING BEACON	tracking маяк
+TRACKING BEACON	Маячок
 UNIFORMCOMMANDER	Форма командира
 UNIFORMMARINE	Форма морпеха
 UNIFORMORANGEJUMPSUIT	Оранжевый комбинезон
-WASTE BAG	waste bag
+WASTE BAG	Пакет для отходов
 WATER BOTTLE	Бутылка для воды
 WELDING TORCH	Газовая горелка
 WIRE CUTTERS	Бокорезы
 RESERVOIR	Резервуар
-KIT (LIQUID RESERVOIR)	Комплект (Резервуар для жидкости)
+KIT (LIQUID RESERVOIR)	Набор (Резервуар для жидкости)
 SPRAY PAINT (BRONZE)	Баллончик с краской (бронза)
 SPRAY PAINT (BROWN)	Баллончик с краской (коричневый)
 SPRAY PAINT (METALLIC BRONZE)	Баллончик с краской (бронза)
@@ -9983,12 +9984,12 @@ SPRAYCANBROWN	Баллончик с краской (коричневый)
 SPRAY PAINT	Баллончик с краской
 FILTER (POLLUTANTS)	Фильтр (токсины)
 HEAVY FILTER (POLLUTANT)	Большой фильтр (токсин)
-KIT (GAS TANK)	Комплект (Газовый резервуар)
-KIT (FLOOD LIGHT)	Комплект (Прожектор)
-KIT (FLOODLIGHT)	Комплект (Прожектор)
+KIT (GAS TANK)	Набор (Газовый резервуар)
+KIT (FLOOD LIGHT)	Набор (Прожектор)
+KIT (FLOODLIGHT)	Набор (Прожектор)
 FLOOD LIGHT	Прожектор
 FLOODLIGHT	Прожектор
-KIT (WALL LIGHT)	Комплект (Светильники)
+KIT (WALL LIGHT)	Набор (Светильники)
 COBALT INGOTS	Слитки (Кобальт)
 OXITE	Лёд (Оксит)
 VOLATILES	Лед (Метан)
@@ -9996,3 +9997,8 @@ NITRICE ICE	Лёд (Нитрис)
 CHARGED BATTERY CELL	Заряженная ячейка аккумулятора
 THIRSTY	Жажда
 TB OYRO BOTTLE	Бутылка воды
+
+TELEMETRY	Телеметрия
+Atmos	Атмосфера
+Scanner	Сканер
+Maintenance	Обслуживание

@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Linq;
@@ -12,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.0")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.2")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -31,6 +32,13 @@ namespace FieldPadRuTweaks
         // translated text -> original English text, so the ASCII-only glyph sets can
         // show the original instead of a transliteration
         private static readonly ConcurrentDictionary<string, string> Rev = new ConcurrentDictionary<string, string>();
+
+        // "Volume" is one English string with two meanings: the gas volume on the
+        // atmos analyzer, the calculators and the room scan, and the sound level in
+        // the settings. PadLang.T only sees the text, so one dictionary entry cannot
+        // serve both. Swap the literal inside the gas methods only.
+        private static readonly string[] GasVolumeMethods =
+            { "AtmosRows", "CalcFill", "CalcMix", "CalcBurn", "CalcFurnace", "MixSide", "TabRoom" };
 
         private static MethodInfo _px;
         private static readonly ConcurrentDictionary<object, Action<int, int, int>> PxCache =
@@ -375,6 +383,36 @@ namespace FieldPadRuTweaks
             MethodInfo tile = os.GetMethod("Tile", BindingFlags.NonPublic | BindingFlags.Instance,
                 null, new[] { typeof(int), typeof(int), typeof(int), typeof(int), typeof(string), typeof(string), typeof(string), typeof(bool) }, null);
             PatchSafe(tile, M(nameof(TilePrefix)), null, "PadOs.Tile");
+            // Gas volume is labelled with the same English word as the sound level.
+            // Rename the literal in the gas screens only, so the settings keep "Volume".
+            MethodInfo gasVolume = M(nameof(GasVolumeTranspiler));
+            foreach (string gasMethod in GasVolumeMethods)
+            {
+                MethodInfo gm = null;
+                foreach (MethodInfo cand in os.GetMethods(BindingFlags.NonPublic | BindingFlags.Instance))
+                {
+                    if (cand.Name == gasMethod)
+                    {
+                        gm = cand;
+                        break;
+                    }
+                }
+                if (gm == null)
+                {
+                    Logger.LogWarning("FieldPad RU Tweaks: PadOs." + gasMethod + " not found (gas volume label)");
+                    continue;
+                }
+                PatchSafe(gm, null, null, gasVolume, "PadOs." + gasMethod + " (Volume)");
+            }
+            MethodInfo rowKey = os.GetMethod("AtmosRowKey", BindingFlags.NonPublic | BindingFlags.Static);
+            if (rowKey != null)
+            {
+                PatchSafe(rowKey, null, M(nameof(AtmosRowKeyPostfix)), "PadOs.AtmosRowKey (Volume)");
+            }
+            else
+            {
+                Logger.LogWarning("FieldPad RU Tweaks: PadOs.AtmosRowKey not found");
+            }
             // HudAuto.Banners/Where assemble thirst/hunger/air prompts at runtime
             // and never hit PadLang.T: "THIRSTY 11%: WATER ON YOU: ..." stays English.
             Type hudAuto = asm.GetType("PadMod.HudAuto");
@@ -430,9 +468,51 @@ namespace FieldPadRuTweaks
             }
         }
 
+        // AtmosRows labels double as settings keys: the caller drops a row when
+        // UiOn(u, "readings", AtmosRowKey(label)) is false, and the fallback in
+        // AtmosRowKey is label.ToLowerInvariant(). A renamed label therefore has to
+        // map back to the original key or the row disappears from the list.
+        private static void AtmosRowKeyPostfix(ref string __result)
+        {
+            if (__result == "объём")
+            {
+                __result = "volume";
+            }
+        }
+
+        private static IEnumerable<CodeInstruction> GasVolumeTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            foreach (CodeInstruction ci in instructions)
+            {
+                if (ci.opcode == OpCodes.Ldstr && ci.operand is string s && s == "Volume")
+                {
+                    ci.operand = "Объём";
+                }
+                yield return ci;
+            }
+        }
+
         private static MethodInfo M(string name)
         {
             return typeof(Plugin).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic);
+        }
+
+        private bool PatchSafe(MethodInfo target, MethodInfo pre, MethodInfo post, MethodInfo transpiler, string label)
+        {
+            try
+            {
+                _harmony.Patch(target,
+                    prefix: pre == null ? null : new HarmonyMethod(pre),
+                    postfix: post == null ? null : new HarmonyMethod(post),
+                    transpiler: transpiler == null ? null : new HarmonyMethod(transpiler));
+                Logger.LogInfo("FieldPad RU Tweaks: patched " + label);
+                return true;
+            }
+            catch (Exception e)
+            {
+                Logger.LogError("FieldPad RU Tweaks: " + label + " failed: " + e.Message);
+                return false;
+            }
         }
 
         private bool PatchSafe(MethodInfo target, MethodInfo pre, MethodInfo post, string label)

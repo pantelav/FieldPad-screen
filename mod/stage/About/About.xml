@@ -3,11 +3,11 @@
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.1</Version>
+  <Version>1.1.2</Version>
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой ru.txt в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
-[b]Перевод v1.1.0[/b] · для FieldPad v1.7.6 (3820568523).
+[b]Русский перевод[/b] · для FieldPad v1.7.6 (3820568523).
 
 [b]Честная оговорка:[/b] перевод нейросетевой, не ручной. Переведено не 100% — часть строк может остаться на английском, встречаются неточности, а местами встречается кривая вёрстка экранов.
 
@@ -25,7 +25,7 @@ BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820
 [h1]English[/h1]
 A Russian translation of The "Mighty" SDS FieldPad Tablet (workshop 3820568523), shipped as its own mod. It doesn't touch the original: it just loads its own ru.txt dictionary into the tablet's language system, translates dynamic strings with a rules file, and draws small tablet captions in a Cyrillic 5x7 bitmap when they fit — otherwise it draws the original English.
 
-[b]Translation v1.1.0[/b] · for FieldPad v1.7.6 (3820568523).
+[b]Russian translation[/b] · for FieldPad v1.7.6 (3820568523).
 
 [b]Honest note:[/b] this is a neural-network translation, not a hand-made one. It is not 100% complete — some strings may stay in English, some wording may be inaccurate, and on some screens the layout is rough (lines that don't fit the screen width, or are wrapped awkwardly). Russian lines are usually longer than the English ones, and the tablet screens have fixed widths. If you spot a bad screen, a screenshot in the comments helps.
 
@@ -39,7 +39,33 @@ BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523
 
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
-  <ChangeLog>[b]v1.1.1[/b]
+  <ChangeLog>[b]v1.1.2[/b]
+- Названия предметов сверены с официальной русской локализацией игры: 15 строк, оставшихся английскими, 48 строк со смесью кириллицы и латиницы и 35 сломанных переводов заменены на официальные названия
+- Наборы (Kit) теперь называются «Набор (...)», как в игре, а не «Комплект (...)»
+- 27 служебных ключей-склеек (APPLIANCEMICROWAVE, MOTHERBOARDLOGIC и подобные) вместо идентификатора получили нормальные названия
+- Добавлен отсутствовавший заголовок раздела BIOS «Оборудование»
+- Из rules.txt удалены 27 дублирующихся правил
+- Меню «Старт»: убраны капс и неестественные сокращения в подписях (Запасы / осталось времени, Питание / газ / жидкость, Хэш / единицы / справка, Внешние модули, Плеер ПК / моя музыка и другие), все подписи укладываются в слот
+- Добавлены отсутствовавшие переводы TELEMETRY, Atmos, Scanner, Maintenance
+- Сокращены подписи «Связь с чипом», «Связь со скафандром» и «Горячие клавиши» — длинные значения обрезались в списке недавних элементов
+- Приветствие в меню и тултип «... in the Device Scanner» теперь переводятся (составные строки, которых нет в словаре)
+
+[hr][/hr]
+
+[b]v1.1.2[/b]
+- Item names checked against the game's official Russian localization: 15 strings that stayed English, 48 strings mixing Cyrillic and Latin, and 35 broken translations are replaced with the official names
+- Kits are now called Набор (...) as in the game, not Комплект (...)
+- 27 internal glued keys (APPLIANCEMICROWAVE, MOTHERBOARDLOGIC and the like) now carry real names instead of the raw id
+- Added the missing BIOS section header Оборудование
+- Removed 27 duplicate rules from rules.txt
+- Start menu: removed caps and awkward abbreviations from captions (Запасы / осталось времени, Питание / газ / жидкость, Хэш / единицы / справка, Внешние модули, Плеер ПК / моя музыка and others); every caption now fits its slot
+- Added the missing TELEMETRY, Atmos, Scanner and Maintenance translations
+- Shortened the Chip Link, Suit Link and Hotkeys labels - the long ones were cut off in the recent items row
+- The menu greeting and the "... in the Device Scanner" tooltip are now translated (composite strings that are not in the dictionary)
+
+[hr][/hr]
+
+[b]v1.1.1[/b]
 - Анализатор атмосферы, калькуляторы и сканер комнаты: подпись объёма теперь «Объём» вместо «Громкость». В коде одна английская строка Volume служила и для объёма газа, и для громкости — в этих экранах литерал заменён
 - В настройках звука громкость осталась громкостью
 
