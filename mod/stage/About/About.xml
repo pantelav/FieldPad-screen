@@ -3,7 +3,7 @@
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.10</Version>
+  <Version>1.1.11</Version>
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
@@ -60,13 +60,15 @@ BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
   <ChangeLog>
-[b]v1.1.10[/b]
-- Сканер устройств: кнопки тулбара переименованы - «Что если» теперь «Прогноз» (считает, что будет с воздухом и давлением), «Трасса» теперь «Связи» (кто из чипов читает и пишет устройство)
+[b]v1.1.11[/b]
+- Страница «Прогноз» (What If) переведена полностью: статус «Уже открыта» вместо OPEN ALREADY, глаголы «Если дверь открывается/закрывается» без капса, предупреждения («Дверь уже открыта: обе стороны показывают, как всё установится», «Выброс: перепад…», «…падает в вакуум» и др.), причины по людям («Шлем закрыт, но давление…»), подпись «Установилось» и заголовок «Атмосфера: прогноз»
+- Подпись строки сканера «Ничего не движется: обе стороны одинаковы» - в обычном регистре; кнопка действия в Прогнозе теперь «Открыть»/«Закрыть» вместо «Открыто»/«Выход»
 
 [hr][/hr]
 
-[b]v1.1.10[/b]
-- Device Scanner: toolbar buttons renamed - What If is now Прогноз (predicts air and pressure changes), Trace is now Связи (which chips read and write the device)
+[b]v1.1.11[/b]
+- The Forecast (What If) page is fully localized: OPEN ALREADY status, If the door opens/closes verbs without caps, warnings (door already open..., blow out..., falls to vacuum...), per-person reasons (helmet closed, but pressure...), Settled label and the Atmosfera: prognoz title
+- The scanner status line is now sentence case; the Forecast action button reads Open/Close instead of Opened/Exit
 </ChangeLog>
   <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />

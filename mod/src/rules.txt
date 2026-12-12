@@ -245,3 +245,31 @@ SENT: commanded, not reported yet\.	SENT: команда отправлена, �
 NORS: no response after 3 s\.	NORS: нет ответа 3 с.
 HELD: OVERRIDE BYPASS holds it\.	HELD: удерживает ПЕРЕОПРЕДЕЛЕНИЕ.
 Held by OVERRIDE BYPASS\.	Удерживается ПЕРЕОПРЕДЕЛЕНИЕМ.
+
+# --- Прогноз (WhatIf): статус, глаголы, предупреждения и причины по людям
+# Набор собирается конкатенацией (DOOR + " IS OPEN ALREADY...", имя + причины),
+# целой строкой в словаре его не закрыть. Все значения - в обычном регистре.
+DOOR IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Дверь уже открыта: обе стороны показывают, как всё установится
+CANISTER IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Канистра уже открыта: обе стороны показывают, как всё установится
+VALVE IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Клапан уже открыт: обе стороны показывают, как всё установится
+VENT IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Вентиляция уже работает: обе стороны показывают, как всё установится
+^BLOWS OUT: (.+) KPA DIFFERENCE\. LOOSE ITEMS AND PEOPLE ARE THROWN$	Выброс: перепад $1 кПа. Предметы и людей швырнёт
+^STRONG DRAFT: (.+) KPA DIFFERENCE$	Сильная тяга: перепад $1 кПа
+^THE VENT WOULD MOVE NOTHING: ITS LIMITS ARE REACHED$	Вентиляция ничего не сдвинет: её пределы уже достигнуты
+ COOLS TO 	 остывает до 
+ HEATS TO 	 нагревается до 
+ OVER 6 MPA: THE PIPE BURSTS	 выше 6 МПа: труба лопнет
+ FALLS TO VACUUM \((.+) KPA\)	 падает в вакуум ($1 кПа)
+ BECOMES A BURNABLE MIX: FUEL MEETS OXYGEN	 становится горючей смесью: топливо встречается с кислородом
+ GETS TOXIC GAS	 получает токсичный газ
+^ROBOT: BREATHES NOTHING$	Робот: не дышит
+^HELMET CLOSED, BUT THE PRESSURE (.+) KPA$	Шлем закрыт, но давление $1 кПа
+^HELMET CLOSED, BUT THE TEMPERATURE (.+) C$	Шлем закрыт, но температура $1 °C
+^HELMET OPEN: (.+)$	Шлем открыт: $1
+^HELMET OPEN, AIR STAYS GOOD$	Шлем открыт, воздух в норме
+^([0-9.]+) MOL FROM (.+) TO (.+?)(, SETTLED IN ABOUT (.+))?$	$1 мол от $2 к $3$4
+, SETTLED IN ABOUT ([0-9.]+) MIN$	, установится примерно за $1 мин
+, SETTLED IN ABOUT ([0-9.]+) S$	, установится примерно за $1 с
+^(ROOM|PIPE NETWORK|TANK)  ([0-9.]+) M3(  ([0-9]+) HERE)?$	$1  $2 м³$3
+^ATM(?:0|O)S WHAT IF$	Атмосфера: прогноз
+^WHAT IF SAYS DANGER\. PULL THE LEVER TO (.+)$	Прогноз говорит «Опасно». Потяни рычаг, чтобы: $1

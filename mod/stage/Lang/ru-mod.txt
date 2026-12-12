@@ -1156,7 +1156,7 @@ Clock	Часы
 CLOCK CELL	Ячейка часов
 Clock source	Источник часов
 Close	Закрыть
-CLOSE	Выход
+CLOSE	Закрыть
 Close (Escape)	Закрыть (Escape)
 CLOSE + LOCK	Закрыть + замок
 Close after	Закрыть через
@@ -3366,7 +3366,7 @@ Only what the game itself does; SDS's own limits off	Только то, что �
 Only while the pressure stands still	Только пока давление стоит на месте
 ONLY YOU, THE CEO	Только вы, директор
 Open	Открыть
-OPEN	Открыто
+OPEN	Открыть
 OPEN  # CR	Открыть  # CR
 OPEN  SHUT	Открыт  закрыт
 Open ...	Открыть ...
@@ -8957,12 +8957,20 @@ How long pop up messages stay. OFF: they only go to the bell	Сколько де
 How much the parts swing when you turn, walk and land	Насколько детали качаются при повороте, шаге и приземлении
 How near your eyes the tablet sits: nearer is bigger and easier to read	Как близко к глазам висит планшет: ближе - крупнее и легче читать
 IC10 EDITOR MOD NOT LOADED	МОД РЕДАКТОРА IC10 НЕ ЗАГРУЖЕН
-IF IT IS SWITCHED OFF	ЕСЛИ ЭТО ВЫКЛЮЧЕНО
-IF THE CANISTER OPENS	ЕСЛИ КАНИСТРА ОТКРЫВАЕТСЯ
-IF THE DOOR CLOSES	ЕСЛИ ДВЕРЬ ЗАКРЫВАЕТСЯ
-IF THE DOOR OPENS	ЕСЛИ ДВЕРЬ ОТКРЫВАЕТСЯ
-IF THE VALVE OPENS	ЕСЛИ КЛАПАН ОТКРЫВАЕТСЯ
-IF THE VENT RUNS	ЕСЛИ ВЕНТИЛЯЦИЯ РАБОТАЕТ
+IF IT IS SWITCHED OFF	Если это выключено
+IF THE CANISTER OPENS	Если канистра открывается
+IF THE DOOR CLOSES	Если дверь закрывается
+OPEN ALREADY	Уже открыта
+SAFE TO OPEN	Можно открывать
+CAUTION	Осторожно
+SETTLED	Установилось
+HELMET CLOSED	Шлем закрыт
+PIPE NETWORK	Сеть труб
+TANK	Цистерна
+ (YOU)	 (вы)
+IF THE DOOR OPENS	Если дверь открывается
+IF THE VALVE OPENS	Если клапан открывается
+IF THE VENT RUNS	Если вентиляция работает
 IN ITS GRACE TIME	В ЕГО ЛЬГОТНОЕ ВРЕМЯ
 INSTALL ON THE SCREEN	УСТАНОВИТЬ НА ЭКРАН
 Ink black or white, strong edges, plain faces. With any colours	Чёрная или белая краска, жёсткие края, простые шрифты. С любыми цветами
@@ -9013,7 +9021,7 @@ NOT WRITTEN, CODE COPIED	НЕ ЗАПИСАНО, КОД СКОПИРОВАН
 NOTHING ARMED: EMERGENCY OPEN	НИЧЕГО НЕ ВЗВЕДЕНО: ЭКСТРЕННОЕ ОТКРЫТИЕ
 NOTHING IN IC10 REACHES IT	НИЧТО В IC10 ДО НЕГО НЕ ДОСТАЁТ
 NOTHING MARKED: CLICK A NAME	НИЧЕГО НЕ ВЫБРАНО: КЛИКНИТЕ ИМЯ
-NOTHING MOVES: BOTH SIDES ARE ALIKE	НИЧЕГО НЕ ДВИЖЕТСЯ: ОБЕ СТОРОНЫ ОДИНАКОВЫ
+NOTHING MOVES: BOTH SIDES ARE ALIKE	Ничего не движется: обе стороны одинаковы
 NOTHING TO CHANGE	НЕЧЕГО МЕНЯТЬ
 NOTHING TO EXPLAIN YET	ПОКА НЕЧЕГО ОБЪЯСНЯТЬ
 NOTHING TO REDO	НЕЧЕГО ПОВТОРИТЬ
@@ -9142,7 +9150,7 @@ THE CONTRACT DATABASE IS SWITCHED OFF ON THIS WORLD	БАЗА КОНТРАКТО�
 THE DROID CHARGES THE TABLET	ДРОИД ЗАРЯЖАЕТ ПЛАНШЕТ
 THE GAME HAS NOT SENT WEATHER DATA YET	Игра ещё не прислала данные погоды
 THE ORANGE CABLE TO IC10 CHIPS	ОРАНЖЕВЫЙ КАБЕЛЬ К ЧИПАМ IC10
-THE PASSIVE VENT	ПАССИВНАЯ ВЕНТИЛЯЦИЯ
+THE PASSIVE VENT	Пассивная вентиляция
 THE SERVER DOES NOT ANSWER	СЕРВЕР НЕ ОТВЕЧАЕТ
 THE SERVER DOES NOT ANSWER: UPDATE THE MOD ON THE SERVER	СЕРВЕР НЕ ОТВЕЧАЕТ: ОБНОВИТЕ МОД НА СЕРВЕРЕ
 THE SIGNATURE GOES TO SDS LEGAL WITH THE TICKET	ПОДПИСЬ УХОДИТ В SDS LEGAL ВМЕСТЕ С ЗАЯВКОЙ
