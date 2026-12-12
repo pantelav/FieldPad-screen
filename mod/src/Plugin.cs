@@ -2096,46 +2096,13 @@ namespace FieldPadRuTweaks
             }
         }
 
-        private static void DiagDetailPrefix(object __2, object __6)
+        private static void DiagDetailPrefix(object __6)
         {
-            try
-            {
-                // DiagDetail args: (DeviceInfo d, DiagResult r, x, y, w, h,
-                // DiagStep cause) - __0 is the instance, so __2 is the
-                // DiagResult and __6 is the cause step. The detail pane
-                // shows r.Steps[sel] (the SELECTED step), not cause - and
-                // this step's fields are wrapped by PadGfx.Wrap BEFORE
-                // PadLang.T ever sees them, so translating only the cause
-                // left the selected step English whenever cause != selected
-                // (confirmed on live frames: lock step shown while cause
-                // was power). Translate the cause and every step.
-                if (__6 != null)
-                    TranslateDiagStep(__6);
-                TranslateDiagResult(__2);
-            }
-            catch
-            {
-            }
-        }
-
-        // Translate every step of a DiagResult (public field Steps). Each
-        // step is idempotent via the HasCyr guard in TranslateDiagStep.
-        private static void TranslateDiagResult(object result)
-        {
-            if (result == null)
+            if (__6 == null)
                 return;
             try
             {
-                FieldInfo fSteps = result.GetType().GetField("Steps",
-                    BindingFlags.Public | BindingFlags.Instance);
-                if (fSteps == null)
-                    return;
-                System.Collections.IList steps =
-                    fSteps.GetValue(result) as System.Collections.IList;
-                if (steps == null)
-                    return;
-                for (int i = 0; i < steps.Count; i++)
-                    TranslateDiagStep(steps[i]);
+                TranslateDiagStep(__6);
             }
             catch
             {
