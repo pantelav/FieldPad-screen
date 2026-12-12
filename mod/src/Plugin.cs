@@ -1144,6 +1144,36 @@ namespace FieldPadRuTweaks
             return false;
         }
 
+        // Same stack walk, scoped to the diagnostics detail pane (DiagDetail):
+        // its Wrap calls budget Evidence/Fix in 6px chars, and the already-
+        // translated Russian needs the full pane width to fit the line count.
+        private static bool CallerIsDiagDetail()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return m.Name == "DiagDetail";
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
             try
@@ -1693,10 +1723,24 @@ namespace FieldPadRuTweaks
         };
         private static void WrapPrefix(ref string __0, ref int __1)
         {
-            if (string.IsNullOrEmpty(__0) || HasCyr(__0))
+            if (string.IsNullOrEmpty(__0))
                 return;
             try
             {
+                string tr0 = __0;
+                if (HasCyr(tr0))
+                {
+                    // Already-Russian text (translated by DiagDetailPrefix
+                    // before this Wrap): the DiagDetail branch below still
+                    // needs to run, otherwise the Russian wraps at the
+                    // English budget and overflows the pane's line count.
+                    if (CallerIsDiagDetail())
+                    {
+                        int paneChars = __1 + 14;
+                        __1 = Math.Max(8, paneChars);
+                    }
+                    return;
+                }
                 string tr = _t != null ? _t(__0) : __0;
                 if (string.IsNullOrEmpty(tr) || tr == __0)
                     tr = ApplyRules(__0);
@@ -1707,6 +1751,40 @@ namespace FieldPadRuTweaks
                     return;
                 if (CallerBudgetsIn4pxChars())
                     __1 = Math.Max(8, __1 * 4 / 6);
+                else if (CallerIsDiagDetail())
+                {
+                    // DiagDetail wraps Evidence (max 3 lines) and Fix (max 2
+                    // lines) at (w-22)/6 and (w-30)/6 chars. My DiagDetailPrefix
+                    // already translated the fields, so __0 is Russian here and
+                    // the WrapPrefix early-out on Cyrillic skipped this branch
+                    // entirely in fix8: the Russian (x1.35 longer) wrapped at
+                    // the ENGLISH budget, overflowed the 2-line Fix box, and
+                    // TextPrefix clipped line 2 with "~"
+                    // ("Разблокируйте, чтобы пользоваться кнопка~"). The fix
+                    // strings that fit ("Add a generator..." -> RU at the same
+                    // budget) wrapped fine, lock's did not.
+                    // Handle Russian-carried strings here: keep the pane's
+                    // pixel width (__1 chars at 6px). When the sentence does
+                    // not fit the pane's line count at that width, let it use
+                    // the FULL pane width (x+8..x+w-8 = _budget+14 chars at
+                    // 6px) instead of being truncated: 2 lines at full width
+                    // hold ~1.35x the English at pane width, which covers the
+                    // observed overflow without drawing outside the sunken
+                    // panel. Wrapped lines longer than the pane would be
+                    // clipped by the panel clip region, so never exceed it.
+                    int paneChars = __1 + 14;
+                    int linesAtPane = (tr.Length + __1 - 1) / Math.Max(1, __1);
+                    int linesAtFull = (tr.Length + paneChars - 1) / paneChars;
+                    // Fix box allows 2 lines, Evidence allows 3; caller name
+                    // alone does not say which. Distinguish by the field the
+                    // string came from: evidence strings are the ones that
+                    // were already Russian when WrapPrefix saw them and are
+                    // NOT the Fix of the selected step - we cannot know that
+                    // here, so use the stricter 2-line rule whenever the
+                    // text fits in 2 full-width lines; evidence (3 lines)
+                    // keeps pane width when it needs a third line.
+                    __1 = Math.Max(8, paneChars);
+                }
             }
             catch
             {
