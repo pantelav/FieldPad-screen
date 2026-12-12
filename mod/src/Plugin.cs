@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.8")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.9")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -334,7 +334,7 @@ namespace FieldPadRuTweaks
             if (textWidthM != null)
                 PatchSafe(textWidthM, M(nameof(TextWidthPrefix)), null, "PadGfx.TextWidth");
             PatchSafe(caseM, M(nameof(CasePrefix)), null, "PadLang.Case");
-            PatchSafe(t, null, M(nameof(TPostfix)), "PadLang.T");
+            PatchSafe(t, M(nameof(TPrefix)), M(nameof(TPostfix)), "PadLang.T");
             MethodInfo useM = lang.GetMethod("Use", BindingFlags.Public | BindingFlags.Static);
             if (useM != null)
                 PatchSafe(useM, M(nameof(UsePrefix)), null, "PadLang.Use");
@@ -1215,6 +1215,59 @@ namespace FieldPadRuTweaks
             if (Rev.Count > 20000)
                 Rev.Clear();
             Rev[__result] = s;
+        }
+
+        // Logic-type names (Power, Pressure, Lock, RatioOxygen, ...) are IC10
+        // identifiers: chips accept only the English enum names. The scanner
+        // lists draw them via Text(logicLine.Name), so the dictionary used
+        // to translate some ("Питание") and leave others English. Suppress
+        // translation only for those list draws; the same words as ordinary
+        // captions elsewhere (atmos analyzer, calculators, room scan) stay
+        // Russian. Caller detection via stack, like CallerBudgetsIn4pxChars.
+        private static readonly string[] LogicNameListCallers =
+            { "ScanValueView", "NetLinkView", "OverridePanel" };
+
+        private static bool CallerIsLogicNameList()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return Array.IndexOf(LogicNameListCallers, m.Name) >= 0;
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
+        private static bool TPrefix(string s, ref string __result)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(s) && !HasCyr(s) && CallerIsLogicNameList())
+                {
+                    __result = s;
+                    return false; // skip the original: draw the IC10 name as-is
+                }
+            }
+            catch
+            {
+            }
+            return true;
         }
 
         // PadOs.Frame/Background call PadLang.Use(S.Lang) every frame. Once the

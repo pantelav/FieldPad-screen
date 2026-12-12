@@ -3,7 +3,7 @@
   <Name>The "Mighty" SDS FieldPad Tablet - Russian localization</Name>
   <ModID>pante.fieldpad.rutweaks</ModID>
   <Author>gamaz</Author>
-  <Version>1.1.8</Version>
+  <Version>1.1.9</Version>
   <Description>[h1]Русский[/h1]
 Перевод планшета SDS FieldPad на русский отдельным модом. Оригинал не затрагивается: подгружается свой словарь в языковую систему планшета, динамические строки переводятся правилами, а мелкие подписи рисуются кириллическим 5x7, если влезают, иначе остаётся английский оригинал.
 
@@ -60,15 +60,15 @@ BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
   <ChangeLog>
-[b]v1.1.8[/b]
-- Сканер устройств: кнопка «Диагностика» теперь «Сервис» и не налезает на «Трассу»
-- Панель «Управление»: строка Lock называется «Блокировка», кнопки команд — «Блок» / «Разблок» (вторая больше не обрезана); подсказка строки переводится целиком, сокращения FB/SENT/NORS/HELD оставлены
+[b]v1.1.9[/b]
+- Сканер устройств: имена типов логики в таблицах теперь как в IC10 - на английском (Power, Pressure, Lock...), как в фильтрах и кнопке Copy IC10; в остальных местах слова остаются по-русски
+- Подсказка строки Lock в панели «Управление» начинается с «Lock:»
 
 [hr][/hr]
 
-[b]v1.1.8[/b]
-- Device Scanner: the Diagnose button now reads Сервис and no longer overlaps Trace
-- Control panel: the Lock row is titled Блокировка with Блок / Разблок command buttons (the second one no longer clipped); the row tooltip is fully translated, FB/SENT/NORS/HELD abbreviations kept
+[b]v1.1.9[/b]
+- Device Scanner: logic type names in the tables now match IC10 - English (Power, Pressure, Lock...), like the filters and Copy IC10; the same words elsewhere stay in Russian
+- The Lock row tooltip in the Control panel now starts with Lock:
 </ChangeLog>
   <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />
