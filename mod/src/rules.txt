@@ -235,3 +235,13 @@
 ^TEAM ON$	ОБМЕН ВКЛ
 ^TEAM \+(\d+)$	Обмен +$1
 ^TEAM: the audits of every tablet in the game are shared \(the newest count of each container wins\)\. (\d+) other tablets share now\.$	ОБМЕН: инвентаризации всех планшетов в игре общие (побеждает самый свежий подсчёт каждого контейнера). Сейчас делятся: $1.
+
+# --- сканер устройств: тултип ControlPlate (FB/SENT/NORS/HELD - сокращения остаются)
+# Подпись собирается в коде: item.Name + " of " + d.Name + " = " + value;
+# имя логики уже переведено (Замок/Питание...), поэтому первым правилом не трогаем.
+^(.+) of (.+) = (.+?)(\\n.*)?$	$1: $2 = $3 $4
+FB: what the device reports\.	FB: что сообщает устройство.
+SENT: commanded, not reported yet\.	SENT: команда отправлена, устройство ещё не подтвердило.
+NORS: no response after 3 s\.	NORS: нет ответа 3 с.
+HELD: OVERRIDE BYPASS holds it\.	HELD: удерживает ПЕРЕОПРЕДЕЛЕНИЕ.
+Held by OVERRIDE BYPASS\.	Удерживается ПЕРЕОПРЕДЕЛЕНИЕМ.

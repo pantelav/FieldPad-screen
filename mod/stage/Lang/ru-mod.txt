@@ -1502,8 +1502,11 @@ DEVICES	Устройства
 Devices ask for	Устройства просят
 Devices with an error	Устройства с ошибкой
 DEVICES: ALL TO ONE, REPLACE, ADD ALL	Устройства: все в одно, заменить, добавить всё
-DIAGNOSE	Диагностика
-Diagnose	Диагностика
+DIAGNOSE	Сервис
+Diagnose	Сервис
+FB: what the device reports. SENT: commanded, not reported yet.	FB: что сообщает устройство. SENT: команда отправлена, устройство ещё не подтвердило.
+NORS: no response after 3 s. HELD: OVERRIDE BYPASS holds it.	NORS: нет ответа 3 с. HELD: удерживает ПЕРЕОПРЕДЕЛЕНИЕ.
+Held by OVERRIDE BYPASS.	Удерживается ПЕРЕОПРЕДЕЛЕНИЕМ.
 Diagnostics: Chip Trace, Fault Diagnosis, What If, Black Box in the Room Scanner	Диагностика: трассировка чипа, поиск неисправностей, "что если", чёрный ящик в сканере комнат
 DIAL  SCROLL	Крутилка  прокрутка
 DIG SMARTER. PAY ONCE.*	Копай умнее. плати один раз.*

@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace FieldPadRuTweaks
 {
-    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.7")]
+    [BepInPlugin("pante.fieldpad.rutweaks", "FieldPad RU Tweaks", "1.1.8")]
     public class Plugin : BaseUnityPlugin
     {
         private Harmony _harmony;
@@ -420,6 +420,18 @@ namespace FieldPadRuTweaks
             {
                 Logger.LogWarning("FieldPad RU Tweaks: PadOs.AtmosRowKey not found");
             }
+            // Device Scanner control panel: split the shared LOCK literal
+            // into the row title ("Блокировка") and the command button
+            // ("Блок"), and FREE -> "Разблок". See ControlPlateTranspiler.
+            MethodInfo controlPlate = os.GetMethod("ControlPlate", BindingFlags.NonPublic | BindingFlags.Instance);
+            if (controlPlate != null)
+            {
+                PatchSafe(controlPlate, null, null, M(nameof(ControlPlateTranspiler)), "PadOs.ControlPlate (Lock/Free)");
+            }
+            else
+            {
+                Logger.LogWarning("FieldPad RU Tweaks: PadOs.ControlPlate not found");
+            }
             // HudAuto.Banners/Where assemble thirst/hunger/air prompts at runtime
             // and never hit PadLang.T: "THIRSTY 11%: WATER ON YOU: ..." stays English.
             Type hudAuto = asm.GetType("PadMod.HudAuto");
@@ -494,6 +506,34 @@ namespace FieldPadRuTweaks
                 if (ci.opcode == OpCodes.Ldstr && ci.operand is string s && s == "Volume")
                 {
                     ci.operand = "Объём";
+                }
+                yield return ci;
+            }
+        }
+
+        // Device Scanner "Управление" panel (PadOs.ControlPlate): the row
+        // title and the LOCK command button share one literal "LOCK" (title
+        // first, button second in IL order), and the free button is "FREE".
+        // Russian "Блокировка" is too long for the command button (~6-7
+        // glyphs), so split them here: first LOCK -> "Блокировка" (title),
+        // second LOCK -> "Блок" (button), FREE -> "Разблок". The logic-name
+        // line under the title ("Замок") comes from T("Lock") - untouched.
+        private static IEnumerable<CodeInstruction> ControlPlateTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            int locks = 0;
+            foreach (CodeInstruction ci in instructions)
+            {
+                if (ci.opcode == OpCodes.Ldstr && ci.operand is string s)
+                {
+                    if (s == "LOCK")
+                    {
+                        locks++;
+                        ci.operand = locks == 1 ? "Блокировка" : "Блок";
+                    }
+                    else if (s == "FREE")
+                    {
+                        ci.operand = "Разблок";
+                    }
                 }
                 yield return ci;
             }
