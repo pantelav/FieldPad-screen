@@ -29,6 +29,10 @@ workshop и выключить локальную; обе включённые =
 3. Разложить DLL: `stage\`, `mods\FieldPadRu\`, `media-repo\mod\stage\`; сверить `md5`.
 4. Поднять версию **синхронно в трёх местах**: `[BepInPlugin(...)]` в `Plugin.cs`,
    `<Version>` в `csproj`, `<Version>` + запись в `<ChangeLog>` в `stage\About\About.xml`.
+   **В `<ChangeLog>` оставлять только блок новой версии (RU+EN); старые блоки версий
+   удалять целиком.** Steam на странице версий (`3854490095`) печатает полный текст
+   `<ChangeLog>` под каждым `Update:` — накопленные блоки дублируются в каждой
+   публикации (видно на changelog-странице: v1.1.4/v1.1.3/v1.1.1/v1.1.0 повторяются).
 5. `git add -A && git commit && git push` в `media-repo\`.
 6. Включить локальную копию в SLP, запустить игру, Workshop → **Publish** на `FieldPadRu`
    (без префикса `[Workshop]`). `WorkshopHandle` уже `3854490095` → Steam **обновит** айтем,
