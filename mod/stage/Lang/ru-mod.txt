@@ -6532,13 +6532,13 @@ PRICES MOVE ALL DAY. SELLING COSTS THE SDS FEE OF 15 %.	Цены меняютс�
 LISTINGS  NEW EVERY 15 MIN	Заявки  новые каждые 15 мин
 STICKER	Наклейка
 INSPECT IN HAND (	Осмотреть в руке (
-ATMOS WHAT IF	Атмосфера: что если
+ATMOS WHAT IF	Прогноз
 READING BOTH SIDES AND WHO STANDS THERE...	Читаем обе стороны и кто там стоит...
 TOXIC	Токсично
 OVER ITS LIMIT	Сверх предела
 PIPE HOLDS	Труба держит
 TANK HOLDS	Цистерна держит
-NOT BREATHABLE	Не дышится
+NOT BREATHABLE	Воздух непригоден
 WAS NOT	Не было
 WAS GOOD	Было хорошо
 NO FLOW	Нет потока
