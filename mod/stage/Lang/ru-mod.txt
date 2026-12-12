@@ -4786,7 +4786,7 @@ Team	Группа
 TEAM +#	Обмен +#
 TEAM NOTES	Заметки команды
 TECHNICAL	Техническое
-TEMP	Темп
+TEMP	Температура
 Temp. trend	Тренд темп.
 Temperature	Температура
 TEMPERATURE	Температура
@@ -5663,7 +5663,7 @@ HUD-MOD	Мод HUD
 SERVICE ONLY	Только обслуживание
 FieldPad Tablet	Планшет FieldPad
 NO SUIT LINKED	Скафандр не подключён
-KPA	Кпа
+KPA	кПа
 NO CONTROLS	Нет управления
 03 INVENTORY	03 инвентарь
 INV	Инв
@@ -8963,7 +8963,7 @@ IF THE DOOR CLOSES	Если дверь закрывается
 OPEN ALREADY	Уже открыта
 SAFE TO OPEN	Можно открывать
 CAUTION	Осторожно
-SETTLED	Установилось
+SETTLED	Итог
 HELMET CLOSED	Шлем закрыт
 Burnable mix: 	Горючая смесь: 
  with 	 + 

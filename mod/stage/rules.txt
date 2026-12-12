@@ -352,3 +352,29 @@ Steam in cold air turns into water and ice on every surface\.	Пар в холо
 (.+) boiling off	$1 кипит и уходит в газ
 ([0-9]+) more, scroll	ещё $1, листайте
 scroll up	листайте вверх
+
+# --- Прогноз, второй заход (13.12 ночь): хвосты заголовка, имена сторон, шкала
+# WiVerb приходит СУФФИКСОМ к имени устройства ("ОБЕДИНЁННАЯ ДВЕРЬ   IF THE DOOR OPENS"),
+# словарь T() целую строку не матчит, а TPostfix правила гоняет только при промахе словаря -
+# поэтому суффиксы отдельными правилами без якорей. TEMP в карточках читается как
+# "Температура" только когда строка - единственное слово TEMP (якорь ^...$ оставлен).
+   IF THE DOOR OPENS	   Если дверь открывается
+   IF THE DOOR CLOSES	   Если дверь закрывается
+   IF THE VALVE OPENS	   Если клапан открывается
+   THE PASSIVE VENT	   Пассивная вентиляция
+   IF THE VENT RUNS	   Если вентиляция работает
+   IF THE CANISTER OPENS	   Если канистра открывается
+   IF IT IS SWITCHED OFF	   Если это выключено
+^([0-9.]+) MOL FROM ROOM ([0-9]+) TO ROOM ([0-9]+)(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Комнаты $2 к Комнате $3$4
+^([0-9.]+) MOL FROM PIPE NETWORK TO ROOM ([0-9]+)(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Сети труб к Комнате $2$3
+^([0-9.]+) MOL FROM ROOM ([0-9]+) TO PIPE NETWORK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Комнаты $2 к Сети труб$3
+^([0-9.]+) MOL FROM TANK TO ROOM ([0-9]+)(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Цистерны к Комнате $2$3
+^([0-9.]+) MOL FROM ROOM ([0-9]+) TO TANK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Комнаты $2 к Цистерне$3
+^([0-9.]+) MOL FROM OUTSIDE TO ROOM ([0-9]+)(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Снаружи к Комнате $2$3
+^([0-9.]+) MOL FROM ROOM ([0-9]+) TO OUTSIDE(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Комнаты $2 к Снаружи$3
+^([0-9.]+) MOL FROM TANK TO OUTSIDE(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Цистерны к Снаружи$2
+^([0-9.]+) MOL FROM OUTSIDE TO TANK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Снаружи к Цистерне$2
+^([0-9.]+) MOL FROM PIPE NETWORK TO TANK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Сети труб к Цистерне$2
+^([0-9.]+) MOL FROM TANK TO PIPE NETWORK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Цистерны к Сети труб$2
+^([0-9.]+) MOL FROM OUTSIDE TO PIPE NETWORK(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Снаружи к Сети труб$2
+^([0-9.]+) MOL FROM PIPE NETWORK TO OUTSIDE(, SETTLED IN ABOUT ([0-9.]+) (MIN|S))?$	$1 мол от Сети труб к Снаружи$2

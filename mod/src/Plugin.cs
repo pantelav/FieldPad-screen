@@ -1014,6 +1014,36 @@ namespace FieldPadRuTweaks
         // fit, refit it to whole words inside the same pixel budget. Bold text
         // centres via TextCentre with that budget, so a fitting string keeps
         // its exact position; a longer one is trimmed before centring.
+        // Stack guard for the Forecast header line: nearest non-plugin,
+        // non-Harmony caller is WhatIfPanel. (Simplified copy of the
+        // CallerBudgetsIn4pxChars walk; keep the skip rules identical.)
+        private static bool CallerIsWhatIfHeader()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return false;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    return m.Name == "WhatIfPanel";
+                }
+            }
+            catch
+            {
+            }
+            return false;
+        }
+
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
             try
@@ -1027,6 +1057,20 @@ namespace FieldPadRuTweaks
                 // draw itself is sentence-case). TextWidthPrefix matches the
                 // same forms so centred/right-aligned draws stay consistent.
                 __2 = DecapTeam(__2);
+                // Forecast header fix (13.12 night): WhatIfPanel clips
+                // device.Name + WiVerb to 70 chars at 4px budgeting and draws
+                // it with Text. Our translation is wider in 6px glyphs and
+                // used to be refit word-wise, silently cutting the verb tail
+                // off the header ("...внешн" with no "Если дверь открывается").
+                // Allow this line to use the full panel width instead: the
+                // header is one line under the title, a 40px overflow into the
+                // (empty) panel background is preferable to a lost verb.
+                if (__2 != null && __2.Contains("   ") && CallerIsWhatIfHeader())
+                {
+                    string trH = _t(__2);
+                    if (!string.IsNullOrEmpty(trH) && HasCyr(trH) && trH.Length * 6 - 1 > __5)
+                        __5 = trH.Length * 6 - 1;
+                }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
                 string tr = _t(__2);
