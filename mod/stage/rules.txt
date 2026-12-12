@@ -253,7 +253,7 @@ DOOR IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Дверь уже откр�
 CANISTER IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Канистра уже открыта: обе стороны показывают, как всё установится
 VALVE IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Клапан уже открыт: обе стороны показывают, как всё установится
 VENT IS OPEN ALREADY: BOTH SIDES SHOW HOW IT SETTLES	Вентиляция уже работает: обе стороны показывают, как всё установится
-^BLOWS OUT: (.+) KPA DIFFERENCE\. LOOSE ITEMS AND PEOPLE ARE THROWN$	Выброс: перепад $1 кПа. Предметы и людей швырнёт
+^BLOWS OUT: (.+) KPA DIFFERENCE\. LOOSE ITEMS AND PEOPLE ARE THROWN$	Выброс: перепад $1 кПа. Предметы и людей отбросит
 ^STRONG DRAFT: (.+) KPA DIFFERENCE$	Сильная тяга: перепад $1 кПа
 ^THE VENT WOULD MOVE NOTHING: ITS LIMITS ARE REACHED$	Вентиляция ничего не сдвинет: её пределы уже достигнуты
  COOLS TO 	 остывает до 
