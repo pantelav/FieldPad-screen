@@ -27,9 +27,6 @@
 [h2]Требования[/h2]
 BepInEx 5 (x64), StationeersLaunchPad и оригинальный FieldPad (3820568523) — этот мод зависит от него.
 
-[h2]Репозиторий[/h2]
-Словарь, правила и исходники плагина: [url=https://github.com/pantelav/FieldPad-screen]github.com/pantelav/FieldPad-screen[/url]
-
 [h2]Автору оригинала[/h2]
 Если это мешает планам Iwan — просто написать мне.
 
@@ -59,9 +56,6 @@ Subscribe on the Workshop, tick it in StationeersLaunchPad, restart once, and ch
 
 [h2]Requirements[/h2]
 BepInEx 5 (x64), StationeersLaunchPad, and the original FieldPad mod (3820568523), which this mod depends on.
-
-[h2]Repository[/h2]
-Dictionary, rules and plugin sources: [url=https://github.com/pantelav/FieldPad-screen]github.com/pantelav/FieldPad-screen[/url]
 
 [h2]A note to the original author[/h2]
 If this interferes with Iwan's plans in any way, just drop me a line.</Description>
