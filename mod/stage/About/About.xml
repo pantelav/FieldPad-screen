@@ -62,19 +62,21 @@ If this interferes with Iwan's plans in any way, just drop me a line.</Descripti
   <ChangeLog>
 [b]v1.1.8[/b]
 - Сканер устройств: кнопка «Диагностика» теперь «Сервис»; панель управления - заголовок «Блокировка» и кнопки «Блок»/«Разблок»; подсказки FB/SENT/NORS/HELD переведены (сокращения сохранены)
-- Страница «Прогноз» (What If) переведена полностью: статус «Уже открыта», глаголы без капса, предупреждения («Дверь уже открыта…», «Выброс: перепад…», «…падает в вакуум»), причины по людям, заголовок «Атмосфера: прогноз»; кнопка теперь «Открыть»/«Закрыть»
+- Страница «Прогноз» (What If) переведена полностью: статус «Уже открыта», глаголы без капса, предупреждения («Дверь уже открыта…», «Выброс: перепад…», «…падает в вакуум»), причины по людям, заголовок «Прогноз»; кнопка теперь «Открыть»/«Закрыть»
 - Подсказки Hazards (анализатор атмосферы): заголовки и советы переведены («Давление слишком низкое…», «Токсичный воздух…», «Труба заполняется жидкостью…»), баннеры («Опасно: взрывоопасно», «Наденьте шлем»)
 - Кнопки тулбара сканера: «Что если» → «Прогноз», «Трасса» → «Связи»
-- Имена типов логики в таблицах сканера остаются английскими, как в IC10 (Power, Pressure, Lock...); в тултипе строки - «Lock:»
+- Имена типов логики в таблицах сканера остаются английскими, как в IC10 (Power, Pressure, Lock...); в тултипе строки — «Lock:»
+- Диагностика (по возможности, одним словарём и правилами): заголовки шагов и шаблоны «Сеть N без питания», «В сети данных N», статусы «Обратите внимание»/«ОК». Правая панель с доказательствами и исправлением частично остаётся на английском — оригинал режет эти строки до перевода, обойти это без риска для FPS пока себя не оправдало
 
 [hr][/hr]
 
 [b]v1.1.8[/b]
-- Device Scanner: Diagnose button is now Сервис; control panel - Блокировка heading with Блок/Разблок buttons; FB/SENT/NORS/HELD tooltips localized (abbreviations kept)
-- Forecast (What If) page fully localized: Already-open status, sentence-case verbs, warnings (door already open..., blow out..., falls to vacuum...), per-person reasons, Atmosfera: prognoz title; action button now Open/Close
+- Device Scanner: Diagnose button is now Сервис; control panel — Блокировка heading with Блок/Разблок buttons; FB/SENT/NORS/HELD tooltips localized (abbreviations kept)
+- Forecast (What If) page fully localized: Already-open status, sentence-case verbs, warnings (door already open..., blow out..., falls to vacuum...), per-person reasons, Прогноз title; action button now Open/Close
 - Hazards hints (atmosphere analyzer): titles and advice localized (pressure too low..., toxic air..., liquid filling up...), banners (Danger: explosive, Helmet on)
 - Scanner toolbar: Что если → Прогноз, Трасса → Связи
 - Logic type names in scanner tables stay English as in IC10 (Power, Pressure, Lock...); row tooltip starts with Lock:
+- Diagnostics (where possible, dictionary + rules only): step titles and templates “Network N has no supply”, “On data network N”, statuses “Обратите внимание”/“ОК”. The right-hand evidence/fix pane is partly still English — the original wraps those strings before translation, and bypassing that without risking FPS was not worth it
 </ChangeLog>
   <WorkshopHandle>3854490095</WorkshopHandle>
   <DependsOn WorkshopHandle="3820568523" ModID="iwan.sdsfieldpad" />
