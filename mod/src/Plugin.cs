@@ -23,6 +23,7 @@ namespace FieldPadRuTweaks
         private static Func<byte[]> _fontAll;
         private static Func<string> _code;
         private static FieldInfo _off;
+        private static Func<int> _offGet; // fast Off read; _off stays for the two write sites
         private static FieldInfo _trunc;
         private static bool _done;
         private static int _tries;
@@ -337,6 +338,7 @@ namespace FieldPadRuTweaks
             _fontAll = (Func<byte[]>)Delegate.CreateDelegate(typeof(Func<byte[]>), fontAll.GetGetMethod());
             _code = (Func<string>)Delegate.CreateDelegate(typeof(Func<string>), codeProp.GetGetMethod());
             _off = offField;
+            try { _offGet = () => (int)offField.GetValue(null); } catch { _offGet = null; }
             _trunc = gfx.GetField("TruncLog", BindingFlags.Public | BindingFlags.Static);
 
             MethodInfo mutePre = M(nameof(MutePrefix));
@@ -687,21 +689,52 @@ namespace FieldPadRuTweaks
 
         // Draws one 5x7 line of Cyrillic (or any glyph the tablet font has) at the
         // given top row. Returns the x after the last glyph, or -1 when it cannot draw.
+        // Glyph offset cache: _gi(c) is a delegate call per char; the
+        // tablet redraws the same labels every frame. Sized for the
+        // Latin+Latin-1+Cyrillic ranges the font covers; -2 = unknown.
+        private static readonly int[] GiCache = new int[0x500];
+        private static byte[] _fontCached;
+
+        static Plugin()
+        {
+            for (int i = 0; i < GiCache.Length; i++)
+                GiCache[i] = -2;
+        }
+
+        private static int GiCached(char c)
+        {
+            if (c < GiCache.Length)
+            {
+                int v = GiCache[c];
+                if (v != -2)
+                    return v;
+                v = _gi(c);
+                GiCache[c] = v;
+                return v;
+            }
+            return _gi(c);
+        }
+
         private static int DrawRu(object gfx, int x, int top, string s, int rgb, int maxWidth)
         {
             Action<int, int, int> px = Px(gfx);
             if (px == null)
                 return -1;
-            byte[] font = _fontAll();
+            byte[] font = _fontCached;
             if (font == null)
-                return -1;
+            {
+                font = _fontAll();
+                if (font == null)
+                    return -1;
+                _fontCached = font;
+            }
 
             int cx = x;
             foreach (char c in s)
             {
                 if (maxWidth != int.MaxValue && cx + 5 - x > maxWidth)
                     break;
-                int off = _gi(c);
+                int off = GiCached(c);
                 if (off < 0 || off + 5 > font.Length)
                     off = 155;
                 for (int col = 0; col < 5; col++)
@@ -747,7 +780,7 @@ namespace FieldPadRuTweaks
         {
             if (!_small5x7 || __instance == null || string.IsNullOrEmpty(text) || _t == null)
                 return true;
-            string tr = _t(text);
+            string tr = TCached(text);
             if (!HasCyr(tr))
                 return true;
             List<string> lines = WrapRu(tr, Math.Max(4, (w + 1) / 6));
@@ -796,7 +829,7 @@ namespace FieldPadRuTweaks
             // background rect is drawn by the caller before/after, untouched.
             if (!_small5x7 || __instance == null || string.IsNullOrEmpty(s) || HasCyr(s))
                 return true;
-            if (_off != null && (int)_off.GetValue(null) > 0)
+            if (_offGet != null && _offGet() > 0)
             {
                 string trOff = ChipLabel(s);
                 if (trOff != s && HasCyr(trOff))
@@ -853,7 +886,7 @@ namespace FieldPadRuTweaks
                 }
                 return true;
             }
-            string tr = _t(s);
+            string tr = TCached(s);
             if (!HasCyr(tr))
                 return true;
             if (maxWidth != int.MaxValue && tr.Length * 6 - 1 > maxWidth)
@@ -1179,6 +1212,49 @@ namespace FieldPadRuTweaks
             return false;
         }
 
+        // Short-circuit cache over PadLang.T for OUR prefixes. T takes the
+        // host lock on every call; the Settings page redraws the same
+        // labels every frame, so repeated lookups paid real FPS. Keyed by
+        // the exact source string; cleared wholesale past 4000 entries
+        // (dynamic device names never stabilise). Only used when
+        // PadLang.Off == 0: under Off++ T returns the source unchanged,
+        // and callers handle that path separately (ChipLabel).
+        private static readonly ConcurrentDictionary<string, string> TCache =
+            new ConcurrentDictionary<string, string>();
+
+        private static string _tCacheCode;
+
+        private static string TCached(string s)
+        {
+            if (string.IsNullOrEmpty(s) || _t == null)
+                return s;
+            // Pre-load: T's postfix would run ApplyRules against a
+            // half-built rule set; mirror ApplyRules' own gate and never
+            // cache the result (identity poisoning, see ApplyRules).
+            if (!_rulesLoaded)
+                return _t(s);
+            if (_offGet != null && _offGet() > 0)
+                return _t(s);
+            // Language switch invalidates everything (the host clears its
+            // own cache in Use; ours must follow).
+            string code = _code != null ? _code() : null;
+            if (code != _tCacheCode)
+            {
+                _tCacheCode = code;
+                TCache.Clear();
+            }
+            string v;
+            if (TCache.TryGetValue(s, out v))
+                return v;
+            v = _t(s);
+            if (v == null)
+                return s;
+            if (TCache.Count > 4000)
+                TCache.Clear();
+            TCache[s] = v;
+            return v;
+        }
+
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
             try
@@ -1200,15 +1276,20 @@ namespace FieldPadRuTweaks
                 // Allow this line to use the full panel width instead: the
                 // header is one line under the title, a 40px overflow into the
                 // (empty) panel background is preferable to a lost verb.
-                if (__2 != null && __2.Contains("   ") && CallerIsWhatIfHeader())
+                // Cheap shape gate before the stack walk: the Forecast
+                // header is Clip(name + "   " + verb, 70) — a long string
+                // (>= 30) whose triple-space separator sits past char 5.
+                // Start-menu labels like "Search   F6" (short, separator
+                // at 6) must not pay a StackTrace per frame.
+                if (__2 != null && __2.Length >= 30 && __2.IndexOf("   ", 5, StringComparison.Ordinal) >= 0 && CallerIsWhatIfHeader())
                 {
-                    string trH = _t(__2);
+                    string trH = TCached(__2);
                     if (!string.IsNullOrEmpty(trH) && HasCyr(trH) && trH.Length * 6 - 1 > __5)
                         __5 = trH.Length * 6 - 1;
                 }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
-                string tr = _t(__2);
+                string tr = TCached(__2);
                 if (!HasCyr(tr))
                     return;
                 int adv = __4 ? 7 : 6;
