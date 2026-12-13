@@ -139,7 +139,7 @@ namespace FieldPadRuTweaks
             _fontAll = (Func<byte[]>)Delegate.CreateDelegate(typeof(Func<byte[]>), fontAll.GetGetMethod());
             _code = (Func<string>)Delegate.CreateDelegate(typeof(Func<string>), codeProp.GetGetMethod());
             _off = offField;
-            try { _offGet = () => (int)offField.GetValue(null); } catch { _offGet = null; }
+            try { _offGet = () => { if (_profiling) { long t0 = System.Diagnostics.Stopwatch.GetTimestamp(); int v = (int)offField.GetValue(null); System.Threading.Interlocked.Increment(ref _profOffGetCalls); System.Threading.Interlocked.Add(ref _profOffGetTicks, System.Diagnostics.Stopwatch.GetTimestamp() - t0); return v; } return (int)offField.GetValue(null); }; } catch { _offGet = null; }
             _trunc = gfx.GetField("TruncLog", BindingFlags.Public | BindingFlags.Static);
 
             MethodInfo mutePre = M(nameof(MutePrefix));

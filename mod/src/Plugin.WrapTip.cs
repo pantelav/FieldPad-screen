@@ -76,11 +76,16 @@ namespace FieldPadRuTweaks
         };
         private static void WrapPrefix(ref string __0, ref int __1)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             if (string.IsNullOrEmpty(__0) || HasCyr(__0))
                 return;
             try
             {
+                long _wt0 = ProfNow();
                 string tr = _t != null ? _t(__0) : __0;
+                ProfTick(ProfWrapT, _wt0);
                 if (string.IsNullOrEmpty(tr) || tr == __0)
                     tr = ApplyRules(__0);
                 if (string.IsNullOrEmpty(tr))
@@ -106,7 +111,9 @@ namespace FieldPadRuTweaks
                 bool needsDecap = IsAllCapsCyrBody(tr);
                 if (!needsDecap && tr.Length <= 40)
                     return;
+                long _ws0 = ProfNow();
                 string wrapCaller = WrapCallerName();
+                ProfTick(ProfWrapStack, _ws0);
                 if (wrapCaller == "DbDetail")
                     __0 = DecapBody(tr);
                 if (wrapCaller != null && FourPxWrapCallers.Contains(wrapCaller))
@@ -115,8 +122,12 @@ namespace FieldPadRuTweaks
             catch
             {
             }
+            }
+            finally
+            {
+                ProfEnd(ProfWrap, _pt0);
+            }
         }
-
         // True when DecapBody would actually change the string: at least
         // one uppercase Cyrillic letter and no lowercase Cyrillic letter.
         // Cheap linear scan, no allocation — gates the WrapPrefix stack
@@ -253,6 +264,9 @@ namespace FieldPadRuTweaks
 
         private static void TipPrefix(ref string __4)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             if (string.IsNullOrEmpty(__4))
                 return;
             // Whole-result cache: the same tooltip text is re-presented every
@@ -316,6 +330,11 @@ namespace FieldPadRuTweaks
                         TipCache.Clear();
                     TipCache[src] = __4;
                 }
+            }
+            }
+            finally
+            {
+                ProfEnd(ProfTip, _pt0);
             }
         }
 

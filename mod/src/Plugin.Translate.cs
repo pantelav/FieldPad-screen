@@ -68,6 +68,9 @@ namespace FieldPadRuTweaks
 
         private static bool SmallWidthPrefix(string s, ref int __result)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             if (!_small5x7 || string.IsNullOrEmpty(s) || _t == null)
                 return true;
             // Must agree with the draw override in SmallTextPrefix: WiStream
@@ -84,6 +87,11 @@ namespace FieldPadRuTweaks
                 return true;
             __result = tr.Length * 6 - 1;
             return false;
+            }
+            finally
+            {
+                ProfEnd(ProfSmallW, _pt0);
+            }
         }
 
         // HazardList draws the verdict banner left-bold and the count
@@ -118,6 +126,9 @@ namespace FieldPadRuTweaks
 
         private static bool TextWidthPrefix(string s, ref int __result)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             if (IsFindingsCount(s))
             {
                 __result = 0;
@@ -130,6 +141,11 @@ namespace FieldPadRuTweaks
                 return false;
             }
             return true;
+            }
+            finally
+            {
+                ProfEnd(ProfTextW, _pt0);
+            }
         }
 
         // PadGfx.Text draws with maxWidth bounds, but callers pass a char count
@@ -143,6 +159,8 @@ namespace FieldPadRuTweaks
         // CallerBudgetsIn4pxChars walk; keep the skip rules identical.)
         private static bool CallerIsWhatIfHeader()
         {
+            if (_profiling)
+                System.Threading.Interlocked.Increment(ref ProfCalls[ProfStack]);
             try
             {
                 var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
@@ -172,6 +190,8 @@ namespace FieldPadRuTweaks
         // only there do NOW/SETTLED become Было/Станет.
         private static bool CallerIsWiStream()
         {
+            if (_profiling)
+                System.Threading.Interlocked.Increment(ref ProfCalls[ProfStack]);
             try
             {
                 var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
@@ -244,7 +264,13 @@ namespace FieldPadRuTweaks
             }
             string v;
             if (TCache.TryGetValue(s, out v))
+            {
+                if (_profiling)
+                    System.Threading.Interlocked.Increment(ref _profCacheHit);
                 return v;
+            }
+            if (_profiling)
+                System.Threading.Interlocked.Increment(ref _profCacheMiss);
             v = _t(s);
             if (v == null)
                 return s;
@@ -256,6 +282,7 @@ namespace FieldPadRuTweaks
 
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
         {
+            long _pt0 = ProfNow();
             try
             {
                 if (IsFindingsCount(__2))
@@ -300,6 +327,10 @@ namespace FieldPadRuTweaks
             }
             catch
             {
+            }
+            finally
+            {
+                ProfEnd(ProfText, _pt0);
             }
         }
 
@@ -358,6 +389,7 @@ namespace FieldPadRuTweaks
 
         private static bool TPrefix(string s, ref string __result)
         {
+            long _pt0 = ProfNow();
             try
             {
                 // Suppress translation for short single-token captions while one of
@@ -375,6 +407,10 @@ namespace FieldPadRuTweaks
             }
             catch
             {
+            }
+            finally
+            {
+                ProfEnd(ProfT, _pt0);
             }
             return true;
         }
