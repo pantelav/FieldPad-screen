@@ -1621,6 +1621,7 @@ Electronics hum	Гул электроники
 Elements	Элементы
 Emergency	Авария
 Emergency: critical actions and the hazard watch.	Авария: критичные действия и наблюдение за опасностями.
+The lever opens it too when nothing is armed.	Рычаг открывает её и когда ничего не взведено.
 EMERGENCY	Чс
 Emergency alarms	Тревоги ЧС
 EMERGENCY CONTROL	Управление чс
