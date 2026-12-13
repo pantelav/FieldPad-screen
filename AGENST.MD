@@ -1,11 +1,16 @@
 # FieldPadRuTweaks — три версии мода и правила FPS
 
 Мод: **FieldPad RU Tweaks** (`pante.fieldpad.rutweaks`, Workshop 3854490095).
-Актуальная версия: **1.2.2** (готова к публикации в Workshop, DLL из релизной сборки 1.2.2).
+Актуальная версия: **1.2.3** (готова к публикации в Workshop, DLL из релизной сборки 1.2.3, MD5 `50ef461c…`).
 В `main` уже лежат: стек-проход → `[ThreadStatic]`-флаг (`404e449`),
 кэш результата `Tip` (`35bda3e`), About 1.2.1 (`165c5b6`),
 Wrap: `[ThreadStatic]`-флаги вызывающих + кэш результата (`4ff0af2`),
-встроенный профайлер за конфигом (`Plugin.Profiler.cs`, по умолчанию ВЫКЛ).
+встроенный профайлер за конфигом (`Plugin.Profiler.cs`, по умолчанию ВЫКЛ),
+Text: `[ThreadStatic]`-флаги `WhatIfPanel`/`WiStream` + `HasCyr` в записи кэша
+(`695c839`), заголовки в логик-списках пропускаются белым списком
+(`LogicListCaptions`), `ControlPlate` транспилер (Питание/Дверь/кнопки),
+правила по частям подсказок, ключи `Steam`/`AUTOMATIC` (`479830c`–`3bf9328`,
+мерж `b5884ba`).
 Рефакторинг `Plugin.cs` → `partial class` по файлам — ветка
 `refactor/split-plugin-cs` (`0d78a84`), проверена в игре и замержена в `main`
 2026-12-13 (fast-forward до `ef62fcb`). Рабочая копия и `main` — оба на новой
@@ -58,7 +63,7 @@ G:\SteamLibrary\steamapps\common\Stationeers\AIAgent\FieldPadRu\media-repo\
 
 ```
 C:\Users\pante\Documents\My Games\Stationeers\mods\FieldPadRu\
-  About\About.xml        Version 1.2.2, WorkshopHandle 3854490095
+  About\About.xml        Version 1.2.3, WorkshopHandle 3854490095
   About\Preview.png, thumb.png
   FieldPadRuTweaks.dll
   rules.txt, Lang\ru-mod.txt, README.txt
@@ -253,6 +258,14 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
   (релиз 1.2.2). Замер: `WrapStack=0`, `Wrap` ≤0,31 мс/с, медиана 60 FPS.
 - `356874e` — merge `feature/start-fps-diag` → `main` (1.2.2); профайлер
   остался в релизе, по умолчанию ВЫКЛ (`[Profiler] Enabled = false`).
+- `695c839` — Text: `[ThreadStatic]`-флаги `WhatIfPanel`/`WiStream` +
+  `HasCyr` в записи кэша (`TCacheEntry`); стек-проходов в `TextPrefix` больше нет.
+- `479830c` — заголовки в логик-списках: белый список `LogicListCaptions`
+  (Control/Device/SIGNAL/…); `AUTOMATIC(S)` → «Автоматика скафандра».
+- `45c2296` — `ControlPlate` транспилер: POWER→Питание, DOOR→Дверь,
+  ON→Вкл, OFF→Выкл, OPEN→Открыть, SHUT→Закрыть (+ Trigger/Pulse, ключи лога).
+- `3bf9328` — подсказка «Авария» правилом на хвост; `Steam`/`STEAM` → «Steam».
+- `b5884ba` — merge `feature/textprefix-flags` → `main` (релиз 1.2.3).
 
 ## Порядок деплоя (кратко)
 
