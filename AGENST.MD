@@ -4,6 +4,10 @@
 Актуальная версия: **1.2.1** (опубликована в Workshop 2026-12-13, DLL `646219a6…`).
 В `main` уже лежат: стек-проход → `[ThreadStatic]`-флаг (`404e449`),
 кэш результата `Tip` (`35bda3e`), About 1.2.1 (`165c5b6`). Профайлер в релизе НЕТ.
+**Рефакторинг `Plugin.cs` → `partial class` по файлам — ветка
+`refactor/split-plugin-cs` (`0d78a84`), проверена в игре 2026-12-13, запушена.
+В `main` НЕ замержена — до мержа рабочая копия уже на новой структуре,
+`main` ещё на монолите.**
 
 ## Три версии — ГДЕ ЧТО ЛЕЖИТ
 
@@ -12,7 +16,7 @@
 ```
 G:\SteamLibrary\steamapps\common\Stationeers\AIAgent\FieldPadRu\media-repo\
   remote: https://github.com/pantelav/FieldPad-screen.git   (ветка main)
-  mod\src\Plugin.cs, FieldPadRuTweaks.csproj   — зеркало исходника для коммитов
+  mod\src\Plugin.cs + Plugin.*.cs, FieldPadRuTweaks.csproj — зеркало исходника (partial class, см. ниже)
   mod\stage\                                    — публикационная копия (7 файлов)
 ```
 
@@ -22,6 +26,30 @@ G:\SteamLibrary\steamapps\common\Stationeers\AIAgent\FieldPadRu\media-repo\
 
 Рабочая сборка собирается из `AIAgent\FieldPadRu\src\`:
 `dotnet build FieldPadRuTweaks.csproj -c Release`.
+
+#### Раскладка исходника по файлам (partial class)
+
+Один класс `Plugin` разрезан на файлы (`public partial class Plugin` во всех;
+атрибут `[BepInPlugin]` — только в головном `Plugin.cs`). Зеркалятся **все**
+`Plugin*.cs` из `src\` в `media-repo\mod\src\` — не только `Plugin.cs`.
+
+| Файл | Что внутри |
+|---|---|
+| `Plugin.cs` | заголовок, атрибут, поля класса |
+| `Plugin.Bootstrap.cs` | `Awake`/`Update`, воркер/супервизор, загрузка сборки |
+| `Plugin.Patching.cs` | `TryPatchCore*`, `PatchSafe`, `Px`, `Bind*Patches` (кроме LogicNames) |
+| `Plugin.Transpilers.cs` | `GasVolume`/`ControlPlate`/`DbDetail`-транспайлеры, `LogAsmNames`, `Mute*`, `DumpTruncations` |
+| `Plugin.Glyphs.cs` | кэш глифов, `DrawRu`, `SmallText*`, чипы, `Ticker` |
+| `Plugin.Translate.cs` | `TCached`, `T`/`Text`/`NameOf`-хелперы, `UsePrefix`, `TPrefix`, `Tile*` |
+| `Plugin.Rules.cs` | `rules.txt`: загрузка + `ApplyRules` + кэши `T`/`Tip` |
+| `Plugin.LogicNames.cs` | `[ThreadStatic]`-флаг логических имён, `BindLogicListPatches` |
+| `Plugin.Contracts.cs` | `NameOf`/`OneOf`/`Many`, контракты, формы слов (`PluralRu`/`SingularRu`) |
+| `Plugin.WrapTip.cs` | `Wrap*`, `Tip*`, `WiNotes`, `HudWhere`, `FourPxWrapCallers` |
+| `Plugin.HudTaskbar.cs` | `Banners`, таблицы таскбара/эмердженси, `Looks*` |
+
+Рефакторинг чисто механический (строки не переписывались) — при правках
+держись своей зоны: новый метод кладётся в файл по смыслу, а не в конец
+какого попало.
 
 ### 2. Локальная (Documents) — та, что грузит игра и из которой заливают в Workshop
 
@@ -191,12 +219,15 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
 - `165c5b6` — About 1.2.1 в мастере, без записи v1.2.0 (changelog публикации — только текущая версия).
 - `35bda3e` — кэш результата `TipPrefix` (фикс тултипов на каждый кадр, 1.2.1).
   До этого: `d7d3d4d` (гонка загрузки правил), `c15b62e` (двойной патчинг), `2832100` (предфильтры формы).
+- `0d78a84` — **ветка `refactor/split-plugin-cs`, не в `main`**: `Plugin.cs` (2705 строк)
+  разрезан на 11 `partial`-файлов без изменения логики; проверено в игре 2026-12-13
+  (DLL `dbdd820d…`), запушено, ждёт команды на мерж в `main`.
 
 ## Порядок деплоя (кратко)
 
 1. Игра закрыта. Собрать из `AIAgent\FieldPadRu\src\`.
 2. Залить DLL в Documents (`mods\FieldPadRu\`) и в `AIAgent\FieldPadRu\stage\`, MD5 сошлись, бэкапы `.prev_*` сделаны.
-3. `Plugin.cs` (+ `csproj` при смене версии) зеркалён в `media-repo\mod\src\`, stage в `media-repo\mod\stage\` обновлён.
+3. `Plugin*.cs` (все файлы partial-класса) (+ `csproj` при смене версии) зеркалёны в `media-repo\mod\src\`, stage в `media-repo\mod\stage\` обновлён.
 4. Коммит в media-repo (+ push, когда сказано). Workshop не трогать — публикация через Launchpad из Documents, в Documents ровно 7 чистых файлов.
 
 ## Ветвление: каждая новая фича — на отдельной ветке git
