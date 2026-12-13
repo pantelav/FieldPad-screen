@@ -407,6 +407,15 @@ scroll up	листайте вверх
 ^An override beats every chip and switch until it is released\.$	Переопределение сильнее любого чипа и выключателя, пока его не снять.
 ^Nothing missing or used up\.$	Ничего не отсутствует и не израсходовано.
 ^Lock = 1: buttons and the screen do nothing; logic still works\.$	Lock = 1: кнопки и экран не работают; логика действует.
+^Emergency: critical actions and the hazard watch$	Авария: критичные действия и наблюдение за опасностями.
+^The lever opens it too when nothing is armed$	Рычаг открывает её и когда ничего не взведено.
+^Авария: critical actions and the hazard watch$	Авария: критичные действия и наблюдение за опасностями.
+^critical actions and the hazard watch$	критичные действия и наблюдение за опасностями.
+^critical actions and the hazard watch\.	критичные действия и наблюдение за опасностями.
+holds On = 0	держит Вкл = 0
+Holds a value: IC10 code, logic writers and switches	Держит значение: код IC10, писатели логики и переключатели
+cannot change it until it is released.	не могут его изменить, пока оно не снято.
+Held by the server, ends when the game is closed.	Удерживается сервером, заканчивается при закрытии игры.
 ^Connect a data cable \(or a power and data cable\) to its data port\.$	Подключите кабель данных (или кабель питания и данных) к порту данных.
 ^FIX: Add a generator, solar panel or battery to this network\.$	Исправление: нужен генератор, солнечная панель или батарея в эту сеть.
 ^Add a generator, solar panel or battery to this network\.$	Нужен генератор, солнечная панель или батарея в эту сеть.

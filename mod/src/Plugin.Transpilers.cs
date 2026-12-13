@@ -62,6 +62,62 @@ namespace FieldPadRuTweaks
                     {
                         ci.operand = "Разблок";
                     }
+                    else if (s == "POWER")
+                    {
+                        ci.operand = "Питание";
+                    }
+                    else if (s == "DOOR")
+                    {
+                        ci.operand = "Дверь";
+                    }
+                    else if (s == "TRIGGER")
+                    {
+                        ci.operand = "Триггер";
+                    }
+                    else if (s == "ON")
+                    {
+                        ci.operand = "Вкл";
+                    }
+                    else if (s == "OFF")
+                    {
+                        ci.operand = "Выкл";
+                    }
+                    else if (s == "OPEN")
+                    {
+                        ci.operand = "Открыть";
+                    }
+                    else if (s == "SHUT")
+                    {
+                        ci.operand = "Закрыть";
+                    }
+                    else if (s == "PULSE")
+                    {
+                        ci.operand = "Импульс";
+                    }
+                    else if (s == "POWER ON")
+                    {
+                        ci.operand = "Питание Вкл";
+                    }
+                    else if (s == "POWER OFF")
+                    {
+                        ci.operand = "Питание Выкл";
+                    }
+                    else if (s == "DOOR OPEN")
+                    {
+                        ci.operand = "Дверь Открыть";
+                    }
+                    else if (s == "DOOR SHUT")
+                    {
+                        ci.operand = "Дверь Закрыть";
+                    }
+                    else if (s == "LOCK LOCK")
+                    {
+                        ci.operand = "Блокировка Блок";
+                    }
+                    else if (s == "LOCK FREE")
+                    {
+                        ci.operand = "Блокировка Разблок";
+                    }
                 }
                 yield return ci;
             }
