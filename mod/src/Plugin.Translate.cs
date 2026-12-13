@@ -76,7 +76,10 @@ namespace FieldPadRuTweaks
             // Must agree with the draw override in SmallTextPrefix: WiStream
             // right-aligns "SETTLED" via SmallWidth(s), so the measured width
             // has to be the override label's, or the label shifts/jumps.
-            if ((s == "NOW" || s == "SETTLED") && CallerIsWiStream())
+            // Caller context is the _wiStreamDepth flag (set by a prefix on
+            // PadOs.WiStream itself), not a stack walk: the walk built a
+            // StackTrace with allocations on every matching call.
+            if ((s == "NOW" || s == "SETTLED") && _wiStreamDepth > 0)
             {
                 string lbl = (s == "NOW") ? "Было" : "Станет";
                 __result = lbl.Length * 6 - 1;
@@ -89,10 +92,14 @@ namespace FieldPadRuTweaks
             // pages, the largest remaining mod tax). TCached carries the
             // same gates (pre-load and Off>0 fall through to _t, cleared
             // on language switch), so the measured width is unchanged.
-            string tr = TCached(s);
-            if (!HasCyr(tr))
+            // HasCyr comes from the cache entry: the probe (A/B with and
+            // without the mod) showed Text at 6.85 us/call with the mod
+            // vs 1.84 us in the original; the per-frame full-string scan
+            // was part of that gap.
+            TCacheEntry swe = TCachedEntry(s);
+            if (swe == null || !swe.HasCyr)
                 return true;
-            __result = tr.Length * 6 - 1;
+            __result = swe.Text.Length * 6 - 1;
             return false;
             }
             finally
@@ -161,67 +168,66 @@ namespace FieldPadRuTweaks
         // fit, refit it to whole words inside the same pixel budget. Bold text
         // centres via TextCentre with that budget, so a fitting string keeps
         // its exact position; a longer one is trimmed before centring.
-        // Stack guard for the Forecast header line: nearest non-plugin,
-        // non-Harmony caller is WhatIfPanel. (Simplified copy of the
-        // CallerBudgetsIn4pxChars walk; keep the skip rules identical.)
-        private static bool CallerIsWhatIfHeader()
+        // Caller context for the Forecast header and the WiStream scale
+        // comes from [ThreadStatic] depth flags set by prefixes on
+        // PadOs.WhatIfPanel / PadOs.WiStream themselves (BindForecastFlags),
+        // replacing the old StackTrace walks: the probe A/B (mod off = 60,
+        // mod on = 51) showed the walk's allocations sitting inside the
+        // mod's Frame tax on contract pages. Depth counters keep nested
+        // draws correct, mirroring FourPxWrapEnter in Plugin.WrapTip.cs.
+        [System.ThreadStatic]
+        private static int _whatIfPanelDepth;
+
+        [System.ThreadStatic]
+        private static int _wiStreamDepth;
+
+        private static void WhatIfPanelEnter()
         {
-            if (_profiling)
-                System.Threading.Interlocked.Increment(ref ProfCalls[ProfStack]);
-            try
-            {
-                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
-                if (frames == null)
-                    return false;
-                foreach (var f in frames)
-                {
-                    System.Reflection.MethodBase m = f.GetMethod();
-                    if (m == null)
-                        continue;
-                    Type dt = m.DeclaringType;
-                    if (dt != null && dt == typeof(Plugin))
-                        continue;
-                    if (dt != null && dt.FullName != null
-                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
-                        continue;
-                    return m.Name == "WhatIfPanel";
-                }
-            }
-            catch
-            {
-            }
-            return false;
+            _whatIfPanelDepth++;
         }
 
-        // Same stack walk, scoped to the Forecast stream scale (WiStream):
-        // only there do NOW/SETTLED become Было/Станет.
-        private static bool CallerIsWiStream()
+        private static void WhatIfPanelExit()
         {
-            if (_profiling)
-                System.Threading.Interlocked.Increment(ref ProfCalls[ProfStack]);
-            try
-            {
-                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
-                if (frames == null)
-                    return false;
-                foreach (var f in frames)
+            if (_whatIfPanelDepth > 0)
+                _whatIfPanelDepth--;
+        }
+
+        private static void WiStreamEnter()
+        {
+            _wiStreamDepth++;
+        }
+
+        private static void WiStreamExit()
+        {
+            if (_wiStreamDepth > 0)
+                _wiStreamDepth--;
+        }
+
+        // Patch PadOs.WhatIfPanel() and PadOs.WiStream(int,int,int,int,
+        // WhatIfInfo,WiOutcome,float,float) with enter/exit pairs so
+        // TextPrefix/SmallWidthPrefix read caller context from the flags.
+        // Signatures verified against the host decompile (PadOs.cs:
+        // WhatIfPanel() line 67243, WiStream line 67488). A miss logs a
+        // warning and degrades to the old behaviour (header refit stays
+        // word-wise, NOW/SETTLED scale labels stay English) instead of
+        // failing the whole bind.
+        private void BindForecastFlags(Type os)
+        {
+            MethodInfo wi = os.GetMethod("WiStream",
+                BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance,
+                null,
+                new[]
                 {
-                    System.Reflection.MethodBase m = f.GetMethod();
-                    if (m == null)
-                        continue;
-                    Type dt = m.DeclaringType;
-                    if (dt != null && dt == typeof(Plugin))
-                        continue;
-                    if (dt != null && dt.FullName != null
-                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
-                        continue;
-                    return m.Name == "WiStream";
-                }
-            }
-            catch
-            {
-            }
-            return false;
+                    typeof(int), typeof(int), typeof(int), typeof(int),
+                    os.Assembly.GetType("PadMod.WhatIfInfo", false),
+                    os.Assembly.GetType("PadMod.WiOutcome", false),
+                    typeof(float), typeof(float)
+                },
+                null);
+            PatchSafe(wi, M(nameof(WiStreamEnter)), M(nameof(WiStreamExit)), "PadOs.WiStream");
+            MethodInfo panel = os.GetMethod("WhatIfPanel",
+                BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
+            PatchSafe(panel, M(nameof(WhatIfPanelEnter)), M(nameof(WhatIfPanelExit)), "PadOs.WhatIfPanel");
         }
 
         // Short-circuit cache over PadLang.T for OUR prefixes. T takes the
@@ -231,8 +237,19 @@ namespace FieldPadRuTweaks
         // (dynamic device names never stabilise). Only used when
         // PadLang.Off == 0: under Off++ T returns the source unchanged,
         // and callers handle that path separately (ChipLabel).
-        private static readonly ConcurrentDictionary<string, string> TCache =
-            new ConcurrentDictionary<string, string>();
+        // Cache entry for TCached plus the facts callers ask about the
+        // translation every single frame (HasCyr full scan, length used
+        // everywhere). Storing them beside the string turns the per-call
+        // HasCyr + TCached double lookup into one dictionary read:
+        // value is [translated string, hasCyr flag, length].
+        private sealed class TCacheEntry
+        {
+            public string Text;
+            public bool HasCyr;
+        }
+
+        private static readonly ConcurrentDictionary<string, TCacheEntry> TCache =
+            new ConcurrentDictionary<string, TCacheEntry>();
 
         // Whole-result cache for TipPrefix. Original Tip() fires every frame
         // while hovering, but the tooltip only appears after 0.35 s (see
@@ -250,17 +267,23 @@ namespace FieldPadRuTweaks
 
         private static string _tCacheCode;
 
-        private static string TCached(string s)
+        private static TCacheEntry TCachedEntry(string s)
         {
             if (string.IsNullOrEmpty(s) || _t == null)
-                return s;
+                return null;
             // Pre-load: T's postfix would run ApplyRules against a
             // half-built rule set; mirror ApplyRules' own gate and never
             // cache the result (identity poisoning, see ApplyRules).
             if (!_rulesLoaded)
-                return _t(s);
+            {
+                string v0 = _t(s);
+                return new TCacheEntry { Text = v0, HasCyr = HasCyr(v0) };
+            }
             if (_offGet != null && _offGet() > 0)
-                return _t(s);
+            {
+                string v0 = _t(s);
+                return new TCacheEntry { Text = v0, HasCyr = HasCyr(v0) };
+            }
             // Language switch invalidates everything (the host clears its
             // own cache in Use; ours must follow).
             string code = _code != null ? _code() : null;
@@ -269,22 +292,41 @@ namespace FieldPadRuTweaks
                 _tCacheCode = code;
                 TCache.Clear();
             }
-            string v;
-            if (TCache.TryGetValue(s, out v))
+            TCacheEntry e;
+            if (TCache.TryGetValue(s, out e))
             {
                 if (_profiling)
                     System.Threading.Interlocked.Increment(ref _profCacheHit);
-                return v;
+                return e;
             }
             if (_profiling)
                 System.Threading.Interlocked.Increment(ref _profCacheMiss);
-            v = _t(s);
+            string v = _t(s);
             if (v == null)
-                return s;
+                return null;
             if (TCache.Count > 4000)
                 TCache.Clear();
-            TCache[s] = v;
-            return v;
+            e = new TCacheEntry { Text = v, HasCyr = HasCyr(v) };
+            TCache[s] = e;
+            return e;
+        }
+
+        private static string TCached(string s)
+        {
+            TCacheEntry e = TCachedEntry(s);
+            // null entry: empty input or _t unavailable -> source as-is
+            // (matches the pre-entry TCached contract).
+            return e != null ? e.Text : s;
+        }
+
+        private static bool TCachedHasCyr(string s, TCacheEntry e)
+        {
+            // Hot path: entry already carries the flag for the exact
+            // string TCachedEntry resolved (cache hit or fresh store),
+            // so no second scan. The pre-load/Off fall-through entries
+            // above compute HasCyr once at construction, same cost as
+            // the old per-call scan but only on those rare paths.
+            return e != null && e.HasCyr;
         }
 
         private static void TextPrefix(ref string __2, bool __4, ref int __5)
@@ -309,22 +351,25 @@ namespace FieldPadRuTweaks
                 // Allow this line to use the full panel width instead: the
                 // header is one line under the title, a 40px overflow into the
                 // (empty) panel background is preferable to a lost verb.
-                // Cheap shape gate before the stack walk: the Forecast
+                // Cheap shape gate before the flag check: the Forecast
                 // header is Clip(name + "   " + verb, 70) — a long string
                 // (>= 30) whose triple-space separator sits past char 5.
                 // Start-menu labels like "Search   F6" (short, separator
-                // at 6) must not pay a StackTrace per frame.
-                if (__2 != null && __2.Length >= 30 && __2.IndexOf("   ", 5, StringComparison.Ordinal) >= 0 && CallerIsWhatIfHeader())
+                // at 6) must not pay even the flag read per frame.
+                // Caller context is the _whatIfPanelDepth flag, not a
+                // stack walk (see BindForecastFlags).
+                if (__2 != null && __2.Length >= 30 && __2.IndexOf("   ", 5, StringComparison.Ordinal) >= 0 && _whatIfPanelDepth > 0)
                 {
-                    string trH = TCached(__2);
-                    if (!string.IsNullOrEmpty(trH) && HasCyr(trH) && trH.Length * 6 - 1 > __5)
-                        __5 = trH.Length * 6 - 1;
+                    TCacheEntry he = TCachedEntry(__2);
+                    if (he != null && he.HasCyr && he.Text.Length * 6 - 1 > __5)
+                        __5 = he.Text.Length * 6 - 1;
                 }
                 if (string.IsNullOrEmpty(__2) || _t == null || __5 == int.MaxValue)
                     return;
-                string tr = TCached(__2);
-                if (!HasCyr(tr))
+                TCacheEntry te = TCachedEntry(__2);
+                if (te == null || !te.HasCyr)
                     return;
+                string tr = te.Text;
                 int adv = __4 ? 7 : 6;
                 if (tr.Length * adv - 1 <= __5)
                     return;

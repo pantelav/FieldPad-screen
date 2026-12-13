@@ -208,7 +208,9 @@ namespace FieldPadRuTweaks
             // slot and reads as the settled end of the scale. Scoped to the
             // WiStream caller only: "NOW" elsewhere keeps its dictionary
             // meaning ("прямо сейчас"). Draw directly, bypassing the fit.
-            if ((s == "NOW" || s == "SETTLED") && CallerIsWiStream())
+            // Caller context is the _wiStreamDepth flag (prefix on
+            // PadOs.WiStream), not a stack walk.
+            if ((s == "NOW" || s == "SETTLED") && _wiStreamDepth > 0)
             {
                 string lbl = (s == "NOW") ? "Было" : "Станет";
                 int endLbl = DrawRu(__instance, x, y - 1, lbl, rgb, maxWidth);
@@ -219,8 +221,9 @@ namespace FieldPadRuTweaks
                 }
                 return true;
             }
-            string tr = TCached(s);
-            if (!HasCyr(tr))
+            TCacheEntry sce = TCachedEntry(s);
+            string tr = sce != null ? sce.Text : s;
+            if (sce == null || !sce.HasCyr)
                 return true;
             if (maxWidth != int.MaxValue && tr.Length * 6 - 1 > maxWidth)
             {

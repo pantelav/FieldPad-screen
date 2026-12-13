@@ -167,6 +167,7 @@ namespace FieldPadRuTweaks
             // (the in-mod profiler proved the walk is the top FPS cost).
             BindLogicListPatches(os);
             BindWrapCallerPatches(os);
+            BindForecastFlags(os);
             MethodInfo wrap = os.GetMethod("Wrap", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(string), typeof(int) }, null);
             PatchSafe(wrap, M(nameof(WrapPrefix)), null, "PadOs.Wrap");
             if (stBigW != null)
