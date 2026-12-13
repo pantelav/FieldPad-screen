@@ -82,7 +82,14 @@ namespace FieldPadRuTweaks
                 __result = lbl.Length * 6 - 1;
                 return false;
             }
-            string tr = _t(s);
+            // Cached translation, same as the draw path: the width is
+            // measured every frame for every micro-caption, so the bare
+            // _t(s) here paid the full PadLang.T cost per line per frame
+            // (profiler: SmallW=2158 calls/11-13 ms per sec on contract
+            // pages, the largest remaining mod tax). TCached carries the
+            // same gates (pre-load and Off>0 fall through to _t, cleared
+            // on language switch), so the measured width is unchanged.
+            string tr = TCached(s);
             if (!HasCyr(tr))
                 return true;
             __result = tr.Length * 6 - 1;
