@@ -22,6 +22,7 @@ namespace FieldPadRuTweaks
             if (!_done)
                 TryPatch();
             DumpTruncations();
+            ProfUpdate();
         }
 
         private void Awake()
@@ -31,7 +32,9 @@ namespace FieldPadRuTweaks
             {
                 _small5x7 = Config.Bind("Captions", "SmallCaptions5x7", true,
                     "Draw tablet micro-captions with the 5x7 Cyrillic font instead of falling back to English.").Value;
-                Logger.LogInfo("FieldPad RU Tweaks: cfg ok");
+                _profiling = Config.Bind("Profiler", "Enabled", false,
+                    "Measure hot-prefix time/counters and dump profiler.log once a second (diagnostic build).").Value;
+                Logger.LogInfo("FieldPad RU Tweaks: cfg ok" + (_profiling ? " profiler=ON" : ""));
             }
             catch (Exception e)
             {

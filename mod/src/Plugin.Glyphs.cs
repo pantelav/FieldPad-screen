@@ -39,6 +39,9 @@ namespace FieldPadRuTweaks
 
         private static int DrawRu(object gfx, int x, int top, string s, int rgb, int maxWidth)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             Action<int, int, int> px = Px(gfx);
             if (px == null)
                 return -1;
@@ -73,6 +76,11 @@ namespace FieldPadRuTweaks
                 cx += 6;
             }
             return cx;
+            }
+            finally
+            {
+                ProfEnd(ProfDrawRu, _pt0);
+            }
         }
 
         private static List<string> WrapRu(string s, int max)
@@ -139,6 +147,9 @@ namespace FieldPadRuTweaks
         // gave us; otherwise fall back to the original 3x5 renderer.
         private static bool SmallTextPrefix(object __instance, int x, int y, string s, int rgb, int maxWidth, ref int __result)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             // Action chips (ActChip in the notifications panel) draw their
             // label with PadLang.Off raised. The regular path below calls
             // _t(), which returns the string unchanged under Off, so fall
@@ -250,6 +261,11 @@ namespace FieldPadRuTweaks
                 return true;
             __result = end;
             return false;
+            }
+            finally
+            {
+                ProfEnd(ProfSmall, _pt0);
+            }
         }
 
         // ActChip (notification action chips) draws its label with PadLang.T

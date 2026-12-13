@@ -180,6 +180,9 @@ namespace FieldPadRuTweaks
 
         private static string ApplyRules(string s)
         {
+            long _pt0 = ProfNow();
+            try
+            {
             // Not loaded yet: return the string untouched WITHOUT caching.
             // Caching an early untranslated result here poisoned
             // RuleCache for the whole session (the POL tooltip stayed
@@ -224,6 +227,11 @@ namespace FieldPadRuTweaks
                 RuleCache.Clear();
             RuleCache[s] = res;
             return res;
+            }
+            finally
+            {
+                ProfEnd(ProfRules, _pt0);
+            }
         }
 
         // Longest literal run in a regex pattern that every match must

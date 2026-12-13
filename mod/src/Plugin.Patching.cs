@@ -139,7 +139,7 @@ namespace FieldPadRuTweaks
             _fontAll = (Func<byte[]>)Delegate.CreateDelegate(typeof(Func<byte[]>), fontAll.GetGetMethod());
             _code = (Func<string>)Delegate.CreateDelegate(typeof(Func<string>), codeProp.GetGetMethod());
             _off = offField;
-            try { _offGet = () => (int)offField.GetValue(null); } catch { _offGet = null; }
+            try { _offGet = () => { if (_profiling) { long t0 = System.Diagnostics.Stopwatch.GetTimestamp(); int v = (int)offField.GetValue(null); System.Threading.Interlocked.Increment(ref _profOffGetCalls); System.Threading.Interlocked.Add(ref _profOffGetTicks, System.Diagnostics.Stopwatch.GetTimestamp() - t0); return v; } return (int)offField.GetValue(null); }; } catch { _offGet = null; }
             _trunc = gfx.GetField("TruncLog", BindingFlags.Public | BindingFlags.Static);
 
             MethodInfo mutePre = M(nameof(MutePrefix));
@@ -166,6 +166,7 @@ namespace FieldPadRuTweaks
             // draw so TPrefix suppresses translation without a stack walk
             // (the in-mod profiler proved the walk is the top FPS cost).
             BindLogicListPatches(os);
+            BindWrapCallerPatches(os);
             MethodInfo wrap = os.GetMethod("Wrap", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(string), typeof(int) }, null);
             PatchSafe(wrap, M(nameof(WrapPrefix)), null, "PadOs.Wrap");
             if (stBigW != null)
