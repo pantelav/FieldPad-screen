@@ -569,7 +569,7 @@ ALL # CHECKS OK	Все # проверок в норме
 ALL ACTIVE	Все активны
 ALL ADD-ONS >	Все дополнения >
 ALL APPS	Все приложения
-ALL AUTOMATICS	Все автоматы
+ALL AUTOMATICS	Вся автоматика
 ALL BATTERIES OF A KIND: THE CHARGE TOGETHER AS A GAUGE, EACH ONE IN A LIST, A LOW ALARM.	Все аккумуляторы одного типа: общий заряд шкалой, каждый в списке, тревога низкого заряда.
 ALL BROKER FEE MODULES TOGETHER #%	Все модули брокерской комиссии вместе #%
 ALL CLEAR	Отбой
@@ -707,9 +707,9 @@ Auto off: ON	Автооткл: ВКЛ
 AUTO PLAYER	Автоплеер
 AUTO POST OFF	Автопост выкл
 AUTO POST ON	Автопост вкл
-Automatic	Автомат
-AUTOMATIC	Автомат
-AUTOMATICS	Автоматы
+Automatic	Автоматика
+AUTOMATIC	Автоматика скафандра
+AUTOMATICS	Автоматика скафандра
 AVAILABLE	Доступно
 AVAILABLE #	Доступно #
 AVERAGE	Среднее
@@ -1620,6 +1620,7 @@ EFFECTS	Эффекты
 Electronics hum	Гул электроники
 Elements	Элементы
 Emergency	Авария
+Emergency: critical actions and the hazard watch.	Авария: критичные действия и наблюдение за опасностями.
 EMERGENCY	Чс
 Emergency alarms	Тревоги ЧС
 EMERGENCY CONTROL	Управление чс
@@ -2108,8 +2109,8 @@ HEIGHT	Высота
 HEIGHT LIMIT	Лимит высоты
 HEIGHT: # M	Высота: # м
 HEIGHT: ALL	Высота: все
-Held	В руках
-HELD	В руках
+Held	Удерж.
+HELD	Удерживается
 Held # s: closes every FieldPad window	Удержание # с: закрывает все окна FieldPad
 held back by light	задержан светом
 HELD BACK: LIGHT	Задержан: свет

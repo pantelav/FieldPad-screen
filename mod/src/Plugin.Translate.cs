@@ -450,8 +450,16 @@ namespace FieldPadRuTweaks
                 // methods (see LogicListEnter), so this is an O(1) check with no
                 // stack walk. The shape pre-filter still rejects ordinary captions
                 // with spaces/punctuation before the flag is even consulted.
+                // Exceptions: frame captions drawn INSIDE those same views
+                // (Group titles "Control"/"Device", ListBox columns, the
+                // OverridePanel table header) are single-token too and were
+                // suppressed with the values, leaving the Scanner/Service
+                // screens half-English despite dictionary keys. They are not
+                // IC10 identifiers — no chip accepts them — so let them
+                // translate. Add a caption here, never a logic-name row.
                 if (!string.IsNullOrEmpty(s) && s.Length <= 32 && !HasCyr(s)
-                    && IsLogicIdentifierShape(s) && CallerIsLogicNameList())
+                    && IsLogicIdentifierShape(s) && CallerIsLogicNameList()
+                    && !IsLogicListCaption(s))
                 {
                     __result = s;
                     return false; // skip the original: draw the IC10 name as-is
@@ -470,6 +478,28 @@ namespace FieldPadRuTweaks
         // Single-token ASCII identifier shape: letter followed by
         // letters/digits/underscore. Enum logic names match this;
         // captions and sentences do not.
+
+        // Captions that TPrefix must NOT suppress inside logic lists.
+        // Every row is a UI caption, never an IC10 logic name, so it is
+        // safe to translate. Keep this list tight: a name that IS a logic
+        // identifier must stay suppressed (chips accept only English).
+        private static readonly System.Collections.Generic.HashSet<string> LogicListCaptions =
+            new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal)
+            {
+                // Scanner frame titles + ControlPlate column heads.
+                "Control", "Device", "SIGNAL", "COMMAND", "COMMAND LOG",
+                // Scanner list columns (ListBox goes through PadLang.In,
+                // but plain Text draws of the same words pass here too).
+                "Slot", "Holds", "Value", "Now",
+                // OverridePanel table header + under-table caption.
+                "Writable value", "Held", "HELD", "Hold at",
+            };
+
+        private static bool IsLogicListCaption(string s)
+        {
+            return s != null && LogicListCaptions.Contains(s);
+        }
+
         private static void UsePrefix(ref string __0)
         {
             try
