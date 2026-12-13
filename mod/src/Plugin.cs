@@ -432,6 +432,20 @@ namespace FieldPadRuTweaks
             {
                 Logger.LogWarning("FieldPad RU Tweaks: PadOs.ControlPlate not found");
             }
+            // Contract detail body: Describe() paragraphs are drawn by
+            // SmallText at 7px line pitch, but SmallTextPrefix renders
+            // Cyrillic in the 5x7 font (7px tall) — lines touch and the
+            // tail of long descriptions runs under the pay table.
+            // Widen the pitch to 9px inside DbDetail only.
+            MethodInfo dbDetail = os.GetMethod("DbDetail", BindingFlags.NonPublic | BindingFlags.Instance);
+            if (dbDetail != null)
+            {
+                PatchSafe(dbDetail, null, null, M(nameof(DbDetailTranspiler)), "PadOs.DbDetail (body pitch)");
+            }
+            else
+            {
+                Logger.LogWarning("FieldPad RU Tweaks: PadOs.DbDetail not found");
+            }
             // HudAuto.Banners/Where assemble thirst/hunger/air prompts at runtime
             // and never hit PadLang.T: "THIRSTY 11%: WATER ON YOU: ..." stays English.
             Type hudAuto = asm.GetType("PadMod.HudAuto");
@@ -549,6 +563,40 @@ namespace FieldPadRuTweaks
                     {
                         ci.operand = "Разблок";
                     }
+                }
+                yield return ci;
+            }
+        }
+
+        // DbDetail body pitch: original draws Describe() paragraphs with
+        // 7px line pitch (tuned for the 3x5 SmallText font). SmallTextPrefix
+        // draws Russian in the 5x7 font, so lines touched and long texts
+        // ran under the pay table. Replace the pitch constant only after
+        // the Describe wrap loop starts (num += 7); the title loop keeps
+        // its own 10px pitch and is untouched.
+        private static IEnumerable<CodeInstruction> DbDetailTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            bool inBody = false;
+            foreach (CodeInstruction ci in instructions)
+            {
+                if (ci.opcode == OpCodes.Callvirt || ci.opcode == OpCodes.Call)
+                {
+                    MethodInfo mi = ci.operand as MethodInfo;
+                    if (mi != null && mi.Name == "Describe")
+                        inBody = true;
+                }
+                if (inBody)
+                {
+                    // pitch is emitted as ldc.i4.7 (OpCodes.Ldc_I4_7), not ldc.i4
+                    if (ci.opcode == OpCodes.Ldc_I4 && ci.operand is int v && v == 7)
+                        ci.operand = 9;
+                    else if (ci.opcode == OpCodes.Ldc_I4_7)
+                    {
+                        ci.opcode = OpCodes.Ldc_I4;
+                        ci.operand = 9;
+                    }
+                    else if (ci.opcode == OpCodes.Ldc_I4_S && ci.operand is sbyte sv && sv == 7)
+                        ci.operand = (sbyte)9;
                 }
                 yield return ci;
             }
@@ -1642,15 +1690,108 @@ namespace FieldPadRuTweaks
                     tr = ApplyRules(__0);
                 if (string.IsNullOrEmpty(tr))
                     return;
-                __0 = tr;
+                // Contract detail body: Describe() sentences arrive
+                // ALL-CAPS and PadLang.T may serve a cached caps variant
+                // (the Case bypass only runs on a fresh lookup). The
+                // dictionary translations are sentence-case, so lower
+                // an all-caps Cyrillic result for DbDetail draws only;
+                // Latin acronyms (SDS, UTOPIA...) stay untouched.
+                // The stack walk runs only for Cyrillic results (never
+                // for plain-English wraps), and one walk serves both
+                // this and the budget shrink below.
                 if (!HasCyr(tr))
                     return;
-                if (CallerBudgetsIn4pxChars())
+                __0 = tr;
+                string wrapCaller = WrapCallerName();
+                if (wrapCaller == "DbDetail")
+                    __0 = DecapBody(tr);
+                if (wrapCaller != null && FourPxWrapCallers.Contains(wrapCaller))
                     __1 = Math.Max(8, __1 * 4 / 6);
             }
             catch
             {
             }
+        }
+
+        // Lower an ALL-CAPS Cyrillic sentence to sentence case: capitals
+        // after ". " (and the first letter) are restored, Latin letters
+        // are never touched (SDS, UTOPIA DEPOT, CR stay as-is). Strings
+        // that are not all-caps Cyrillic pass through unchanged.
+        private static string DecapBody(string s)
+        {
+            if (string.IsNullOrEmpty(s))
+                return s;
+            bool anyCyrUpper = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c >= '\u0400' && c <= '\u04FF')
+                {
+                    if (char.IsLower(c))
+                        return s; // already mixed case
+                    anyCyrUpper = true;
+                }
+            }
+            if (!anyCyrUpper)
+                return s;
+            char[] a = s.ToCharArray();
+            bool capNext = true;
+            for (int i = 0; i < a.Length; i++)
+            {
+                char c = a[i];
+                if (char.IsLetter(c))
+                {
+                    if (c >= '\u0400' && c <= '\u04FF')
+                        a[i] = capNext ? char.ToUpperInvariant(c) : char.ToLowerInvariant(c);
+                    capNext = false;
+                }
+                else if ((c == '.' || c == '!' || c == '?') && i + 1 < a.Length && a[i + 1] == ' ')
+                {
+                    // sentence break only on ". " — decimals ("14.525")
+                    // and "5. THE MOON" must not capitalise what follows
+                    capNext = true;
+                }
+                else if (c == '\n')
+                {
+                    capNext = true;
+                }
+            }
+            return new string(a);
+        }
+
+        // Name of the nearest caller frame outside this class / Harmony
+        // (same skip rules as the other CallerIs* walks). WrapPrefix uses
+        // ONE walk for both the DbDetail decap and the /4 budget shrink;
+        // walking twice per Wrap call measurably cost FPS.
+        private static string WrapCallerName()
+        {
+            try
+            {
+                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
+                if (frames == null)
+                    return null;
+                foreach (var f in frames)
+                {
+                    System.Reflection.MethodBase m = f.GetMethod();
+                    if (m == null)
+                        continue;
+                    Type dt = m.DeclaringType;
+                    if (dt != null && dt == typeof(Plugin))
+                        continue;
+                    if (dt != null && dt.FullName != null
+                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
+                        continue;
+                    // the patched Wrap itself sits between the prefix and
+                    // its caller; DbDetail is the frame after it
+                    if (dt != null && dt.Name == "PadOs" && m.Name == "Wrap")
+                        continue;
+                    return m.Name;
+                }
+            }
+            catch
+            {
+            }
+            return null;
         }
 
         // True when the nearest caller frame of PadOs.Wrap budgets its width in
