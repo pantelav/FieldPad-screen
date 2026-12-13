@@ -361,6 +361,10 @@ namespace FieldPadRuTweaks
             PatchSafe(storeLines, M(nameof(StoreLinesPrefix)), null, "PadOs.StoreLines");
             MethodInfo tip = os.GetMethod("Tip", BindingFlags.NonPublic | BindingFlags.Instance);
             PatchSafe(tip, M(nameof(TipPrefix)), null, "PadOs.Tip");
+            // Logic-name lists: set the ThreadStatic depth flag for the whole
+            // draw so TPrefix suppresses translation without a stack walk
+            // (the in-mod profiler proved the walk is the top FPS cost).
+            BindLogicListPatches(os);
             MethodInfo wrap = os.GetMethod("Wrap", BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(string), typeof(int) }, null);
             PatchSafe(wrap, M(nameof(WrapPrefix)), null, "PadOs.Wrap");
             if (stBigW != null)
@@ -1700,47 +1704,88 @@ namespace FieldPadRuTweaks
         // to translate some ("Питание") and leave others English. Suppress
         // translation only for those list draws; the same words as ordinary
         // captions elsewhere (atmos analyzer, calculators, room scan) stay
-        // Russian. Caller detection via stack, like CallerBudgetsIn4pxChars.
-        private static readonly string[] LogicNameListCallers =
-            { "ScanValueView", "NetLinkView", "OverridePanel" };
+        // Russian. Detection is a [ThreadStatic] depth counter set by
+        // prefixes on ScanValueView/NetLinkView/OverridePanel themselves —
+        // NOT a stack walk. The in-mod profiler proved the walk costs
+        // ~12.5 us per T() call on single-token captions, which dominate
+        // dense pages (Start menu: T=17833 calls/223 ms per sec, the single
+        // biggest cost of the mod). All tablet draws run on the main thread
+        // in one synchronous burst, so a thread-local flag set for the
+        // duration of those three methods is exact. Depth (not a bool)
+        // keeps a nested list-draw inside another one correct.
+        [System.ThreadStatic]
+        private static int _logicListDepth;
+
+        private static void LogicListEnter()
+        {
+            _logicListDepth++;
+        }
+
+        private static void LogicListExit()
+        {
+            if (_logicListDepth > 0)
+                _logicListDepth--;
+        }
 
         private static bool CallerIsLogicNameList()
         {
-            try
+            return _logicListDepth > 0;
+        }
+
+        private static void LogicListPrefix()
+        {
+            LogicListEnter();
+        }
+
+        private static void LogicListPostfix()
+        {
+            LogicListExit();
+        }
+
+        // Patch the three logic-name list draws so TPrefix can suppress
+        // translation by the ThreadStatic flag instead of walking the stack.
+        // Signatures (decompile of SDSFieldPad): ScanValueView(DeviceInfo,int),
+        // NetLinkView(LinkInfo,int), OverridePanel(DeviceInfo,int,int,int,int,bool).
+        // All are private PadMod.PadOs instance methods; resolve by name on
+        // PadOs so this stays robust if the mod renames its internal types.
+        private void BindLogicListPatches(Type os)
+        {
+            string[] names = { "ScanValueView", "NetLinkView", "OverridePanel" };
+            foreach (string name in names)
             {
-                var frames = new System.Diagnostics.StackTrace(1, false).GetFrames();
-                if (frames == null)
-                    return false;
-                foreach (var f in frames)
+                MethodInfo found = null;
+                Type[] paramTypes = null;
+                foreach (MethodInfo cand in os.GetMethods(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance))
                 {
-                    System.Reflection.MethodBase m = f.GetMethod();
-                    if (m == null)
+                    if (cand.Name != name)
                         continue;
-                    Type dt = m.DeclaringType;
-                    if (dt != null && dt == typeof(Plugin))
-                        continue;
-                    if (dt != null && dt.FullName != null
-                        && dt.FullName.StartsWith("HarmonyLib", StringComparison.Ordinal))
-                        continue;
-                    return Array.IndexOf(LogicNameListCallers, m.Name) >= 0;
+                    found = cand;
+                    paramTypes = Array.ConvertAll(cand.GetParameters(), p => p.ParameterType);
+                    break;
                 }
+                if (found == null)
+                {
+                    Logger.LogWarning("FieldPad RU Tweaks: logic-list method not found: " + name);
+                    continue;
+                }
+                _harmony.Patch(found,
+                    new HarmonyMethod(M(nameof(LogicListPrefix))),
+                    new HarmonyMethod(M(nameof(LogicListPostfix))));
+                Logger.LogInfo("FieldPad RU Tweaks: patched logic-list " + name
+                    + "(" + (paramTypes != null ? paramTypes.Length : -1) + " args)");
             }
-            catch
-            {
-            }
-            return false;
         }
 
         private static bool TPrefix(string s, ref string __result)
         {
             try
             {
-                // Cheap pre-filter: logic identifiers are single tokens
-                // (Power, RatioOxygen, RequiredPower...). Anything with a
-                // space or punctuation, or longer than 32 chars, is an
-                // ordinary caption and must not pay for a stack walk —
-                // T runs on every tablet string every frame, and the
-                // walk here was the single biggest FPS cost of the mod.
+                // Suppress translation for short single-token captions while one of
+                // the logic-name list draws (ScanValueView/NetLinkView/OverridePanel)
+                // is running: _logicListDepth is set by prefixes on those three
+                // methods (see LogicListEnter), so this is an O(1) check with no
+                // stack walk. The shape pre-filter still rejects ordinary captions
+                // with spaces/punctuation before the flag is even consulted.
                 if (!string.IsNullOrEmpty(s) && s.Length <= 32 && !HasCyr(s)
                     && IsLogicIdentifierShape(s) && CallerIsLogicNameList())
                 {
