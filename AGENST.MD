@@ -1,13 +1,15 @@
 # FieldPadRuTweaks — три версии мода и правила FPS
 
 Мод: **FieldPad RU Tweaks** (`pante.fieldpad.rutweaks`, Workshop 3854490095).
-Актуальная версия: **1.2.1** (опубликована в Workshop 2026-12-13, DLL `646219a6…`).
+Актуальная версия: **1.2.2** (готова к публикации в Workshop, DLL из релизной сборки 1.2.2).
 В `main` уже лежат: стек-проход → `[ThreadStatic]`-флаг (`404e449`),
-кэш результата `Tip` (`35bda3e`), About 1.2.1 (`165c5b6`). Профайлер в релизе НЕТ.
+кэш результата `Tip` (`35bda3e`), About 1.2.1 (`165c5b6`),
+Wrap: `[ThreadStatic]`-флаги вызывающих + кэш результата (`4ff0af2`),
+встроенный профайлер за конфигом (`Plugin.Profiler.cs`, по умолчанию ВЫКЛ).
 Рефакторинг `Plugin.cs` → `partial class` по файлам — ветка
 `refactor/split-plugin-cs` (`0d78a84`), проверена в игре и замержена в `main`
 2026-12-13 (fast-forward до `ef62fcb`). Рабочая копия и `main` — оба на новой
-структуре из 11 файлов.
+структуре из 12 файлов (11 + `Plugin.Profiler.cs`).
 
 ## Три версии — ГДЕ ЧТО ЛЕЖИТ
 
@@ -46,6 +48,7 @@ G:\SteamLibrary\steamapps\common\Stationeers\AIAgent\FieldPadRu\media-repo\
 | `Plugin.Contracts.cs` | `NameOf`/`OneOf`/`Many`, контракты, формы слов (`PluralRu`/`SingularRu`) |
 | `Plugin.WrapTip.cs` | `Wrap*`, `Tip*`, `WiNotes`, `HudWhere`, `FourPxWrapCallers` |
 | `Plugin.HudTaskbar.cs` | `Banners`, таблицы таскбара/эмердженси, `Looks*` |
+| `Plugin.Profiler.cs` | встроенный профайлер (`[Profiler] Enabled`, по умолчанию ВЫКЛ): метки `Wrap`/`WrapStack`/`Text`/`T`/`SmallText`, дамп `profiler.log` |
 
 Рефакторинг чисто механический (строки не переписывались) — при правках
 держись своей зоны: новый метод кладётся в файл по смыслу, а не в конец
@@ -55,7 +58,7 @@ G:\SteamLibrary\steamapps\common\Stationeers\AIAgent\FieldPadRu\media-repo\
 
 ```
 C:\Users\pante\Documents\My Games\Stationeers\mods\FieldPadRu\
-  About\About.xml        Version 1.2.1, WorkshopHandle 3854490095
+  About\About.xml        Version 1.2.2, WorkshopHandle 3854490095
   About\Preview.png, thumb.png
   FieldPadRuTweaks.dll
   rules.txt, Lang\ru-mod.txt, README.txt
@@ -64,7 +67,7 @@ C:\Users\pante\Documents\My Games\Stationeers\mods\FieldPadRu\
 Именно эту папку игра реально грузит в локальном режиме, и именно **из неё
 Launchpad заливает в Workshop**. Проверять версию надо здесь: Launchpad читает
 `About\About.xml` из этой папки, а не из media-repo — расхождение версий
-«в git уже 1.2.1, а Launchpad показывает старую» лечится копированием `About.xml`
+«в git уже 1.2.2, а Launchpad показывает старую» лечится копированием `About.xml`
 в Documents (DLL при этом уже может быть новой).
 
 В папке Documents должно быть **ровно 7 файлов** (состав stage). Перед публикацией
@@ -73,7 +76,7 @@ Launchpad заливает в Workshop**. Проверять версию над
 1.2.1 попали `.prev_*`, `debug.log` и `profiler.log`): перемещать в
 `AIAgent\FieldPadRu\backups\docs-cleanup-<дата>\`, не удаляя. После чистки в Documents
 снова ровно 7 файлов. Учтите: игра при запуске пересоздаёт `debug.log` рядом с DLL,
-а профайлер на ветке — `profiler.log`; чистить надо непосредственно перед публикацией.
+а профайлер при включённом `[Profiler] Enabled` — `profiler.log`; чистить надо непосредственно перед публикацией.
 
 ### 3. Workshop (только чтение!)
 
@@ -101,11 +104,12 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
 Планшет — immediate-mode: каждая подпись рисуется **каждый кадр**.
 Любой налог в префиксах `T`/`Text`/`SmallText`/`Wrap` платится на каждую строку
 каждый кадр. База: без планшета 60 FPS, с модом до всех фиксов было 20–40
-(страницы), 35 на Настройках и на меню «Пуск». После фиксов 1.2.0–1.2.1:
-страницы ~55, Настройки ~50, «Пуск» 48–50, «Пуск» поверх Контрактов/Настроек 45–50.
-Остаток просадки «Пуска» поверх тяжёлых страниц — в основном перерисовка нижней
-страницы оригиналом каждый кадр (`StartMenu()` рисуется поверх, страница под
-меню не пропускается), а не налог перевода.
+(страницы), 35 на Настройках и на меню «Пуск». После фиксов 1.2.0–1.2.2:
+страницы ~55–60, Настройки ~50–60, «Пуск» 48–60, «Пуск» поверх Контрактов
+и Настроек 56–60 (медиана профайлера 60 при полном наборе меток).
+Гипотеза «остаток — перерисовка оригиналом» снята: без мода на тех же
+страницах стабильные 60 FPS, вся разница — налог мода, и он измеряется
+встроенным профайлером по меткам `Wrap`/`Text`/`T`/`SmallText`.
 
 ### 1. Нельзя патчить дважды (удваивает каждый префикс)
 
@@ -137,6 +141,18 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
   `T` 17833 вызовов / 223 мс/с → ~0.9 мс/с, стек-проходы 5915/с → 0.
   FPS «Пуска» из Настроек 31 → минимум 45. Если нужен «контекст вызывающего»
   ещё где-то — патчить вызывающий метод флагом, а не чинить стек-проход.
+- **`Wrap` — тот же эталон, второй экземпляр (`4ff0af2`, релиз 1.2.2).**
+  `WrapPrefix` ходил по стеку ради двух решений: декап для `DbDetail` и
+  ужим бюджета ×4/6 для 28 вызывающих из `FourPxWrapCallers`. Профайлер:
+  `Wrap` 2,4 мс/с постоянно, пики 11–16 мс/с (90–364 прохода/с, контракт-
+  ные страницы под открытым «Пуском»). Фикс: `[ThreadStatic]`-счётчики
+  `_fourPxWrapDepth`/`_dbDetailWrapDepth`, enter/exit префиксы на самих
+  вызывающих (`BindWrapCallerPatches`, резолв по имени + warning при
+  промахе, второй патч на `DbDetail`), плюс кэш всего результата
+  `WrapPrefix` по ключу `cls|budget|source` с гейтами как у `TCached`
+  (не до загрузки правил, не при `_off>0`, сброс при смене языка,
+  потолок 2000). Замер после: `WrapStack=0` везде, `Wrap` ≤0,31 мс/с,
+  медиана кадров 60, тяжёлые строки 56–60.
 - **Тултипы (`Tip`) — аналогично не переводить на каждый кадр ховера.**
   Оригинал `Tip()` зовётся каждый кадр при ховере, показ — только через 0.35 с
   (`PadOs.Tooltips`, `_tipSince`). Наш `TipPrefix` переводил строку каждый кадр
@@ -195,21 +211,28 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
   (`feature/start-fps`) дал «так же 30 FPS» — ветка заброшена, в `main` не вошла.
   Сначала профайлер/зонд, потом фикс; подтверждение — FPS пользователя, не сборка.
 
-## Диагностика: инструменты (не в релизе)
+## Диагностика: инструменты
 
-- **Встроенный профайлер** — ветка `feature/inmod-profiler` (`966c6fc`), в `main` НЕТ.
-  Конфиг `[Profiler] Enabled` (по умолчанию `false`), дамп раз в секунду в
-  `profiler.log` рядом с DLL: `PROF frames=… Text=…/мс … T=… ApplyRules=… Tip=… StackWalks=…`.
-  Именно он нашёл два главных налога (`T` со стеком и `Tip` на каждый кадр ховера).
-  При выключенном профайлере поведение мода не меняется; в релизную сборку не тащить.
+- **Встроенный профайлер** — в `main` с 1.2.2 (`Plugin.Profiler.cs`, коммит
+  `a1db5df` + мерж `356874e`). Конфиг `[Profiler] Enabled` (по умолчанию `false`
+  — у пользователей выключен), дамп раз в секунду в `profiler.log` рядом с DLL:
+  `PROF frames=… Text=…/мс … Wrap=… WrapStack=… T=… ApplyRules=… Tip=… StackWalks=…`.
+  Метки: `Text`/`TextW`/`SmallText`/`DrawRu`/`T`/`ApplyRules`/`Wrap` (вложенные
+  `WrapT` — перевод, `WrapStack` — стек-проход)/`SmallW`/`Tip`/`offGet` (рефлексия
+  `Off` в `_offGet`)/`tcacheHit`/`tcacheMiss`. При выключенном профайлере все
+  таймеры — пустые гейты (`ProfNow()` возвращает 0), поведение мода не меняется.
+  Именно он нашёл налог `Wrap` (2,4 мс/с и пики 11–16 мс/с) и отмёл две гипотезы:
+  `_offGet` оказался 0,3 мс/с, `SmallWidth` — 0,08 мс/с.
 - **Отдельный зонд** — `FieldPadDebugProbe` (`feature/debug-probe`, `119dc81`+`9d31ab3`),
   папка `media-repo\debug-probe\`, локально `mods\FieldPadDebugProbe\`. Счётчики
   вызовов `Clip`/`Text`/`TextWidth` + FPS в `debugprobe.log`. Для Launchpad нужен
   `About\About.xml` (без него мод в списке не отображается). Основной мод не трогает.
 - **Ветки, НЕ вошедшие в `main` (заброшены/диагностика):** `feature/start-fps`
-  (no-op предфильтр), `feature/debug-probe`, `feature/inmod-profiler`,
+  (no-op предфильтр), `feature/debug-probe`,
   `feature/logic-flag` и `feature/tip-smalltext` (фиксы из них уже в `main`
   отдельными коммитами `404e449`/`35bda3e` — сами ветки не мерджились).
+  Старая `feature/inmod-profiler` (`966c6fc`) не мерджилась: профайлер
+  портирован заново в partial-раскладку (`a1db5df`).
 
 ## Журнал ключевых коммитов (`main`)
 
@@ -222,6 +245,14 @@ G:\SteamLibrary\steamapps\workshop\content\544550\3854490095\
 - `0d78a84` — рефакторинг: `Plugin.cs` (2705 строк) разрезан на 11 `partial`-файлов
   без изменения логики; проверено в игре 2026-12-13 (DLL `dbdd820d…`), замержено
   в `main` fast-forward'ом (`ef62fcb` — доки).
+- `a1db5df` — встроенный профайлер (ветка `feature/start-fps-diag`): метки
+  `Text`/`Wrap`/`WrapT`/`WrapStack`/`SmallText`/`offGet`/`tcache`, дамп в
+  `profiler.log`; нашёл налог `Wrap` и отмёл `_offGet`/`SmallWidth`.
+- `4ff0af2` — Wrap: стек-проход → `[ThreadStatic]`-флаги вызывающих
+  (`BindWrapCallerPatches`, 28 методов) + кэш результата `WrapPrefix`
+  (релиз 1.2.2). Замер: `WrapStack=0`, `Wrap` ≤0,31 мс/с, медиана 60 FPS.
+- `356874e` — merge `feature/start-fps-diag` → `main` (1.2.2); профайлер
+  остался в релизе, по умолчанию ВЫКЛ (`[Profiler] Enabled = false`).
 
 ## Порядок деплоя (кратко)
 
