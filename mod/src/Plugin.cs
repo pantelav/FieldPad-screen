@@ -1226,6 +1226,20 @@ namespace FieldPadRuTweaks
         private static readonly ConcurrentDictionary<string, string> TCache =
             new ConcurrentDictionary<string, string>();
 
+        // Whole-result cache for TipPrefix. Original Tip() fires every frame
+        // while hovering, but the tooltip only appears after 0.35 s (see
+        // PadOs.Tooltips: _tipSince); translating on every hover frame paid
+        // Tip=680 calls/16.9 ms in the in-mod profiler even though the result
+        // is shown once. Translate a given source string once and reuse it.
+        // Same gates as TCached: never cache before rules are loaded
+        // (identity poisoning, see ApplyRules), never under PadLang.Off>0
+        // (ChipLabel path), cleared wholesale on language switch and past
+        // 4000 entries (dynamic tips with live values never stabilise).
+        private static readonly ConcurrentDictionary<string, string> TipCache =
+            new ConcurrentDictionary<string, string>();
+
+        private static string _tipCacheCode;
+
         private static string _tCacheCode;
 
         private static string TCached(string s)
@@ -2246,6 +2260,27 @@ namespace FieldPadRuTweaks
         {
             if (string.IsNullOrEmpty(__4))
                 return;
+            // Whole-result cache: the same tooltip text is re-presented every
+            // hover frame; the translation is computed once per distinct
+            // source string. Skip caching entirely under the same unsafe
+            // conditions as TCached (before rules load, while Off>0).
+            bool cacheable = _rulesLoaded && !(_offGet != null && _offGet() > 0);
+            if (cacheable)
+            {
+                string code = _code != null ? _code() : null;
+                if (code != _tipCacheCode)
+                {
+                    _tipCacheCode = code;
+                    TipCache.Clear();
+                }
+                string cached;
+                if (TipCache.TryGetValue(__4, out cached))
+                {
+                    __4 = cached;
+                    return;
+                }
+            }
+            string src = __4;
             try
             {
                 string bar = TranslateTaskBarTip(__4);
@@ -2277,6 +2312,15 @@ namespace FieldPadRuTweaks
             catch
             {
                 __4 = ApplyRules(__4);
+            }
+            finally
+            {
+                if (cacheable && !string.IsNullOrEmpty(__4))
+                {
+                    if (TipCache.Count > 4000)
+                        TipCache.Clear();
+                    TipCache[src] = __4;
+                }
             }
         }
 
