@@ -46,21 +46,11 @@ namespace FieldPadRuTweaks
         // BEFORE wrapping. The char budget of many callers is already in 6 px
         // chars ((w-20)/6): HazardList passes (w-20)/6, but an old blanket
         // "*4/6" there cut the advice column to half width (7 short lines).
-        // The 4-to-6 shrink is only correct for callers that budget in 3x5-font
-        // chars ((w-12)/4), where the wrapped lines are drawn with SmallText:
-        // without the shrink the Russian lines run onto the next block.
-        //
-        // The divisor cannot be recovered from the budget value, so ask the
-        // caller: walk the stack for the nearest frame outside this class and
-        // look at its name. The set below is the per-call-site map of PadOs.Wrap
-        // (decompiled 3820568523): methods whose ONLY Wrap budget is /4, plus
-        // the /4 sites of mixed methods are excluded — DbDetail's /7 title and
-        // /4 body lines share one method, so name alone cannot tell them apart;
-        // the shrink there is applied to the /7 call too, which is harmless
-        // (bold title at 7px, budget shrunk by 4/6 just wraps a title earlier).
-        // ContractsApp/DsProjects/EnLetter mix /6 and /4: they keep the budget
-        // unshrunk, and any /4 line that overflows is refit word-wise at draw
-        // by SmallTextPrefix/TextPrefix instead of spilling.
+        // Kept invocations-only for BindWrapCallerPatches (the enter/
+        // exit pairs below read this set). WrapCallerName() itself is
+        // gone: the in-mod profiler measured the stack walk at
+        // 90-364 calls/sec and up to 16 ms/sec on contract pages —
+        // context now comes from [ThreadStatic] flags on the callers.
         //
         // Guard against a second pass: if the input is already translated
         // (Cyrillic), leave both text and budget untouched. That makes the
@@ -74,13 +64,65 @@ namespace FieldPadRuTweaks
             "EnInvitePanel", "EnPartners", "EnRanking", "EnRegister", "PaperDoc",
             "StoreLines", "DbDetail", "EnDetailBody", "EnCv"
         };
+        [System.ThreadStatic]
+        private static int _fourPxWrapDepth;
+        [System.ThreadStatic]
+        private static int _dbDetailWrapDepth;
+
+        // Whole-result cache for WrapPrefix. The same paragraph is
+        // re-wrapped every frame on text-heavy pages; with the menu open
+        // the page underneath still redraws, so the translation, the
+        // decap decision and the budget shrink were recomputed per line
+        // per frame (profiler: Wrap=180 calls/6.3 ms per sec, the stack
+        // walk alone 90 calls/5.1 ms). Keyed by (source, budget) and
+        // storing the final (text, budget) pair, plus the caller-class
+        // bits (_fourPxWrapDepth/_dbDetailWrapDepth) that select them:
+        // the flags are part of the key, so one cached entry never
+        // serves a different caller's shrink. Gates mirror TCached:
+        // never before rules load, never under PadLang.Off>0, cleared
+        // wholesale on language switch and past 2000 entries (dynamic
+        // strings with live values never stabilise).
+        private sealed class WrapResult
+        {
+            public string Text;
+            public int Budget;
+        }
+
+        private static readonly ConcurrentDictionary<string, WrapResult> WrapCache =
+            new ConcurrentDictionary<string, WrapResult>();
+        private static string _wrapCacheCode;
+
         private static void WrapPrefix(ref string __0, ref int __1)
         {
             long _pt0 = ProfNow();
-            try
-            {
             if (string.IsNullOrEmpty(__0) || HasCyr(__0))
                 return;
+            // Cache gate (mirrors TCached): only after rules load and
+            // with translation on. The key carries the caller-class bits
+            // and the budget, so a hit can only serve the exact decision
+            // the miss below would make.
+            bool cacheable = _rulesLoaded && !(_offGet != null && _offGet() > 0);
+            string cacheKey = null;
+            if (cacheable)
+            {
+                string code = _code != null ? _code() : null;
+                if (code != _wrapCacheCode)
+                {
+                    _wrapCacheCode = code;
+                    WrapCache.Clear();
+                }
+                int cls = (_fourPxWrapDepth > 0 ? 1 : 0) | (_dbDetailWrapDepth > 0 ? 2 : 0);
+                cacheKey = cls + "|" + __1 + "|" + __0;
+                WrapResult hit;
+                if (WrapCache.TryGetValue(cacheKey, out hit))
+                {
+                    __0 = hit.Text;
+                    __1 = hit.Budget;
+                    return;
+                }
+            }
+            string src0 = __0;
+            int srcBudget = __1;
             try
             {
                 long _wt0 = ProfNow();
@@ -96,38 +138,105 @@ namespace FieldPadRuTweaks
                 // dictionary translations are sentence-case, so lower
                 // an all-caps Cyrillic result for DbDetail draws only;
                 // Latin acronyms (SDS, UTOPIA...) stay untouched.
-                // The stack walk runs only for Cyrillic results (never
-                // for plain-English wraps), and one walk serves both
-                // this and the budget shrink below. Even then, walk only
-                // when a decision can actually change: the decap applies
-                // only to ALL-CAPS Cyrillic (the common sentence-case
-                // translation makes it a no-op), and the /4 budget shrink
-                // matters only for long wraps — a short string fits its
-                // budget either way. Ordinary short captions skip the
-                // walk entirely.
+                // Caller context comes from the [ThreadStatic] flags
+                // set by FourPxWrapEnter/DbDetailWrapEnter prefixes on
+                // the calling methods themselves (see BindWrapCallerPatches)
+                // — no stack walk, per the LogicNames precedent. The
+                // profiler showed the walk at 90-364 calls/sec costing
+                // up to 16 ms/sec on contract pages.
                 if (!HasCyr(tr))
                     return;
                 __0 = tr;
-                bool needsDecap = IsAllCapsCyrBody(tr);
-                if (!needsDecap && tr.Length <= 40)
-                    return;
-                long _ws0 = ProfNow();
-                string wrapCaller = WrapCallerName();
-                ProfTick(ProfWrapStack, _ws0);
-                if (wrapCaller == "DbDetail")
+                if (_dbDetailWrapDepth > 0)
                     __0 = DecapBody(tr);
-                if (wrapCaller != null && FourPxWrapCallers.Contains(wrapCaller))
+                if (_fourPxWrapDepth > 0)
                     __1 = Math.Max(8, __1 * 4 / 6);
             }
             catch
             {
             }
-            }
             finally
             {
+                if (cacheable && cacheKey != null && !string.IsNullOrEmpty(__0))
+                {
+                    if (WrapCache.Count > 2000)
+                        WrapCache.Clear();
+                    WrapCache[cacheKey] = new WrapResult { Text = __0, Budget = __1 };
+                }
                 ProfEnd(ProfWrap, _pt0);
             }
         }
+        // Context flags for WrapPrefix: set by prefixes on the calling
+        // methods themselves (Mirror of LogicListEnter/Exit). Depth
+        // counters keep nested draws correct. DbDetail is in both sets
+        // (its body is a /4 budget and its text gets decapped); StoreLines
+        // keeps its own prefix and gets the flag from a second patch.
+        private static void FourPxWrapEnter()
+        {
+            _fourPxWrapDepth++;
+        }
+
+        private static void FourPxWrapExit()
+        {
+            if (_fourPxWrapDepth > 0)
+                _fourPxWrapDepth--;
+        }
+
+        private static void DbDetailWrapEnter()
+        {
+            _dbDetailWrapDepth++;
+        }
+
+        private static void DbDetailWrapExit()
+        {
+            if (_dbDetailWrapDepth > 0)
+                _dbDetailWrapDepth--;
+        }
+
+        // Patch every method in FourPxWrapCallers with enter/exit pairs
+        // so WrapPrefix reads context from the flags, not the stack.
+        // All are private PadMod.PadOs instance methods; resolve by name
+        // and log each miss, so a host rename degrades to the old
+        // unshrunk budget instead of failing silently.
+        private void BindWrapCallerPatches(Type os)
+        {
+            foreach (string name in FourPxWrapCallers)
+            {
+                MethodInfo found = null;
+                foreach (MethodInfo cand in os.GetMethods(BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance))
+                {
+                    if (cand.Name != name)
+                        continue;
+                    found = cand;
+                    break;
+                }
+                if (found == null)
+                {
+                    Logger.LogWarning("FieldPad RU Tweaks: wrap-caller method not found: " + name);
+                    continue;
+                }
+                if (name == "DbDetail")
+                {
+                    _harmony.Patch(found,
+                        new HarmonyMethod(M(nameof(FourPxWrapEnter))),
+                        new HarmonyMethod(M(nameof(FourPxWrapExit))));
+                    // Second patch on the same method for the decap flag:
+                    // Harmony composes both postfixes, order irrelevant
+                    // (independent counters).
+                    _harmony.Patch(found,
+                        new HarmonyMethod(M(nameof(DbDetailWrapEnter))),
+                        new HarmonyMethod(M(nameof(DbDetailWrapExit))));
+                }
+                else
+                {
+                    _harmony.Patch(found,
+                        new HarmonyMethod(M(nameof(FourPxWrapEnter))),
+                        new HarmonyMethod(M(nameof(FourPxWrapExit))));
+                }
+                Logger.LogInfo("FieldPad RU Tweaks: patched wrap-caller " + name);
+            }
+        }
+
         // True when DecapBody would actually change the string: at least
         // one uppercase Cyrillic letter and no lowercase Cyrillic letter.
         // Cheap linear scan, no allocation — gates the WrapPrefix stack
