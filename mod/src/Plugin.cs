@@ -83,6 +83,7 @@ namespace FieldPadRuTweaks
         private static int _attempts;
         private static string _status = "init";
         private static int _patching; // 1 while a thread is inside TryPatchCoreLocked
+        private static System.Threading.Thread _patchThread; // thread currently inside the guard, if any
 
         private static void WorkerLoop()
         {
@@ -123,8 +124,22 @@ namespace FieldPadRuTweaks
                 Plugin self = _self;
                 if (self != null)
                 {
-                    // a previous attempt may have hung inside the CLR loader lock; preempt it
-                    System.Threading.Interlocked.Exchange(ref _patching, 0);
+                    // Preempt a previous attempt only if its thread is
+                    // actually gone. The unconditional reset let this
+                    // thread re-enter TryPatchCoreLocked (main thread +
+                    // worker racing at startup) and install every Harmony
+                    // patch twice — every prefix then ran twice per call
+                    // for the whole session, halving tablet FPS.
+                    // Abandoning a hung thread is fine; re-entering the
+                    // guarded routine is not. While another attempt is
+                    // live, just trace and leave.
+                    if (System.Threading.Volatile.Read(ref _patching) != 0
+                        && _patchThread != null && _patchThread.IsAlive)
+                    {
+                        Trace("attempt " + id + " skip: previous attempt still running");
+                        Trace("attempt " + id + " end done=" + _done + " " + _status);
+                        return;
+                    }
                     self.TryPatchCore();
                     self.DumpTruncations();
                 }
@@ -217,12 +232,14 @@ namespace FieldPadRuTweaks
                 return;
             if (System.Threading.Interlocked.CompareExchange(ref _patching, 1, 0) != 0)
                 return;
+            _patchThread = System.Threading.Thread.CurrentThread;
             try
             {
                 TryPatchCoreLocked();
             }
             finally
             {
+                _patchThread = null;
                 System.Threading.Interlocked.Exchange(ref _patching, 0);
             }
         }
