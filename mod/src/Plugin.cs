@@ -999,6 +999,8 @@ namespace FieldPadRuTweaks
         // the width patch on the de-capped length so the pill does not clip.
         private static string DecapTeam(string s)
         {
+            if (s == null || s.Length < 5 || s[0] != 'О')
+                return s;
             if (s == "ОБМЕН ВКЛ" || s.StartsWith("ОБМЕН +"))
                 return "Обмен" + s.Substring(5);
             if (s == "ОБМЕН ВЫКЛ")
@@ -1081,7 +1083,19 @@ namespace FieldPadRuTweaks
 
         private static bool IsFindingsCount(string s)
         {
-            return !string.IsNullOrEmpty(s) && FindingsCount.IsMatch(s.Trim());
+            // Cheap shape gate before the regex: the count label looks
+            // like "12 findings", "# findings" or "12 находок" — trimmed
+            // length <= 20 and either a leading digit or '#'. Ordinary
+            // captions (the per-frame majority) must not pay a regex.
+            if (string.IsNullOrEmpty(s))
+                return false;
+            string t = s.Trim();
+            if (t.Length == 0 || t.Length > 20)
+                return false;
+            char c0 = t[0];
+            if (!((c0 >= '0' && c0 <= '9') || c0 == '#'))
+                return false;
+            return FindingsCount.IsMatch(t);
         }
 
         private static bool TextWidthPrefix(string s, ref int __result)
@@ -1944,10 +1958,19 @@ namespace FieldPadRuTweaks
                 // Latin acronyms (SDS, UTOPIA...) stay untouched.
                 // The stack walk runs only for Cyrillic results (never
                 // for plain-English wraps), and one walk serves both
-                // this and the budget shrink below.
+                // this and the budget shrink below. Even then, walk only
+                // when a decision can actually change: the decap applies
+                // only to ALL-CAPS Cyrillic (the common sentence-case
+                // translation makes it a no-op), and the /4 budget shrink
+                // matters only for long wraps — a short string fits its
+                // budget either way. Ordinary short captions skip the
+                // walk entirely.
                 if (!HasCyr(tr))
                     return;
                 __0 = tr;
+                bool needsDecap = IsAllCapsCyrBody(tr);
+                if (!needsDecap && tr.Length <= 40)
+                    return;
                 string wrapCaller = WrapCallerName();
                 if (wrapCaller == "DbDetail")
                     __0 = DecapBody(tr);
@@ -1957,6 +1980,28 @@ namespace FieldPadRuTweaks
             catch
             {
             }
+        }
+
+        // True when DecapBody would actually change the string: at least
+        // one uppercase Cyrillic letter and no lowercase Cyrillic letter.
+        // Cheap linear scan, no allocation — gates the WrapPrefix stack
+        // walk (sentence-case translations are the vast majority).
+        private static bool IsAllCapsCyrBody(string s)
+        {
+            if (string.IsNullOrEmpty(s))
+                return false;
+            bool anyUpper = false;
+            for (int i = 0; i < s.Length; i++)
+            {
+                char c = s[i];
+                if (c >= '\u0400' && c <= '\u04FF')
+                {
+                    if (char.IsLower(c))
+                        return false;
+                    anyUpper = true;
+                }
+            }
+            return anyUpper;
         }
 
         // Lower an ALL-CAPS Cyrillic sentence to sentence case: capitals
